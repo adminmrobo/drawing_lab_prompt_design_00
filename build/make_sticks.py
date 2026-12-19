@@ -39,12 +39,15 @@ def main():
             if m:
                 need[m.group(1)] = j["size"]
     os.makedirs(os.path.join(HERE, "refs", "pose"), exist_ok=True)
+    index = {f: os.path.join(d, f) for d, _, fs in os.walk(src_dir) for f in fs}
     found, rows, kpdump = set(), [], {}
     for sid, size in sorted(need.items()):
         if os.path.exists(os.path.join(HERE, "refs", "pose", sid + ".png")) and "--redo" not in sys.argv:
             found.add(sid); rows.append([sid, "", "already there (관절점은 --redo로 다시 뽑기)"]); continue
         p = os.path.join(src_dir, files[sid])
-        img = cv2.imread(p)
+        if not os.path.exists(p):  # 하위 폴더에 있으면 이름으로 찾기
+            p = index.get(os.path.basename(files[sid]), p)
+        img = cv2.imdecode(np.fromfile(p, np.uint8), cv2.IMREAD_COLOR) if os.path.exists(p) else None  # 한글 경로 대응
         if img is None:
             print(f"{sid}: 원본을 찾지 못함 ({files[sid]})"); rows.append([sid, 0, "no file"]); continue
         h, w = img.shape[:2]

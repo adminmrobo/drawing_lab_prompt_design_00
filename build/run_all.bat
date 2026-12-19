@@ -2,15 +2,11 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-set SRC=I:\AI\qwen\prompt
+set SRC=I:\AI\qwen\prompt_00\image
 set ENV21=D:\users\mrobo\comfyui21
 
-rem 0) source images
-if not exist "%SRC%\" (
-  if not exist "I:\AI\qwen\prompt.zip" (echo [stop] I:\AI\qwen\prompt.zip not found & pause & exit /b 1)
-  mkdir "%SRC%"
-  tar -xf "I:\AI\qwen\prompt.zip" -C "%SRC%"
-)
+rem 0) source images must be in %SRC%
+if not exist "%SRC%\" (echo [stop] %SRC% not found & pause & exit /b 1)
 
 rem 1) stick figures + keypoints (once; skipped if poses.json exists)
 if not exist poses.json (
