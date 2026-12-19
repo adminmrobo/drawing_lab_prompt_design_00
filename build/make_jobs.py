@@ -105,7 +105,7 @@ STYLE_EXTRA = {"glossy": "glossy highlights", "pastel": "pastel color palette", 
                "clean": "tidy clean finish"}
 
 
-def camera(yaw, pitch, shot):
+def camera(yaw, pitch, shot, outfit=""):
     yaw, pitch = int(yaw), int(pitch)
     a = abs(yaw)
     turn = ("facing the camera" if a < 10 else "turned slightly, almost frontal" if a < 30 else
@@ -127,6 +127,8 @@ def camera(yaw, pitch, shot):
     extra = []
     if pitch <= -15:
         extra.append("the viewer looks up at her from below waist height, so her legs look longer and her head smaller in the frame")
+        if any(k in outfit for k in ("skirt", "dress")):
+            extra.append("even from this low angle nothing is visible under the skirt or dress (the hem stays closed, no underwear shown)")
     elif pitch >= 15:
         extra.append("the viewer looks down at her from above, her head larger and her feet smaller in the frame")
     if a > 105:
@@ -229,7 +231,7 @@ def body_lines(card, cids):
     hair = (" ".join(f"{CHARS[x]['name']}'s hair: {hair_text(x, part.split(':',1)[-1])}."
                      for x, part in zip(cids, card["hair"].split("; second:")))
             if len(cids) == 2 else f"Hair: {hair_text(cids[0], card['hair'])}.")
-    return [f"Camera (important): {camera(card['yaw'], card['pitch'], card['shot'])}. Light: {card['light']}. "
+    return [f"Camera (important): {camera(card['yaw'], card['pitch'], card['shot'], card['outfit'])}. Light: {card['light']}. "
             "The camera frames the whole figure naturally, with no close-up on any single body part.",
             f"Pose: {card['pose']}{hand}.",
             f"Outfit: {outfit_text(card['outfit'])}, worn instead of the usual lab outfit.",
