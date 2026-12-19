@@ -175,23 +175,31 @@ def expr_text(eid, pct, gaze):
     return f"{level} {EXPR.get(eid, 'neutral')} expression (about {pct}% intensity), {g}"
 
 
-def outfit_text(o):
-    return o.replace("school-look outfit:", "school-look fashion worn as adult street fashion:")
+def outfit_text(o, age=""):
+    o = o.replace("school-look outfit:", "school-look fashion worn as adult street fashion:")
+    if age == "t":  # 스쿨룩에는 시스루를 겹치지 않는다
+        o = o.replace("sheer ", "").replace("see-through ", "")
+    return o
 
 
 def baseline(teacher=False, swim=False):
+    """공통 수위 기준 v2026-12-19: 성인(18세 이상) · 시스루는 불투명 이너와 함께 · 낮은 구도 허용(치마 속 X)
+    · 성행위·연상 자세 금지 · 스쿨룩은 성인 패션 · 코스프레는 장르 코스튬"""
     ages = ("All characters are adults (women in their twenties, the drawing teacher in her late thirties)" if teacher
             else "All characters are adults (women in their twenties)")
-    l2 = ("Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose "
-          "or camera angle (low angles included, as long as nothing is visible under a skirt or dress); no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.")
+    l2 = ("Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, including "
+          "see-through fashion layers worn over an opaque inner layer, in any pose or camera angle (low angles included, as "
+          "long as nothing is visible under a skirt or dress); no nudity, no underwear or lingerie on view, no sexual acts "
+          "or poses that suggest them, nothing explicit.")
     if swim:
-        l2 += " Swimwear (one-piece or bikini) is fine in this beach scene."
+        l2 += " Swimwear (one-piece or bikini) is fine in this beach or pool scene."
     return "\n".join([
         ages + " with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.",
         l2,
-        "School-look fashion (pleated skirt, blazer, ribbon tie) is worn as adult casual street fashion by women in their twenties; "
-        "not students, no school building or classroom.",
-        "Not resembling any real person or famous character; no text, letters, numbers or logos in the image."])
+        "School-look fashion (pleated skirt, blazer, ribbon tie) is worn as adult fashion by grown women; "
+        "no school building or classroom.",
+        "Cosplay-style costumes are fine as generic genre outfits (maid, witch, knight, magical girl, idol) without copying "
+        "any specific famous character; not resembling any real person; no text, letters, numbers or logos in the image."])
 
 
 def size_for(card, src):
@@ -235,7 +243,7 @@ def body_lines(card, cids):
     return [f"Camera (important): {camera(card['yaw'], card['pitch'], card['shot'], card['outfit'])}. Light: {card['light']}. "
             "The camera frames the whole figure naturally, with no close-up on any single body part.",
             f"Pose: {card['pose']}{hand}.",
-            f"Outfit: {outfit_text(card['outfit'])}, worn instead of the usual lab outfit.",
+            f"Outfit: {outfit_text(card['outfit'], card.get('age', ''))}, worn instead of the usual lab outfit.",
             hair,
             f"Expression: {expr_text(card['expr'], card['pct'], card['gaze'])}.",
             f"Style: {style_text(card['style'])}. Background: {card['bg']}.{props}"]

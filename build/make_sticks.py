@@ -39,10 +39,10 @@ def main():
             if m:
                 need[m.group(1)] = j["size"]
     os.makedirs(os.path.join(HERE, "refs", "pose"), exist_ok=True)
-    found, rows = set(), []
+    found, rows, kpdump = set(), [], {}
     for sid, size in sorted(need.items()):
-        if os.path.exists(os.path.join(HERE, "refs", "pose", sid + ".png")):
-            found.add(sid); rows.append([sid, "", "already there"]); continue
+        if os.path.exists(os.path.join(HERE, "refs", "pose", sid + ".png")) and "--redo" not in sys.argv:
+            found.add(sid); rows.append([sid, "", "already there (관절점은 --redo로 다시 뽑기)"]); continue
         p = os.path.join(src_dir, files[sid])
         img = cv2.imread(p)
         if img is None:
@@ -50,6 +50,8 @@ def main():
         h, w = img.shape[:2]
         kps, scores = body(img)
         people = [(k, s) for k, s in zip(kps, scores) if float(s.mean()) >= 0.3]
+        kpdump[sid] = {"w": w, "h": h, "people": [[[round(float(x), 1), round(float(y), 1), round(float(c), 3)]
+                                                    for (x, y), c in zip(k, s)] for k, s in people]}
         rows.append([sid, len(people), ""])
         print(f"{sid}: 사람 {len(people)}명")
         if not people:
@@ -80,6 +82,11 @@ def main():
         with open(jobs_path, "w", encoding="utf-8") as f:
             for j in jobs:
                 f.write(json.dumps(j, ensure_ascii=False) + "\n")
+    old = {}
+    if os.path.exists(os.path.join(HERE, "poses.json")):
+        old = json.load(open(os.path.join(HERE, "poses.json"), encoding="utf-8"))
+    old.update(kpdump)
+    json.dump(old, open(os.path.join(HERE, "poses.json"), "w", encoding="utf-8"))  # 구도·신체 비율 계산용 관절점
     with open(os.path.join(HERE, "poses_found.csv"), "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows([["id", "people", "note"]] + rows)
     print(f"막대 인형 {len(found)}/{len(need)}장, 막대 인형 없이 만들 줄 {changed}개 → poses_found.csv")
