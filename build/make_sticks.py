@@ -7,6 +7,7 @@
 - sources.csv(같은 폴더)로 원본 파일 이름 → src_NNN 을 찾는다.
 - jobs.jsonl에 나오는 src_NNN만 뽑아 refs/pose/src_NNN.png 로 저장한다(흰 바탕, 그림 크기 = 그 줄의 size).
 - 사람을 못 찾은 그림은 막대 인형 없이 만들도록 jobs.jsonl에서 그 참고 그림과 [POSE] 문장을 지운다.
+- refs/pose 에 이미 src_NNN.png 가 있으면 그대로 쓰고 새로 뽑지 않는다(따로 모아 둔 뼈대 파일을 넣어 두면 됨).
 - 결과 요약: poses_found.csv
 """
 import csv, json, os, re, sys
@@ -40,6 +41,8 @@ def main():
     os.makedirs(os.path.join(HERE, "refs", "pose"), exist_ok=True)
     found, rows = set(), []
     for sid, size in sorted(need.items()):
+        if os.path.exists(os.path.join(HERE, "refs", "pose", sid + ".png")):
+            found.add(sid); rows.append([sid, "", "already there"]); continue
         p = os.path.join(src_dir, files[sid])
         img = cv2.imread(p)
         if img is None:

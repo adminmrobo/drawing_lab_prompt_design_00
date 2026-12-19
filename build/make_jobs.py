@@ -41,6 +41,27 @@ CHARS = {
         ref="refs/chars/teacher_face.png"),
 }
 ORDER = ["haru", "sia", "moa", "teacher"]
+TABLE = json.load(open(os.path.join(ROOT, "data", "ref_table.json"), encoding="utf-8"))
+SHOT_GROUP = {"bust": "bust", "waist": "bust", "thigh": "half", "knee": "half", "full": "full", "long": "full"}
+
+
+def style_group(st):
+    return "real" if any(k in st for k in ("semi-real", "painterly", "pastel")) else "cel"
+
+
+def angle_code(yaw, pitch):
+    y, p = abs(int(yaw)), int(pitch)
+    return "B" if y > 105 else "L" if p <= -15 else "H" if p >= 15 else "S" if y >= 60 else None
+
+
+def id_refs(cid, card):
+    """역할별 참고 그림: [얼굴, 화풍·샷 크기] + [앵글](정면이 아닐 때, 라이브러리에 있으면)"""
+    t = TABLE[cid]
+    refs = [CHARS[cid]["ref"], "refs/lib/" + t[f"{style_group(card['style'])}_{SHOT_GROUP[card['shot']]}"][0]]
+    a = angle_code(card["yaw"], card["pitch"])
+    if a and f"ang_{a}" in t:
+        refs.append("refs/lib/" + t[f"ang_{a}"][0])
+    return refs
 PAIRS = [("haru", "sia"), ("moa", "teacher")]
 
 HAIR = {"H00": "loose", "H01": "half-up with soft curls", "H02": "ponytail", "H03": "wavy ponytail",
@@ -87,7 +108,16 @@ def camera(yaw, pitch, shot):
     s = {"bust": "bust shot from the top of the head to the chest", "waist": "waist-up shot",
          "thigh": "cowboy shot from the head to mid-thigh", "knee": "shot from the head to the knees",
          "full": "full-body shot with the shoes visible", "long": "long shot, the figure small in the wide scene"}[shot]
-    return f"{s}, {h}, {turn}"
+    extra = []
+    if pitch <= -15:
+        extra.append("the viewer looks up at her from below waist height, so her legs look longer and her head smaller in the frame")
+    elif pitch >= 15:
+        extra.append("the viewer looks down at her from above, her head larger and her feet smaller in the frame")
+    if a > 105:
+        extra.append("her back and one shoulder face the camera and she turns her face back over the shoulder")
+    elif 30 <= a <= 105:
+        extra.append("her body is clearly turned away from the camera, not facing it squarely")
+    return f"{s}, {h}, {turn}" + ("; " + "; ".join(extra) if extra else "")
 
 
 def style_text(st):
@@ -154,14 +184,18 @@ def size_for(card, src):
 
 def one(card, src, cid, use_pose=True):
     c = CHARS[cid]
-    refs = [c["ref"]]
+    refs = id_refs(cid, card)
     pose_ref = f"refs/pose/src_{card['id']}.png"
     lines = [f"One adult woman only: {c['name']}, {c['age']}, {c['core']}."]
-    mark = (f"{LOCAL_MARK} Picture 1 is the face reference for {c['name']}: use it only for her face, eyes and hair colors; "
-            "do not copy its outfit, framing or background. ")
+    mark = (f"{LOCAL_MARK} Picture 1 shows {c['name']}'s face: copy her face, eyes, hairstyle and hair colors. "
+            f"Picture 2 shows {c['name']} at the same framing and drawing style as this image: copy her adult head-to-body "
+            "proportions and the line and shading style. ")
+    if len(refs) == 3:
+        mark += f"Picture 3 shows {c['name']} from a similar camera angle: copy how the angle changes her body in the frame. "
+    mark += "Do not copy the outfits, poses or backgrounds of these pictures. "
     if use_pose:
         refs.append(pose_ref)
-        mark += ("[POSE] Picture 2 is a stick-figure pose guide: follow only its body pose and limb positions; "
+        mark += (f"[POSE] Picture {len(refs)} is a stick-figure pose guide: follow only its body pose and limb positions; "
                  "never draw the stick figure, its lines or dots. ")
     lines.append(mark + TEXT_FREE)
     lines += body_lines(card, [cid])
@@ -177,9 +211,9 @@ def body_lines(card, cids):
     hair = (" ".join(f"{CHARS[x]['name']}'s hair: {hair_text(x, part.split(':',1)[-1])}."
                      for x, part in zip(cids, card["hair"].split("; second:")))
             if len(cids) == 2 else f"Hair: {hair_text(cids[0], card['hair'])}.")
-    return [f"Pose: {card['pose']}{hand}.",
-            f"Camera: {camera(card['yaw'], card['pitch'], card['shot'])}. Light: {card['light']}. "
+    return [f"Camera (important): {camera(card['yaw'], card['pitch'], card['shot'])}. Light: {card['light']}. "
             "The camera frames the whole figure naturally, with no close-up on any single body part.",
+            f"Pose: {card['pose']}{hand}.",
             f"Outfit: {outfit_text(card['outfit'])}, worn instead of the usual lab outfit.",
             hair,
             f"Expression: {expr_text(card['expr'], card['pct'], card['gaze'])}.",
@@ -193,14 +227,14 @@ def pair(card, src, a, b):
     card2 = {k: sub(v) if isinstance(v, str) else v for k, v in card.items()}
     card2["hair"] = card["hair"]
     lines = [f"Exactly two adult women: {A['name']} ({A['age']}, {A['core']}) and {B['name']} ({B['age']}, {B['core']}).",
-             f"{LOCAL_MARK} Picture 1 is the face reference for {A['name']}, Picture 2 is the face reference for {B['name']}: "
-             "use them only for faces, eyes and hair colors; do not copy outfits, framing or backgrounds. "
-             "[POSE] Picture 3 is a stick-figure pose guide for both women: follow only the body poses; "
+             f"{LOCAL_MARK} Pictures 1 and 2 show {A['name']}; Pictures 3 and 4 show {B['name']}: copy each one's face, "
+             "hairstyle, hair colors and adult proportions and the drawing style; do not copy outfits, poses, framing or backgrounds. "
+             "[POSE] Picture 5 is a stick-figure pose guide for both women: follow only the body poses; "
              "never draw the stick figures, lines or dots. " + TEXT_FREE]
     lines += body_lines(card2, [a, b])
     lines.append(baseline(b == "teacher" or a == "teacher"))
     return dict(key=f"pd_{card['id']}_{a}_{b}", size=size_for(card, src),
-                refs=[A["ref"], B["ref"], f"refs/pose/src_{card['id']}.png"], prompt="\n".join(lines),
+                refs=id_refs(a, card)[:2] + id_refs(b, card)[:2] + [f"refs/pose/src_{card['id']}.png"], prompt="\n".join(lines),
                 engine="qwen-local", page="gallery", part=card["id"], alt=f"src_{card['id']} → {A['name']}+{B['name']}")
 
 

@@ -1,0 +1,169 @@
+{
+ "haru": {
+  "cel_full": [
+   "haru_cel_full.png",
+   "L0564"
+  ],
+  "cel_half": [
+   "haru_cel_half.png",
+   "L0564"
+  ],
+  "cel_bust": [
+   "haru_cel_bust.png",
+   "L0564"
+  ],
+  "real_full": [
+   "haru_real_full.png",
+   "L1376"
+  ],
+  "real_half": [
+   "haru_real_half.png",
+   "L1376"
+  ],
+  "real_bust": [
+   "haru_real_bust.png",
+   "L1376"
+  ],
+  "ang_L": [
+   "haru_ang_L.png",
+   "L1357"
+  ],
+  "ang_B": [
+   "haru_ang_B.png",
+   "L0336"
+  ],
+  "ang_S": [
+   "haru_ang_S.png",
+   "L1315"
+  ],
+  "ang_H": [
+   "haru_ang_H.png",
+   "L1296"
+  ]
+ },
+ "sia": {
+  "cel_full": [
+   "sia_cel_full.png",
+   "L0549"
+  ],
+  "cel_half": [
+   "sia_cel_half.png",
+   "L0549"
+  ],
+  "cel_bust": [
+   "sia_cel_bust.png",
+   "L0549"
+  ],
+  "real_full": [
+   "sia_real_full.png",
+   "L1231"
+  ],
+  "real_half": [
+   "sia_real_half.png",
+   "L1231"
+  ],
+  "real_bust": [
+   "sia_real_bust.png",
+   "L1231"
+  ],
+  "ang_L": [
+   "sia_ang_L.png",
+   "L1359"
+  ],
+  "ang_B": [
+   "sia_ang_B.png",
+   "L0104"
+  ],
+  "ang_S": [
+   "sia_ang_S.png",
+   "L0153"
+  ],
+  "ang_H": [
+   "sia_ang_H.png",
+   "L0235"
+  ]
+ },
+ "moa": {
+  "cel_full": [
+   "moa_cel_full.png",
+   "L0036"
+  ],
+  "cel_half": [
+   "moa_cel_half.png",
+   "L0036"
+  ],
+  "cel_bust": [
+   "moa_cel_bust.png",
+   "L0036"
+  ],
+  "real_full": [
+   "moa_real_full.png",
+   "L1184"
+  ],
+  "real_half": [
+   "moa_real_half.png",
+   "L1184"
+  ],
+  "real_bust": [
+   "moa_real_bust.png",
+   "L1184"
+  ],
+  "ang_L": [
+   "moa_ang_L.png",
+   "L0172"
+  ],
+  "ang_B": [
+   "moa_ang_B.png",
+   "L0088"
+  ],
+  "ang_S": [
+   "moa_ang_S.png",
+   "L0389"
+  ],
+  "ang_H": [
+   "moa_ang_H.png",
+   "L0529"
+  ]
+ },
+ "teacher": {
+  "cel_full": [
+   "teacher_cel_full.png",
+   "L0154"
+  ],
+  "cel_half": [
+   "teacher_cel_half.png",
+   "L0154"
+  ],
+  "cel_bust": [
+   "teacher_cel_bust.png",
+   "L0154"
+  ],
+  "real_full": [
+   "teacher_cel_full.png",
+   "L0154",
+   "(셀로 대신: 실사풍 라이브러리 그림의 머리 모양이 흔들림)"
+  ],
+  "real_half": [
+   "teacher_cel_half.png",
+   "L0154",
+   "(셀로 대신: 실사풍 라이브러리 그림의 머리 모양이 흔들림)"
+  ],
+  "real_bust": [
+   "teacher_cel_bust.png",
+   "L0154",
+   "(셀로 대신: 실사풍 라이브러리 그림의 머리 모양이 흔들림)"
+  ],
+  "ang_L": [
+   "teacher_ang_L.png",
+   "L0166"
+  ],
+  "ang_S": [
+   "teacher_ang_S.png",
+   "L0074"
+  ],
+  "ang_H": [
+   "teacher_ang_H.png",
+   "L0170"
+  ]
+ }
+}
