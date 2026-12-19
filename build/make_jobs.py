@@ -41,6 +41,7 @@ CHARS = {
         ref="refs/chars/teacher_face.png"),
 }
 ORDER = ["haru", "sia", "moa", "teacher"]
+REPRESENTATIVE = open(os.path.join(ROOT, "data", "representative.txt")).read().strip().split(",")
 TABLE = json.load(open(os.path.join(ROOT, "data", "ref_table.json"), encoding="utf-8"))
 SHOT_GROUP = {"bust": "bust", "waist": "bust", "thigh": "half", "knee": "half", "full": "full", "long": "full"}
 
@@ -278,6 +279,7 @@ def main():
     ap.add_argument("--ids"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--control", default="", help="막대 인형 없이 하루만 한 장 더 (비교용)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--plan3", action="store_true", help="원본마다 한 명씩 돌아가며 + 대표 원본은 네 명 모두")
     a = ap.parse_args()
     cards = list(csv.DictReader(open(os.path.join(ROOT, "data", "cards.tsv"), encoding="utf-8"), delimiter="\t"))
     srcs = {r["id"][4:]: r for r in csv.DictReader(open(os.path.join(ROOT, "data", "sources.csv"), encoding="utf-8"))}
@@ -285,16 +287,33 @@ def main():
     ids = [c["id"] for c in cards if c["id"] not in EXCLUDE] if a.all else a.ids.split(",")
     by = {c["id"]: c for c in cards}
     jobs = []
-    for i in ids:
+    rep = set(REPRESENTATIVE) if a.plan3 else None
+    for n, i in enumerate(ids):
         c = by[i]
+        seed = 20261219 + int(i)
+        if a.plan3 and i not in rep:
+            if c["p"] == "2":
+                g = group(c, srcs[i], PAIRS[n % 2])
+            elif c["p"] == "3":
+                g = group(c, srcs[i], TRIOS[n % 2])
+            else:
+                g = one(c, srcs[i], ORDER[n % 4])
+            g["seed"] = seed
+            jobs.append(g)
+            continue
+        before = len(jobs)
         if c["p"] == "2":
             jobs += [group(c, srcs[i], g) for g in PAIRS]
         elif c["p"] == "3":
             jobs += [group(c, srcs[i], g) for g in TRIOS]
         else:
             jobs += [one(c, srcs[i], cid) for cid in ORDER]
+        for j in jobs[before:]:
+            j["seed"] = seed
     for i in filter(None, a.control.split(",")):
-        jobs.append(one(by[i], srcs[i], "haru", use_pose=False))
+        j = one(by[i], srcs[i], "haru", use_pose=False)
+        j["seed"] = 20261219 + int(i)
+        jobs.append(j)
     with open(a.out, "w", encoding="utf-8") as f:
         for j in jobs:
             f.write(json.dumps(j, ensure_ascii=False) + "\n")
