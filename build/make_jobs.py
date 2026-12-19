@@ -31,7 +31,7 @@ CHARS = {
         name="Moa", age="a woman in her twenties",
         core=("big round amber-brown eyes, light peach skin with a soft blush, no glasses"),
         hair_base="long waist-length ash-beige hair with soft wavy ends and neat bangs",
-        hair_keep="a thin white ribbon tied over the left ear, no headband",
+        hair_keep="a white frilled headband and a thin white ribbon tied over the left ear",
         ref="refs/chars/moa_face.png"),
     "teacher": dict(
         name="the drawing teacher", age="a woman in her late thirties with a mature adult face",
@@ -55,10 +55,17 @@ def angle_code(yaw, pitch):
     return "B" if y > 105 else "L" if p <= -15 else "H" if p >= 15 else "S" if y >= 60 else None
 
 
+GROUPS = json.load(open(os.path.join(ROOT, "data", "groups.json"), encoding="utf-8"))
+OUTFIT = json.load(open(os.path.join(ROOT, "data", "group_outfit_refs.json"), encoding="utf-8"))
+
+
 def id_refs(cid, card):
-    """역할별 참고 그림: [얼굴, 화풍·샷 크기] + [앵글](정면이 아닐 때, 라이브러리에 있으면)"""
+    """역할별 참고 그림: [얼굴, 화풍·샷 크기] + [묶음 옷 ref](그 묶음 배역일 때) + [앵글](정면이 아닐 때)"""
     t = TABLE[cid]
     refs = [CHARS[cid]["ref"], "refs/lib/" + t[f"{style_group(card['style'])}_{SHOT_GROUP[card['shot']]}"][0]]
+    g = GROUPS["groups"].get(card["id"])
+    if g and GROUPS["cast"][g] == cid and OUTFIT.get(g):
+        refs.append("refs/lib/" + OUTFIT[g])
     a = angle_code(card["yaw"], card["pitch"])
     if a and f"ang_{a}" in t:
         refs.append("refs/lib/" + t[f"ang_{a}"][0])
@@ -219,8 +226,12 @@ def one(card, src, cid, use_pose=True):
     mark = (f"{LOCAL_MARK} Picture 1 shows {c['name']}'s face: {face}. "
             f"Picture 2 shows {c['name']} at the same framing and drawing style as this image: copy her adult head-to-body "
             "proportions and the line and shading style. ")
-    if len(refs) == 3:
-        mark += f"Picture 3 shows {c['name']} from a similar camera angle: copy how the angle changes her body in the frame. "
+    for k, r in enumerate(refs[2:], 3):
+        if "_G" in r:
+            mark += (f"Picture {k} shows {c['name']} in clothing of the same kind as this scene: use it only as a guide to how "
+                     "this kind of outfit sits on her body, but follow the Outfit line below for the actual outfit. ")
+        else:
+            mark += f"Picture {k} shows {c['name']} from a similar camera angle: copy how the angle changes her body in the frame. "
     mark += "Do not copy the outfits, poses or backgrounds of these pictures. "
     if use_pose:
         refs.append(pose_ref)
@@ -288,6 +299,7 @@ def main():
     ap.add_argument("--control", default="", help="막대 인형 없이 하루만 한 장 더 (비교용)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--plan3", action="store_true", help="원본마다 한 명씩 돌아가며 + 대표 원본은 네 명 모두")
+    ap.add_argument("--groups", action="store_true", help="묶음 배역: 원본마다 묶음 배역 한 명 + 묶음 대표 3장은 네 명 모두")
     a = ap.parse_args()
     cards = list(csv.DictReader(open(os.path.join(ROOT, "data", "cards.tsv"), encoding="utf-8"), delimiter="\t"))
     srcs = {r["id"][4:]: r for r in csv.DictReader(open(os.path.join(ROOT, "data", "sources.csv"), encoding="utf-8"))}
@@ -296,9 +308,25 @@ def main():
     by = {c["id"]: c for c in cards}
     jobs = []
     rep = set(REPRESENTATIVE) if a.plan3 else None
+    if a.groups:
+        R = GROUPS["reps"]
+        reps = [x for g in ("G1", "G2", "G3", "G4", "G5", "G6") for x in R[g]] + [R["G7m"][0], R["G7c"][0], R["G7k"][0]]
+        ids = reps + [i for i in ids if i not in reps]  # 대표 비교가 맨 앞
+        rep = set(reps)
     for n, i in enumerate(ids):
         c = by[i]
         seed = 20261219 + int(i)
+        if a.groups and i not in rep:
+            cast = GROUPS["cast"][GROUPS["groups"][i]]
+            if c["p"] == "2":
+                g = group(c, srcs[i], next(pr for pr in PAIRS if cast in pr))
+            elif c["p"] == "3":
+                g = group(c, srcs[i], next(t for t in TRIOS if cast in t))
+            else:
+                g = one(c, srcs[i], cast)
+            g["seed"] = seed; g["group"] = GROUPS["groups"][i]
+            jobs.append(g)
+            continue
         if a.plan3 and i not in rep:
             if c["p"] == "2":
                 g = group(c, srcs[i], PAIRS[n % 2])
