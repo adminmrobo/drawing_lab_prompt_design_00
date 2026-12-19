@@ -60,6 +60,8 @@ STYLE_WORDS = [
     ("painterly", "soft painterly anime illustration with gentle brush-like shading and a warm atmosphere"),
     ("cel", "clean anime cel shading, crisp dark lineart, shadows in two or three flat steps"),
     ("flat", "flat anime colors with simple shading"),
+    ("fantasy", "glossy fantasy anime illustration with luminous highlights"),
+    ("pastel", "soft pastel anime illustration with gentle gradient shading"),
 ]
 STYLE_EXTRA = {"glossy": "glossy highlights", "pastel": "pastel color palette", "fantasy": "soft fantasy glow",
                "bold": "bold thick outlines", "bright": "bright saturated colors", "soft": "soft light edges",
