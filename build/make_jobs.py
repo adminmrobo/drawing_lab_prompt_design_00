@@ -182,7 +182,7 @@ def baseline(teacher=False, swim=False):
     ages = ("All characters are adults (women in their twenties, the drawing teacher in her late thirties)" if teacher
             else "All characters are adults (women in their twenties)")
     l2 = ("Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose "
-          "or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.")
+          "or camera angle (low angles included, as long as nothing is visible under a skirt or dress); no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.")
     if swim:
         l2 += " Swimwear (one-piece or bikini) is fine in this beach scene."
     return "\n".join([
@@ -281,7 +281,8 @@ def main():
     a = ap.parse_args()
     cards = list(csv.DictReader(open(os.path.join(ROOT, "data", "cards.tsv"), encoding="utf-8"), delimiter="\t"))
     srcs = {r["id"][4:]: r for r in csv.DictReader(open(os.path.join(ROOT, "data", "sources.csv"), encoding="utf-8"))}
-    ids = [c["id"] for c in cards] if a.all else a.ids.split(",")
+    EXCLUDE = {"477"}  # 작가가 AI 사용을 원하지 않는다고 그림에 밝힘 (2026-12-19 제외 결정)
+    ids = [c["id"] for c in cards if c["id"] not in EXCLUDE] if a.all else a.ids.split(",")
     by = {c["id"]: c for c in cards}
     jobs = []
     for i in ids:
