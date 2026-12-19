@@ -1,0 +1,231 @@
+# -*- coding: utf-8 -*-
+"""분석 카드(data/cards_raw.tsv) → 로컬 Qwen-Image-2.1 jobs.jsonl.
+
+python3 build/make_jobs.py --ids 001,014,... --out docs/jobs_pilot.jsonl [--control 001,014]
+python3 build/make_jobs.py --all --out docs/jobs_all.jsonl
+
+프롬프트 8줄: 주제 · 포즈 · 구도와 빛 · 옷 · 머리 · 표정 · 화풍과 배경 · 수위 기준선.
+같은 원본의 네 모델은 1줄(인물)과 5줄(머리)만 다르다.
+"""
+import argparse, csv, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOCAL_MARK = "Local rules (Qwen):"   # qwen_local.localize()가 이 표시를 보면 프롬프트를 다시 고치지 않는다
+TEXT_FREE = ("Nothing anywhere looks like writing: no letters, no numbers, no logos, no brand marks, "
+             "no signatures, no watermarks; bags, caps, shirts and devices are plain.")
+
+CHARS = {
+    "haru": dict(
+        name="Haru", age="a woman in her twenties",
+        core=("big bright blue eyes, light peach skin, no glasses"),
+        hair_base="long straight waist-length pink hair with navy blue streaks, a thick navy streak down the center of the bangs",
+        hair_keep="two round messy hair buns on top of the head and a small ahoge",
+        ref="refs/chars/haru_face.png"),
+    "sia": dict(
+        name="Sia", age="a woman in her twenties",
+        core=("calm gray eyes with slightly lowered lids, small silver drop earrings, light peach skin, no glasses"),
+        hair_base="long straight waist-length jet-black hair with side-swept bangs and two thin strands framing the face",
+        hair_keep="no hair accessories at all (a plain charcoal hair tie only if the hair is tied)",
+        ref="refs/chars/sia_face.png"),
+    "moa": dict(
+        name="Moa", age="a woman in her twenties",
+        core=("big round amber-brown eyes, light peach skin with a soft blush, no glasses"),
+        hair_base="long waist-length ash-beige hair with soft wavy ends and neat bangs",
+        hair_keep="a thin white ribbon tied over the left ear, no headband",
+        ref="refs/chars/moa_face.png"),
+    "teacher": dict(
+        name="the drawing teacher", age="a woman in her late thirties with a mature adult face",
+        core=("gray eyes with long horizontal adult eye shape, a defined nose, no glasses"),
+        hair_base="straight chin-length dark navy bob",
+        hair_keep="a yellow pencil tucked behind the left ear",
+        ref="refs/chars/teacher_face.png"),
+}
+ORDER = ["haru", "sia", "moa", "teacher"]
+PAIRS = [("haru", "sia"), ("moa", "teacher")]
+
+HAIR = {"H00": "loose", "H01": "half-up with soft curls", "H02": "ponytail", "H03": "wavy ponytail",
+        "H04": "side ponytail", "H05": "high twin ponytails", "H06": "loose side twist over one shoulder",
+        "H07": "side rope braid over one shoulder", "H08": "twin braids", "H09": "half-up with a small braid",
+        "H10": "loose with gentle waves", "H11": "loose and flowing", "H12": "loose", "H13": "half-up tied back",
+        "H14": "French twist updo", "H15": "tucked updo", "H16": "side chignon", "H17": "full bun",
+        "H18": "top knot", "H19": "braided bun", "H20": "loose", "H21": "loose"}
+UPDO = {"H14", "H15", "H16", "H17", "H18", "H19"}
+EXPR = {}
+for e in json.load(open(os.path.join(ROOT, "data", "expressions.json"), encoding="utf-8")):
+    EXPR.setdefault(e["id"], e["en"].split("(")[0].strip().lower())
+
+STYLE_WORDS = [
+    ("semi-real", "semi-realistic anime illustration: soft blended gradient shading, warm bounce light, thin colored lineart, "
+                  "smooth glossy skin without pores, background softly blurred with depth of field"),
+    ("painterly", "soft painterly anime illustration with gentle brush-like shading and a warm atmosphere"),
+    ("cel", "clean anime cel shading, crisp dark lineart, shadows in two or three flat steps"),
+    ("flat", "flat anime colors with simple shading"),
+]
+STYLE_EXTRA = {"glossy": "glossy highlights", "pastel": "pastel color palette", "fantasy": "soft fantasy glow",
+               "bold": "bold thick outlines", "bright": "bright saturated colors", "soft": "soft light edges",
+               "clean": "tidy clean finish"}
+
+
+def camera(yaw, pitch, shot):
+    yaw, pitch = int(yaw), int(pitch)
+    a = abs(yaw)
+    turn = ("facing the camera" if a < 10 else "turned slightly, almost frontal" if a < 30 else
+            "three-quarter view" if a < 75 else "side profile view" if a <= 105 else
+            "seen from behind at three-quarters, turning her head back")
+    if pitch <= -20:
+        h = f"low angle, camera below looking up (about {abs(pitch)} degrees)"
+    elif pitch < -5:
+        h = "slightly low angle"
+    elif pitch >= 20:
+        h = f"high angle, camera above looking down (about {pitch} degrees)"
+    elif pitch > 5:
+        h = "slightly high angle"
+    else:
+        h = "eye-level camera"
+    s = {"bust": "bust shot from the top of the head to the chest", "waist": "waist-up shot",
+         "thigh": "cowboy shot from the head to mid-thigh", "knee": "shot from the head to the knees",
+         "full": "full-body shot with the shoes visible", "long": "long shot, the figure small in the wide scene"}[shot]
+    return f"{s}, {h}, {turn}"
+
+
+def style_text(st):
+    base = next(t for k, t in STYLE_WORDS if k in st)
+    extra = [v for k, v in STYLE_EXTRA.items() if k in st]
+    return base + ("; " + ", ".join(extra) if extra else "")
+
+
+def hair_text(cid, card_hair):
+    c = CHARS[cid]
+    main, _, wear = card_hair.partition(";")
+    hid = main.strip()[:3]
+    windy = bool(re.search(r"blow|wind|stream|flowing", main))
+    if cid == "teacher":
+        style = c["hair_base"] + (", strands lifted by the wind" if windy else "")
+        t = f"{style}; she keeps her bob whatever the reference hairstyle is, with {c['hair_keep']}"
+    else:
+        how = HAIR.get(hid, "loose")
+        if hid == "H02":
+            how = ("high ponytail" if "high" in main else "low side ponytail" if "side" in main
+                   else "low ponytail" if "low" in main else "ponytail")
+        keep = c["hair_keep"]
+        if cid == "haru" and hid in UPDO:
+            keep = "a small ahoge (the two buns become part of the updo)"
+        t = f"her {c['hair_base']}, styled {how}" + (", blowing in the wind" if windy else "") + f"; {keep}"
+    wear = wear.strip()
+    if wear:
+        t += f"; wearing {wear if wear.split()[0] in ('a','an','the') else ('an ' if wear[0] in 'aeiou' else 'a ') + wear}"
+    return t
+
+
+def expr_text(eid, pct, gaze):
+    pct = int(pct)
+    level = "subtle" if pct <= 30 else "clear" if pct <= 60 else "strong"
+    g = gaze.replace("viewer", "looking at the viewer")
+    return f"{level} {EXPR.get(eid, 'neutral')} expression (about {pct}% intensity), {g}"
+
+
+def outfit_text(o):
+    return o.replace("school-look outfit:", "school-look fashion worn as adult street fashion:")
+
+
+def baseline(teacher=False, swim=False):
+    ages = ("All characters are adults (women in their twenties, the drawing teacher in her late thirties)" if teacher
+            else "All characters are adults (women in their twenties)")
+    l2 = ("Broadcast-safe, general TV level: natural adult body shapes and fitted everyday clothing are fine, in any pose "
+          "or camera angle; no nudity, no underwear or lingerie, no see-through clothing, nothing explicit.")
+    if swim:
+        l2 += " Swimwear (one-piece or bikini) is fine in this beach scene."
+    return "\n".join([
+        ages + " with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.",
+        l2,
+        "School-look fashion (pleated skirt, blazer, ribbon tie) is worn as adult casual street fashion by women in their twenties; "
+        "not students, no school building or classroom.",
+        "Not resembling any real person or famous character; no text, letters, numbers or logos in the image."])
+
+
+def size_for(card, src):
+    w, h = int(src["w"]), int(src["h"])
+    if w > h:
+        return "1536x1024"
+    return "1024x1024" if card["shot"] == "bust" else "1024x1536"
+
+
+def one(card, src, cid, use_pose=True):
+    c = CHARS[cid]
+    refs = [c["ref"]]
+    pose_ref = f"refs/pose/src_{card['id']}.png"
+    lines = [f"One adult woman only: {c['name']}, {c['age']}, {c['core']}."]
+    mark = (f"{LOCAL_MARK} Picture 1 is the face reference for {c['name']}: use it only for her face, eyes and hair colors; "
+            "do not copy its outfit, framing or background. ")
+    if use_pose:
+        refs.append(pose_ref)
+        mark += ("[POSE] Picture 2 is a stick-figure pose guide: follow only its body pose and limb positions; "
+                 "never draw the stick figure, its lines or dots. ")
+    lines.append(mark + TEXT_FREE)
+    lines += body_lines(card, [cid])
+    lines.append(baseline(cid == "teacher", "swimwear" in card["expo"]))
+    return dict(key=f"pd_{card['id']}_{cid}" + ("" if use_pose else "_nopose"), size=size_for(card, src),
+                refs=refs, prompt="\n".join(lines), engine="qwen-local",
+                page="gallery", part=card["id"], alt=f"src_{card['id']} → {c['name']}")
+
+
+def body_lines(card, cids):
+    hand = "" if card["hand"] == "not visible" else f"; hands: {card['hand']}"
+    props = "" if card["props"] == "none" else f" Props: {card['props']}."
+    hair = (" ".join(f"{CHARS[x]['name']}'s hair: {hair_text(x, part.split(':',1)[-1])}."
+                     for x, part in zip(cids, card["hair"].split("; second:")))
+            if len(cids) == 2 else f"Hair: {hair_text(cids[0], card['hair'])}.")
+    return [f"Pose: {card['pose']}{hand}.",
+            f"Camera: {camera(card['yaw'], card['pitch'], card['shot'])}. Light: {card['light']}. "
+            "The camera frames the whole figure naturally, with no close-up on any single body part.",
+            f"Outfit: {outfit_text(card['outfit'])}, worn instead of the usual lab outfit.",
+            hair,
+            f"Expression: {expr_text(card['expr'], card['pct'], card['gaze'])}.",
+            f"Style: {style_text(card['style'])}. Background: {card['bg']}.{props}"]
+
+
+def pair(card, src, a, b):
+    A, B = CHARS[a], CHARS[b]
+    sub = lambda s: s.replace("the second", B["name"]).replace("the first", A["name"]).replace("first:", f"{A['name']}:").replace("second:", f"{B['name']}:").replace(
+        "first ", f"{A['name']} ").replace("second ", f"{B['name']} ").replace("both:", "both women:")
+    card2 = {k: sub(v) if isinstance(v, str) else v for k, v in card.items()}
+    card2["hair"] = card["hair"]
+    lines = [f"Exactly two adult women: {A['name']} ({A['age']}, {A['core']}) and {B['name']} ({B['age']}, {B['core']}).",
+             f"{LOCAL_MARK} Picture 1 is the face reference for {A['name']}, Picture 2 is the face reference for {B['name']}: "
+             "use them only for faces, eyes and hair colors; do not copy outfits, framing or backgrounds. "
+             "[POSE] Picture 3 is a stick-figure pose guide for both women: follow only the body poses; "
+             "never draw the stick figures, lines or dots. " + TEXT_FREE]
+    lines += body_lines(card2, [a, b])
+    lines.append(baseline(b == "teacher" or a == "teacher"))
+    return dict(key=f"pd_{card['id']}_{a}_{b}", size=size_for(card, src),
+                refs=[A["ref"], B["ref"], f"refs/pose/src_{card['id']}.png"], prompt="\n".join(lines),
+                engine="qwen-local", page="gallery", part=card["id"], alt=f"src_{card['id']} → {A['name']}+{B['name']}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ids"); ap.add_argument("--all", action="store_true")
+    ap.add_argument("--control", default="", help="막대 인형 없이 하루만 한 장 더 (비교용)")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    cards = list(csv.DictReader(open(os.path.join(ROOT, "data", "cards_raw.tsv"), encoding="utf-8"), delimiter="\t"))
+    srcs = {r["id"][4:]: r for r in csv.DictReader(open(os.path.join(ROOT, "data", "sources.csv"), encoding="utf-8"))}
+    ids = [c["id"] for c in cards] if a.all else a.ids.split(",")
+    by = {c["id"]: c for c in cards}
+    jobs = []
+    for i in ids:
+        c = by[i]
+        if c["p"] == "2":
+            jobs += [pair(c, srcs[i], x, y) for x, y in PAIRS]
+        else:
+            jobs += [one(c, srcs[i], cid) for cid in ORDER]
+    for i in filter(None, a.control.split(",")):
+        jobs.append(one(by[i], srcs[i], "haru", use_pose=False))
+    with open(a.out, "w", encoding="utf-8") as f:
+        for j in jobs:
+            f.write(json.dumps(j, ensure_ascii=False) + "\n")
+    print(len(jobs), "jobs →", a.out)
+
+
+if __name__ == "__main__":
+    main()
