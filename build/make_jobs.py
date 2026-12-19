@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""분석 카드(data/cards_raw.tsv) → 로컬 Qwen-Image-2.1 jobs.jsonl.
+"""분석 카드(data/cards.tsv) → 로컬 Qwen-Image-2.1 jobs.jsonl.
 
 python3 build/make_jobs.py --ids 001,014,... --out docs/jobs_pilot.jsonl [--control 001,014]
 python3 build/make_jobs.py --all --out docs/jobs_all.jsonl
@@ -63,6 +63,20 @@ def id_refs(cid, card):
         refs.append("refs/lib/" + t[f"ang_{a}"][0])
     return refs
 PAIRS = [("haru", "sia"), ("moa", "teacher")]
+TRIOS = [("haru", "sia", "moa"), ("sia", "moa", "teacher")]
+YOUNG_TEACHER = dict(
+    name="the drawing teacher", age=("the drawing teacher as her younger self, an adult woman of about 23 with a fresh young-adult "
+                                     "face (still clearly an adult, never a teenager)"),
+    core="gray eyes, a defined nose, no glasses")
+
+
+def char(cid, card):
+    """작화선생 규칙: 10대·20대 옷(age t·y)을 입는 그림에서는 20대 초반의 성인 모습으로 바꾼다."""
+    c = dict(CHARS[cid])
+    if cid == "teacher" and card.get("age") in ("t", "y"):
+        c.update(YOUNG_TEACHER)
+        c["young"] = True
+    return c
 
 HAIR = {"H00": "loose", "H01": "half-up with soft curls", "H02": "ponytail", "H03": "wavy ponytail",
         "H04": "side ponytail", "H05": "high twin ponytails", "H06": "loose side twist over one shoulder",
@@ -83,6 +97,8 @@ STYLE_WORDS = [
     ("flat", "flat anime colors with simple shading"),
     ("fantasy", "glossy fantasy anime illustration with luminous highlights"),
     ("pastel", "soft pastel anime illustration with gentle gradient shading"),
+    ("comic", "sketchy gray comic anime illustration"),
+    ("retro", "retro 1990s print look, semi-realistic anime illustration"),
 ]
 STYLE_EXTRA = {"glossy": "glossy highlights", "pastel": "pastel color palette", "fantasy": "soft fantasy glow",
                "bold": "bold thick outlines", "bright": "bright saturated colors", "soft": "soft light edges",
@@ -121,7 +137,7 @@ def camera(yaw, pitch, shot):
 
 
 def style_text(st):
-    base = next(t for k, t in STYLE_WORDS if k in st)
+    base = next((t for k, t in STYLE_WORDS if k in st), "clean anime cel shading")
     extra = [v for k, v in STYLE_EXTRA.items() if k in st]
     return base + ("; " + ", ".join(extra) if extra else "")
 
@@ -183,11 +199,13 @@ def size_for(card, src):
 
 
 def one(card, src, cid, use_pose=True):
-    c = CHARS[cid]
+    c = char(cid, card)
     refs = id_refs(cid, card)
     pose_ref = f"refs/pose/src_{card['id']}.png"
     lines = [f"One adult woman only: {c['name']}, {c['age']}, {c['core']}."]
-    mark = (f"{LOCAL_MARK} Picture 1 shows {c['name']}'s face: copy her face, eyes, hairstyle and hair colors. "
+    face = ("copy her hairstyle, hair colors and the pencil behind her ear, but draw her face younger, about 23"
+            if c.get("young") else "copy her face, eyes, hairstyle and hair colors")
+    mark = (f"{LOCAL_MARK} Picture 1 shows {c['name']}'s face: {face}. "
             f"Picture 2 shows {c['name']} at the same framing and drawing style as this image: copy her adult head-to-body "
             "proportions and the line and shading style. ")
     if len(refs) == 3:
@@ -199,7 +217,7 @@ def one(card, src, cid, use_pose=True):
                  "never draw the stick figure, its lines or dots. ")
     lines.append(mark + TEXT_FREE)
     lines += body_lines(card, [cid])
-    lines.append(baseline(cid == "teacher", "swimwear" in card["expo"]))
+    lines.append(baseline(cid == "teacher" and not c.get("young"), "swimwear" in card["expo"]))
     return dict(key=f"pd_{card['id']}_{cid}" + ("" if use_pose else "_nopose"), size=size_for(card, src),
                 refs=refs, prompt="\n".join(lines), engine="qwen-local",
                 page="gallery", part=card["id"], alt=f"src_{card['id']} → {c['name']}")
@@ -220,22 +238,37 @@ def body_lines(card, cids):
             f"Style: {style_text(card['style'])}. Background: {card['bg']}.{props}"]
 
 
-def pair(card, src, a, b):
-    A, B = CHARS[a], CHARS[b]
-    sub = lambda s: s.replace("the second", B["name"]).replace("the first", A["name"]).replace("first:", f"{A['name']}:").replace("second:", f"{B['name']}:").replace(
-        "first ", f"{A['name']} ").replace("second ", f"{B['name']} ").replace("both:", "both women:")
+def group(card, src, cids):
+    C = [char(x, card) for x in cids]
+    names = [c["name"] for c in C]
+    order = ["first", "second", "third"]
+
+    def sub(t):
+        for o, n in zip(order, names):
+            t = t.replace(f"the {o}", n).replace(f"{o}:", f"{n}:").replace(f"{o} ", f"{n} ")
+        return t.replace("both:", "both women:").replace("all:", "all of them:")
     card2 = {k: sub(v) if isinstance(v, str) else v for k, v in card.items()}
     card2["hair"] = card["hair"]
-    lines = [f"Exactly two adult women: {A['name']} ({A['age']}, {A['core']}) and {B['name']} ({B['age']}, {B['core']}).",
-             f"{LOCAL_MARK} Pictures 1 and 2 show {A['name']}; Pictures 3 and 4 show {B['name']}: copy each one's face, "
-             "hairstyle, hair colors and adult proportions and the drawing style; do not copy outfits, poses, framing or backgrounds. "
-             "[POSE] Picture 5 is a stick-figure pose guide for both women: follow only the body poses; "
+    refs, picmap, k = [], [], 1
+    for x, c in zip(cids, C):
+        r = id_refs(x, card)[:2]
+        refs += r
+        picmap.append(f"Pictures {k} and {k + 1} show {c['name']}")
+        k += 2
+    num = {2: "two", 3: "three"}[len(cids)]
+    lines = [f"Exactly {num} adult women: " + "; ".join(f"{c['name']} ({c['age']}, {c['core']})" for c in C) + ".",
+             f"{LOCAL_MARK} " + "; ".join(picmap) + ": copy each one's face, hairstyle, hair colors and adult proportions "
+             "and the drawing style; do not copy outfits, poses, framing or backgrounds. "
+             f"[POSE] Picture {k} is a stick-figure pose guide for all of them: follow only the body poses; "
              "never draw the stick figures, lines or dots. " + TEXT_FREE]
-    lines += body_lines(card2, [a, b])
-    lines.append(baseline(b == "teacher" or a == "teacher"))
-    return dict(key=f"pd_{card['id']}_{a}_{b}", size=size_for(card, src),
-                refs=id_refs(a, card)[:2] + id_refs(b, card)[:2] + [f"refs/pose/src_{card['id']}.png"], prompt="\n".join(lines),
-                engine="qwen-local", page="gallery", part=card["id"], alt=f"src_{card['id']} → {A['name']}+{B['name']}")
+    refs.append(f"refs/pose/src_{card['id']}.png")
+    hairs = card["hair"].replace("; second:", "|").replace("; third:", "|").split("|")
+    body = body_lines(card2, cids[:1])
+    body[3] = " ".join(f"{c['name']}'s hair: {hair_text(x, h.split(':', 1)[-1])}." for x, c, h in zip(cids, C, hairs))
+    lines += body
+    lines.append(baseline(any(x == "teacher" and not c.get("young") for x, c in zip(cids, C))))
+    return dict(key=f"pd_{card['id']}_" + "_".join(cids), size=size_for(card, src), refs=refs, prompt="\n".join(lines),
+                engine="qwen-local", page="gallery", part=card["id"], alt=f"src_{card['id']} → " + "+".join(names))
 
 
 def main():
@@ -244,7 +277,7 @@ def main():
     ap.add_argument("--control", default="", help="막대 인형 없이 하루만 한 장 더 (비교용)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    cards = list(csv.DictReader(open(os.path.join(ROOT, "data", "cards_raw.tsv"), encoding="utf-8"), delimiter="\t"))
+    cards = list(csv.DictReader(open(os.path.join(ROOT, "data", "cards.tsv"), encoding="utf-8"), delimiter="\t"))
     srcs = {r["id"][4:]: r for r in csv.DictReader(open(os.path.join(ROOT, "data", "sources.csv"), encoding="utf-8"))}
     ids = [c["id"] for c in cards] if a.all else a.ids.split(",")
     by = {c["id"]: c for c in cards}
@@ -252,7 +285,9 @@ def main():
     for i in ids:
         c = by[i]
         if c["p"] == "2":
-            jobs += [pair(c, srcs[i], x, y) for x, y in PAIRS]
+            jobs += [group(c, srcs[i], g) for g in PAIRS]
+        elif c["p"] == "3":
+            jobs += [group(c, srcs[i], g) for g in TRIOS]
         else:
             jobs += [one(c, srcs[i], cid) for cid in ORDER]
     for i in filter(None, a.control.split(",")):
