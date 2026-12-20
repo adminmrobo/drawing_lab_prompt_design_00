@@ -20,7 +20,7 @@ CH = {"doctor": ("박사", "총감독 · 해설", "doc", "doctor"), "bot": ("주
       "haru": ("하루", "모델 · 명랑, 스쿨룩·거리 묶음", "asst", "haru"), "sia": ("시아", "모델 · 차분, 스쿨룩 차분·밤·메이드", "sia", "sia"),
       "moa": ("모아", "모델 · 포근, 카페·꽃·마법소녀", "moa", "moa"), "teacher": ("작화선생", "모델 · 30대 후반, 오피스·코스튬", "teach", "teacher")}
 MODELS = ("haru", "sia", "moa", "teacher")
-FILES = [("index.html", "목차")] + [(P["file"], f"{P['no']}부") for P in PARTS] + [("practice/index.html", "연습장")]
+FILES = [("index.html", "목차"), ("analysis.html", "구조 분해실")] + [(P["file"], f"{P['no']}부") for P in PARTS] + [("practice/index.html", "연습장")]
 G = json.load(open(os.path.join(ROOT, "data", "groups.json"), encoding="utf-8"))
 NM = {"haru": "하루", "sia": "시아", "moa": "모아", "teacher": "작화선생"}
 
@@ -238,7 +238,7 @@ def kg(page, pre=""):
             f'<section id="export"><div class="wrap"><h2>온톨로지·서지 꾸러미</h2><details class="code"><summary>JSON 펼치기</summary><pre>{E(pack)}</pre></details></div></section>\n')
 
 
-def footer(pre=""):
+def footer(pre="", ana=0):
     links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FILES) + f' · <a href="{REPO}">저장소</a>'
     refs = "".join(f'<li><a href="{LINK[k][0]}">{E(LINK[k][1])}</a></li>' for k in LINK)
     return f"""<footer><div class="wrap">
@@ -251,9 +251,16 @@ def footer(pre=""):
 <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR}">저자 소개</a> · {DATE} · {VER}</p><p>{links}</p>
 </div></footer>
-<script src="{pre}assets/site_data.js"></script><script src="{pre}assets/site.js"></script>
+<script src="{pre}assets/site_data.js"></script>{ANA_JS(pre, ana)}<script src="{pre}assets/site.js"></script>
 </body></html>
 """
+
+
+def ANA_JS(pre, ana):
+    if not ana:
+        return ""
+    s = f'<script src="{pre}assets/analysis_data.js"></script><script src="{pre}assets/analysis.js"></script>'
+    return s + (f'<script src="{pre}assets/analysis_prompts.js"></script>' if ana == 2 else "")
 
 
 def build_part(P):
@@ -275,14 +282,14 @@ def build_part(P):
     nxt = PARTS[P["no"]] if P["no"] < len(PARTS) else None
     nl = f'<a href="{nxt["file"]}">다음: {nxt["no"]}부 {E(nxt["title"])} →</a>' if nxt else '<a href="practice/index.html">다음: 실전 연습장 →</a>'
     s += f'<section id="next"><div class="wrap"><h2>다음으로</h2>{talk(P["outro"])}{art(P["extra_img"]) if P.get("extra_img") else ""}<p class="nextlink">{nl}</p></div></section>\n'
-    s += kg(P["file"]) + footer()
+    s += kg(P["file"]) + footer(ana=1 if P["no"] in (1, 3, 5) else 0)
     open(os.path.join(ROOT, P["file"]), "w", encoding="utf-8").write(s)
 
 
 def build_index():
     I = INDEX
     s = head(I["title"], I["three"][0], "cover_index", "index.html")
-    s += nav([("#howto", "읽는 법"), ("#parts", "편 목록"), ("#map", "전체 흐름"), ("#log", "촬영 일지·구조 분해"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += nav([("analysis.html", "구조 분해실"), ("#howto", "읽는 법"), ("#parts", "편 목록"), ("#map", "전체 흐름"), ("#log", "촬영 일지·구조 분해"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", "프롬프트 스튜디오 화보 촬영장")
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 특별편 · rack03 캐릭터 디자인 · 1관 J 프롬프트 설계</span>
 <h1>프롬프트 설계 연구실 00<br>그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기</h1>
@@ -300,6 +307,7 @@ def build_index():
     for P in PARTS:
         k = P["intro"][-1][0]
         cards.append(f'<a class="card" href="{P["file"]}">{face(P["intro"][0][0], "e16")}<span class="n">{E(P["hall"])} · {P["no"]}부</span><h3>{E(P["title"])}</h3><p>{E(P["short"])}</p></a>')
+    cards.insert(0, f'<a class="card" href="analysis.html">{face("fly", "e19")}<span class="n">핵심 자료 · 508장</span><h3>구조 분해실 — 그림 한 장을 열 가지로</h3><p>포즈·카메라 위치·구도·배경·헤어·의상·신체 비율·피부색 비율·감정·화풍, 그리고 실제 프롬프트와 결과 컷</p></a>')
     cards.append(f'<a class="card" href="practice/index.html">{face("haru", "e19")}<span class="n">마지막 장</span><h3>실전 연습장 — 내가 감독</h3><p>카드 채우기 → 프롬프트 조립기 → 채점표</p></a>')
     s += f'<section id="parts"><div class="wrap"><h2>편 목록</h2><div class="cards">{"".join(cards)}</div></div></section>\n'
     rows = "".join(f'<tr><td>{P["no"]}부</td><td><a href="{P["file"]}">{E(P["title"])}</a></td><td>{E(P["short"])}</td><td>{" · ".join(E(LINK[k][1]) for k in P["more"])}</td></tr>' for P in PARTS)
@@ -309,7 +317,7 @@ def build_index():
 <section id="log"><div class="wrap"><h2>촬영 일지 — 603컷, 약 24시간</h2>{talk([('x3', 'e13', '스크립터 X3입니다. 12월 19일 밤부터 20일 오후까지 603컷을 찍었습니다.'), ('fly', 'e16', '가운데 값 약 110초, 20분 넘게 걸린 컷도 몇 장 있었어요.'), ('bot', 'e17', '저는 중간에 잠들었습니다…')])}
 <div class="panel"><div class="ph"><b>촬영 기록</b><small>기준 시간을 바꿔 느린 컷을 세어 보세요</small></div><div data-panel="log"></div><div class="ctrl">{ctrl('LOG')}</div><div class="readout" aria-live="polite"></div></div>
 {art('s0_night')}<p>결과 603컷 전체는 <a href="results/v6/">결과 모아 보기</a>에서 묶음별로 볼 수 있습니다.</p>
-<div class="box"><h4>그림마다 열 가지 구조 분해 — 508장</h4><p>원본마다 포즈(관절점 막대 인형)·카메라 위치 도식·구도 격자·배경·헤어·의상과 분위기·신체 비율·피부색 비율·감정·화풍을 나눠 보이고, 실제로 돌린 구조화된 프롬프트와 결과 컷을 함께 실은 페이지입니다. 이 편의 핵심 자료입니다.</p><p><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-image-prompt/">구조 분해 페이지 목록 열기 →</a></p></div></div></section>
+<div class="box"><h4>그림마다 열 가지 구조 분해 — 508장</h4><p>원본마다 포즈(관절점 막대 인형)·카메라 위치 도식·구도 격자·배경·헤어·의상과 분위기·신체 비율·피부색 비율·감정·화풍을 나눠 보이고, 실제로 돌린 구조화된 프롬프트와 결과 컷을 함께 실은 페이지입니다. 이 편의 핵심 자료입니다.</p><p><a href="analysis.html">구조 분해실 열기 — 508장을 이 사이트에서 바로 →</a> · <a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-image-prompt/">관리자용 페이지 목록</a></p></div></div></section>
 """
     who = "".join(f'<div class="who">{face(k, "e01" if k in MODELS else "e16")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)
     s += f"""<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{who}</div>{art('s0_staff')}
@@ -364,7 +372,27 @@ def make_og():
             im.crop((0, y, w, y + th)).resize((1200, 630), Image.LANCZOS).save(os.path.join(ROOT, "assets", "og", k + ".jpg"), quality=82)
 
 
+def build_analysis():
+    G_ = G
+    t = f"{SERIES} — 구조 분해실: 그림 한 장을 열 가지로"
+    s = head(t, "원본 508장을 하나씩 포즈·카메라 위치·구도·배경·헤어·의상과 분위기·신체 비율·피부색 비율·감정·화풍으로 나눠 보고, 실제로 돌린 프롬프트와 로컬 생성 결과를 함께 봅니다.", "cover_01", "analysis.html")
+    s += nav([("index.html", "목차"), ("01_script.html", "1부 대본 받기"), ("08_shoot.html", "8부 조립")])
+    gopt = [("all", "전체")] + [(g, G_["names"][g]) for g in G_["names"]]
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">핵심 자료 · 508장</span><h1>구조 분해실 — 그림 한 장을 열 가지로</h1>
+<p class="lead">원본 그림마다 열 가지 값을 나눠 적고(카드), 관절점과 픽셀에서 계산한 값을 더하고, 그 값으로 조립해 실제로 돌린 프롬프트와 결과 컷을 나란히 둡니다. 원본 그림은 싣지 않습니다.</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section><div class="wrap">{talk([("doctor", "e07", "1부에서 만든 분석 카드가 실제로 어떻게 생겼는지, 508장 모두 여기서 볼 수 있어요."), ("fly", "e08", "노란 표시는 관절점·픽셀에서 계산한 값, 파란 표시는 사람이 읽어 적은 카드 값이에요."), ("x3", "e13", "결과 컷 아래에는 걸린 시간도 적어 뒀습니다.")])}
+<div class="panel"><div class="ph"><b>구조 분해</b><small>묶음과 원본을 고르세요 · 주소 끝 #번호로 바로 열립니다</small></div>
+<div class="ctrl">{S("g", "묶음", gopt, "all")}<label>원본 <select name="sid"></select></label><button type="button" class="mv" data-d="-1">← 앞</button><button type="button" class="mv" data-d="1">뒤 →</button></div>
+<div data-panel="ana"></div><div class="readout" aria-live="polite"></div></div>
+<div class="box"><p><b>읽는 법</b> — ① 포즈는 서버에서 뽑은 관절점 17개, ③ 구도와 ⑦ 비율은 그 관절점으로 계산, ⑧ 피부색 비율은 원본 픽셀로 계산한 숫자입니다. 나머지는 카드 값(영어 원문)입니다. 프롬프트 줄은 갈래 색으로 표시했고, 수위 기준선은 가렸습니다. 이 값들이 어떻게 쓰이는지는 <a href="01_script.html">1부</a>(일곱 갈래), <a href="02_pose.html">2부</a>(포즈·비율), <a href="04_camera.html">4부</a>(카메라), <a href="05_outfit.html">5부</a>(옷·수위), <a href="08_shoot.html">8부</a>(프롬프트 조립)에서 설명합니다.</p></div></div></section>
+"""
+    s += kg("index.html") + footer(ana=2)
+    open(os.path.join(ROOT, "analysis.html"), "w", encoding="utf-8").write(s)
+
+
 if __name__ == "__main__":
+    build_analysis()
     build_index()
     for P in PARTS:
         build_part(P)

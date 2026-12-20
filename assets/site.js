@@ -34,6 +34,7 @@
   // 1부: 분석 카드 보기
   P.card = function (el) {
     var sid = val(el, "sid"), c = L.cards[sid]; if (!c) { el.innerHTML = ""; return; }
+    if (window.renderAnalysis && window.ANA) { window.renderAnalysis(el, sid); out(el, "원본 그림 대신 <b>글로 적은 값과 계산값</b>만 실었습니다. 이 열 가지가 결과 컷의 대본입니다. <a href=\"" + ROOT + "analysis.html#" + sid + "\">구조 분해실에서 508장 모두 보기 →</a>"); return; }
     var rows = [["① 포즈", c.pose + " / 손: " + c.hand], ["② 머리", c.hair], ["③ 카메라와 빛", "옆 회전 " + c.yaw + "° · 위아래 " + c.pitch + "° · " + (SHOT[c.shot] || c.shot) + " · 빛: " + c.light],
       ["④ 옷", c.outfit], ["⑤ 표정", c.expr + " (" + c.pct + "%) · 시선: " + c.gaze], ["⑥ 노출 수위", c.expo], ["⑦ 화풍", c.style], ["+ 배경·소품·인원", c.bg + " / " + c.props + " / " + c.p + "명"]];
     var rs = visible().filter(function (r) { return r.s === sid; });
@@ -165,11 +166,32 @@
     el.dataset.done = miss.length ? "" : "1";
   };
 
+  // 구조 분해실
+  P.ana = function (el) {
+    var sid = val(el, "sid"); if (!sid) return;
+    window.renderAnalysis(el, sid);
+    if (location.hash.slice(1) !== sid) history.replaceState(null, "", "#" + sid);
+    var ids = Object.keys(window.ANA).sort(), i = ids.indexOf(sid);
+    out(el, "src_" + sid + " (" + (i + 1) + " / " + ids.length + ")");
+  };
   function run(el) { var f = P[el.dataset.panel]; if (f) try { f(el); } catch (e) { out(el, "실험을 그리지 못했습니다: " + esc(e.message)); } }
   $$("[data-panel]").forEach(function (el) {
     run(el);
     $$("input,select", el.closest(".panel")).forEach(function (x) { x.addEventListener("input", function () { run(el); }); x.addEventListener("change", function () { run(el); }); });
   });
+  // 구조 분해실: 묶음·원본 고르기, 앞뒤 이동, 주소의 #번호
+  var ap = document.querySelector('[data-panel="ana"]');
+  if (ap && window.ANA) {
+    var pnl = ap.closest(".panel"), gs = pnl.querySelector('[name="g"]'), ss = pnl.querySelector('[name="sid"]'), ids = Object.keys(window.ANA).sort();
+    var fill = function (keep) {
+      var g = gs.value, list = ids.filter(function (s) { return g === "all" || L.groups.groups[s] === g; });
+      ss.innerHTML = list.map(function (s) { var c = L.cards[s]; return '<option value="' + s + '">src_' + s + " · " + (c ? c.style.slice(0, 24) : "") + "</option>"; }).join("");
+      if (keep && list.indexOf(keep) >= 0) ss.value = keep; run(ap);
+    };
+    gs.addEventListener("change", function () { fill(); });
+    pnl.querySelectorAll("button.mv").forEach(function (b) { b.addEventListener("click", function () { var o = ss.options, i = ss.selectedIndex + (+b.dataset.d); if (i >= 0 && i < o.length) { ss.selectedIndex = i; run(ap); window.scrollTo(0, pnl.offsetTop - 60); } }); });
+    var h0 = location.hash.slice(1); if (h0 && window.ANA[h0]) { gs.value = "all"; fill(h0); } else fill();
+  }
   // 퀴즈
   $$(".quiz").forEach(function (q) {
     $$(".opts button", q).forEach(function (b, i) {
