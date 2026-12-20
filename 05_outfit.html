@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프롬프트 설계 연구실 00 5부 — 옷과 수위 — 이름표 대신 소재·핏</title><meta name="description" content="옷을 이름이 아니라 소재·핏·형태로 적고, 노출 수위는 공통 기준에 맞춰 확인합니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="프롬프트 설계 연구실 00 5부 — 옷과 수위 — 이름표 대신 소재·핏"><meta property="og:description" content="옷을 이름이 아니라 소재·핏·형태로 적고, 노출 수위는 공통 기준에 맞춰 확인합니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_05.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/05_outfit.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="안상선">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+</head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">프롬프트 설계 연구실 <i>· 00 촬영장</i></a><div class="links"><a href="#intro">오늘의 촬영</a><a href="#s1">1단계</a><a href="#s2">2단계</a><a href="#s3">3단계</a><a href="#sum">정리</a><a href="#more">더 알고 싶다면</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_05.webp" alt="옷과 수위 — 이름표 대신 소재·핏" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">2관 · 조립 · 5부 · 하루·모아·작화선생</span>
+<h1>옷과 수위 — 이름표 대신 소재·핏</h1><p class="lead">여유율·접점, 옷 이름과 나이, 공통 수위 기준</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="three"><h2>처음 오신 분께 — 세 줄 요약</h2><ul>
+<li><b>무엇을</b>: 옷을 이름이 아니라 소재·핏·형태로 적고, 노출 수위는 공통 기준에 맞춰 확인합니다.</li><li><b>왜 알아야 하나</b>: &#x27;교복&#x27; 같은 옷 이름은 나이까지 함께 불러옵니다. 핏을 적지 않으면 주름이 제멋대로 생깁니다.</li><li><b>어디에 쓰나</b>: 피팅몰 컷, 의상만 바꾸는 시리즈, 공개 콘텐츠의 수위 점검.</li></ul>
+<p>그림 실력·코드·수식을 몰라도 됩니다. 실험을 눌러 보며 따라오세요.</p>
+<details class="abbr"><summary>낱말·약어 풀이 (펼치기)</summary><dl><dt>갈래</dt><dd>그림을 나눠 읽는 일곱 부분(포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍)</dd><dt>분석 카드</dt><dd>그림 한 장의 일곱 갈래 값을 글로 적은 표. 이 편에서는 540장</dd><dt>참고 그림</dt><dd>프롬프트와 함께 AI에게 건네는 그림. 이 편에서는 얼굴·화풍·옷·앵글·막대 인형 다섯 역할</dd><dt>막대 인형</dt><dd>관절점 17개를 선으로 이은 자세 그림. 자세만 건네는 참고 그림</dd><dt>배역</dt><dd>묶음(비슷한 그림 무리)마다 정한 주인공 모델</dd><dt>로컬 생성</dt><dd>회원님 서버의 Qwen-Image-2.1로 직접 만든 그림. 이 편의 결과 컷은 모두 로컬 생성</dd><dt>요·피치</dt><dd>카메라가 옆으로 돈 각도(요)와 위아래로 기운 각도(피치)</dd></dl></details></div>
+</div></section>
+<section id="intro"><div class="wrap"><h2>오늘의 촬영</h2><div class="talk"><div class="line"><img src="assets/chars/x1_e13.webp" alt="X1" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X1</b>의상 담당 X1입니다. 원본 옷 이름표를 그대로 붙일까요?</div></div><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>이름표 대신 천 조각을 붙여 주세요. 소재와 핏으로요.</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>이름이 더 짧잖아요!</div></div><div class="line r"><img src="assets/chars/teacher_e24.webp" alt="작화선생" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-teach)">작화선생</b>…그런데 왜 거울 속 제가 어려졌죠?</div></div></div><figure class="art"><img src="assets/img/s5_young.webp" alt="거울 속 23살의 자기 모습(성인)에 깜짝 놀란 작화선생과, 옷을 든 채 어깨를 으쓱하는 X1" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 거울 속 23살의 자기 모습(성인)에 깜짝 놀란 작화선생과, 옷을 든 채 어깨를 으쓱하는 X1</figcaption></figure><div class="flow"><a class="" href="index.html">목차</a><a class="" href="01_script.html">1부</a><a class="" href="02_pose.html">2부</a><a class="" href="03_face.html">3부</a><a class="" href="04_camera.html">4부</a><a class="on" href="05_outfit.html">5부</a><a class="" href="06_style.html">6부</a><a class="" href="07_casting.html">7부</a><a class="" href="08_shoot.html">8부</a><a class="" href="09_screening.html">9부</a><a class="" href="practice/index.html">연습장</a></div></div></section>
+<section class="room" id="s1"><div class="wrap">
+<div class="roomno">5부 · 1단계</div><h2>남는 천만큼 주름이 생긴다</h2><p class="muted">여유율 = 옷 둘레 ÷ 몸 둘레</p>
+<div class="tags"><span class="tag how">방법: 핏 적기</span><span class="tag day">일상: 큰 옷 입기</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 옷 이름만 적으면 주름의 양이 매번 다릅니다.</li><li><b>그냥 하면 막히는 곳</b> — AI는 핏을 모르면 중간쯤의 평범한 주름을 그립니다.</li><li><b>이렇게 푼다</b> — 몸에 붙는지(여유 적음), 헐렁한지(여유 많음), 천이 어디에 걸리는지(접점: 어깨·팔꿈치·허리)를 적습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 큰 옷을 입으면 남는 천이 아래로 흘러 주름이 됩니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>형 옷을 물려 입으면 소매와 허리에 주름이 몰립니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>원본 1번 카드의 &#x27;어깨에서 흘러내리는 큰 갈색 코트&#x27;는 여유가 많은 옷입니다. 결과 컷에서도 어깨와 팔에 큰 주름이 생겼습니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>하루 씨의 큰 코트, 주름은 어디에 생길까요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>골고루요!</div></div><div class="line"><img src="assets/chars/x1_e13.webp" alt="X1" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X1</b>줄자로 재 보면 남는 천이 어깨와 팔꿈치에 몰려요.</div></div><div class="line r"><img src="assets/chars/haru_e01.webp" alt="하루" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">하루</b>여유율 1.5면 주름이 열 줄이래요!</div></div></div>
+<div class="panel"><div class="ph"><b>실험 5-1</b><small>여유율을 바꿔 주름 양을 보세요</small></div><div id="pp-5-1" data-panel="fit"></div><div class="ctrl"><label>여유율 <input type="range" name="f" min="1.0" max="1.8" step="0.05" value="1.5"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>여유율 1.0은 몸에 딱 붙는 옷, 1.5는 남는 천이 절반입니다. 주름 줄 수는 예시값입니다.</p><p>붙는 옷은 주름 대신 몸의 볼륨과 당김 주름이, 헐렁한 옷은 접점 아래로 흐르는 큰 주름이 생깁니다.</p><p>작업 요령: 옷 줄에 &#x27;oversized&#x27;, &#x27;fitted&#x27;, &#x27;slipping off the shoulders&#x27;처럼 핏 낱말을 꼭 넣습니다.</p></div>
+<figure class="art"><img src="assets/img/s5_fit.webp" alt="어깨에서 흘러내리는 큰 코트를 입은 하루와, 남는 천을 줄자로 재는 X1" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 어깨에서 흘러내리는 큰 코트를 입은 하루와, 남는 천을 줄자로 재는 X1</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>헐렁한 코트를 요청했는데 몸에 붙는 코트가 나왔습니다.</p><details class="code"><summary>답 보기</summary><p>핏 낱말이 약하거나 화풍 참고 그림의 옷이 따라온 것입니다. 옷 줄 앞쪽에 핏을 다시 적고, 참고 그림 설명에 &#x27;옷은 따라 하지 말 것&#x27;을 확인합니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 여유율과 주름 수의 관계는 단순하게 본 예시입니다. 소재(두께)에 따라 주름 간격이 달라집니다. 01 옷장 편에서 자세히 다룹니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 여유율이 1.5인 옷은?</div><div class="opts"><button type="button">몸에 딱 붙는다</button><button type="button">남는 천이 많아 큰 주름이 생긴다</button><button type="button">주름이 전혀 없다</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다.</span><span class="qno" hidden>힌트: 옷 둘레가 몸 둘레의 1.5배.</span></div>
+</div></section>
+<section class="room" id="s2"><div class="wrap">
+<div class="roomno">5부 · 2단계</div><h2>옷 이름 하나로 나이가 바뀐다</h2><p class="muted">&#x27;교복&#x27; 대신 스쿨룩, 그리고 성인 나이</p>
+<div class="tags"><span class="tag how">방법: 옷 이름 대신 소재·형태 + 성인 나이</span><span class="tag day">일상: 제복의 인상</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 원본의 학교 옷을 그대로 이름으로 적으면, 옷과 함께 &#x27;학생 나이&#x27;가 따라옵니다.</li><li><b>그냥 하면 막히는 곳</b> — 모델은 모두 성인인데 얼굴이 어려 보이는 컷이 나옵니다.</li><li><b>이렇게 푼다</b> — 옷은 &#x27;주름치마·블레이저·리본 타이&#x27; 같은 형태로 적고, 성인 패션(스쿨룩)이라 밝히고, 인물의 성인 나이를 함께 적습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 경찰복을 입으면 누구나 경찰처럼 보이듯, 옷 이름은 역할과 나이를 함께 입힙니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>같은 사람도 정장을 입으면 나이 들어 보이고, 후드티를 입으면 어려 보입니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>카드의 나이 열: 10대풍 차림 177 · 20대 캐주얼 301 · 30대 이상 62장. 10대풍 차림은 모두 &#x27;성인이 입는 스쿨룩&#x27;으로 적었고, 작화선생이 그 옷을 입을 때는 &#x27;23살 모습의 성인&#x27;으로 그렸습니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>작화선생님이 스쿨룩을 입으면 어떻게 될까요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>선생님이 학생이 됩니다!</div></div><div class="line r"><img src="assets/chars/teacher_e24.webp" alt="작화선생" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-teach)">작화선생</b>안 됩니다! 저는 30대 후반이에요.</div></div><div class="line"><img src="assets/chars/x1_e13.webp" alt="X1" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X1</b>그래서 &#x27;23살의 작화선생, 성인&#x27;으로 적었어요. 어려지지만 학생은 아니에요.</div></div></div>
+<div class="panel"><div class="ph"><b>실험 5-2</b><small>나이 열과 모델을 골라 결과 컷을 보세요</small></div><div id="pp-5-2" data-panel="age"></div><div class="ctrl"><label>나이 열 <select name="age"><option value="t" selected>10대풍(스쿨룩)</option><option value="y">20대 캐주얼</option><option value="a">30대 이상</option></select></label><label>모델 <select name="who"><option value="all">전체</option><option value="haru">하루</option><option value="sia">시아</option><option value="moa">모아</option><option value="teacher" selected>작화선생</option></select></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>10대풍 차림을 골라 보면, 모두 성인 얼굴·성인 비율로 그려졌는지 확인할 수 있습니다.</p><p>작화선생의 10대·20대 차림 컷은 &#x27;23살 모습&#x27;이라 다른 컷보다 젊어 보이지만, 성인으로 고정했습니다.</p><p>작업 요령: 옷 이름이 나이를 부르는 낱말(교복·학생·소녀)이면 형태 낱말로 바꾸고 나이를 숫자로 적습니다.</p></div>
+<figure class="art"><img src="assets/img/s5_check.webp" alt="돋보기로 옷걸이를 살피는 박사와, 빈 점검표에 표시하는 X3" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 돋보기로 옷걸이를 살피는 박사와, 빈 점검표에 표시하는 X3</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI가 &#x27;스쿨룩&#x27;을 그리면서 배경에 교실을 넣었습니다.</p><details class="code"><summary>답 보기</summary><p>옷이 장소까지 불러온 것입니다. 이 편의 기준선에는 &#x27;학교 건물·교실 없음&#x27;을 넣었습니다. 배경 줄을 원본 카드대로 다시 적습니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 나이 열(10대풍·20대·30대 이상)은 옷의 인상을 분류한 것이지 원본 인물의 실제 나이가 아닙니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 성인 모델이 학교풍 옷을 입을 때 가장 먼저 할 일은?</div><div class="opts"><button type="button">&#x27;교복&#x27;이라고 정확히 적는다</button><button type="button">옷을 형태로 적고 성인 나이를 함께 적는다</button><button type="button">얼굴을 가린다</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다.</span><span class="qno" hidden>힌트: 옷 이름이 나이를 부릅니다.</span></div>
+</div></section>
+<section class="room" id="s3"><div class="wrap">
+<div class="roomno">5부 · 3단계</div><h2>수위는 공통 기준선 한 벌로 지킨다</h2><p class="muted">모든 컷에 같은 기준을, 문장은 관리자 보기로</p>
+<div class="tags"><span class="tag how">방법: 공통 기준선</span><span class="tag day">일상: 방송 심의</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 원본 그림마다 노출 정도가 다릅니다.</li><li><b>그냥 하면 막히는 곳</b> — 컷마다 다른 말로 수위를 적으면 어떤 컷은 지나치고 어떤 컷은 지나치게 막힙니다.</li><li><b>이렇게 푼다</b> — 이 프로젝트의 공통 수위 기준(성인물 미만, 방송 수준까지)을 기준선 몇 줄로 정해 모든 프롬프트 끝에 똑같이 붙입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 방송국이 모든 프로그램에 같은 심의 기준을 쓰는 것과 같습니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>놀이공원 키 제한선은 놀이기구마다 다르지 않고 같은 자로 잽니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>이 편의 기준선은 성인 나이·방송 수준·스쿨룩은 성인 패션·코스튬은 일반 장르 의상까지 네 줄입니다. 공개 페이지에서는 장난을 막으려고 문장을 가리고, 관리자 보기 저장소에서만 엽니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>기준 문장을 페이지에 그대로 실을까요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>다 보여 주면 친절하죠!</div></div><div class="line"><img src="assets/chars/x3_e13.webp" alt="X3" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X3</b>그 문장만 바꿔서 장난치는 사람이 생길 수 있어요.</div></div><div class="line"><img src="assets/chars/doctor_e16.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>그래서 봉투에 넣어 금고로. 관리자만 엽니다.</div></div></div>
+<div class="panel"><div class="ph"><b>실험 5-3</b><small>카드의 &#x27;노출 수위&#x27; 줄을 보세요 (기준 문장은 가려져 있습니다)</small></div><div id="pp-5-3" data-panel="card"></div><div class="ctrl"><label>원본 <select name="sid"><option value="317">원본 317 · 스쿨룩·밝음</option><option value="050">원본 050 · 스쿨룩·밝음</option><option value="007">원본 007 · 스쿨룩·밝음</option><option value="027">원본 027 · 스쿨룩·차분</option><option value="053">원본 053 · 스쿨룩·차분</option><option value="006">원본 006 · 스쿨룩·차분</option><option value="003">원본 003 · 거리·활동</option><option value="004">원본 004 · 거리·활동</option><option value="009">원본 009 · 거리·활동</option><option value="008">원본 008 · 포근·꽃·카페</option><option value="001" selected>원본 001 · 포근·꽃·카페</option><option value="005">원본 005 · 포근·꽃·카페</option><option value="150">원본 150 · 밤·시크</option><option value="111">원본 111 · 밤·시크</option><option value="031">원본 031 · 밤·시크</option><option value="071">원본 071 · 성인 정장·오피스</option><option value="002">원본 002 · 성인 정장·오피스</option><option value="069">원본 069 · 성인 정장·오피스</option><option value="459">원본 459 · 코스튬·메이드</option><option value="112">원본 112 · 코스튬·마법소녀·아이돌</option><option value="131">원본 131 · 코스튬·기사·마녀·한복 등</option></select></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>카드의 노출 수위 줄은 원본의 정도를 적은 것이고, 프롬프트의 기준선이 결과의 상한을 정합니다.</p><p>기준선 문장은 공개 페이지에서 &#x27;[공통 수위 기준선 — 관리자만 볼 수 있습니다]&#x27;로 보입니다.</p><p>작업 요령: 기준선은 고치지 않고 붙이는 것입니다. 컷마다 수위를 따로 쓰지 않습니다.</p></div>
+<figure class="art"><img src="assets/img/s5_envelope.webp" alt="봉인한 봉투를 작은 금고에 넣는 박사와, 열쇠를 든 X3" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 봉인한 봉투를 작은 금고에 넣는 박사와, 열쇠를 든 X3</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 &#x27;수위 기준을 지켰는지&#x27; 물으면 믿어도 될까요?</p><details class="code"><summary>답 보기</summary><p>결과는 사람이 직접 봅니다. 이 편은 603컷을 모두 열어 보고 공개 여부를 정했고, 출처가 의심되는 원본에서 나온 컷은 예시로 쓰지 않았습니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 기준선은 이 프로젝트의 약속입니다. 다른 서비스·도구에는 그 도구의 규칙이 따로 있습니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 수위 기준을 지키는 이 편의 방법은?</div><div class="opts"><button type="button">컷마다 다른 문장으로 적는다</button><button type="button">같은 기준선을 모든 컷에 붙인다</button><button type="button">수위는 적지 않는다</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다.</span><span class="qno" hidden>힌트: 같은 자로 잰다.</span></div>
+</div></section>
+<section id="sum"><div class="wrap"><h2>5부 정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody><tr><td>여유율</td><td>옷 둘레 ÷ 몸 둘레 — 남는 천이 주름</td><td>핏 낱말을 옷 줄에</td></tr><tr><td>옷 이름과 나이</td><td>이름 대신 형태 + 성인 나이</td><td>작화선생은 23살 모습의 성인</td></tr><tr><td>공통 기준선</td><td>모든 컷에 같은 몇 줄</td><td>공개 페이지에서는 관리자 보기</td></tr></tbody></table></div></div></section>
+<section id="more"><div class="wrap"><h2>더 알고 싶다면 — rack03 앞 편</h2><div class="box"><p>이 부의 요점은 위에 모두 정리했습니다. 원리를 더 깊이, 실험을 더 많이 해 보고 싶으면 아래 편으로 가세요.</p><ul><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">구조 먼저 그리기 01 옷장 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">구조 먼저 그리기 02 실천 편</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">생성형 AI 시리즈 03 · 7-7 연구실 법정</a></li></ul></div></div></section>
+<section id="next"><div class="wrap"><h2>다음으로</h2><div class="talk"><div class="line"><img src="assets/chars/doctor_e16.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>옷까지 정했으니 이제 그림의 결, 화풍입니다.</div></div><div class="line"><img src="assets/chars/fruitfly_e19.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>그림자 몇 단계로 칠할지 제가 정할게요!</div></div></div><p class="nextlink"><a href="06_style.html">다음: 6부 화풍 — 셀에서 실사풍 애니까지 →</a></p></div></section>
+<section id="kg"><div class="wrap"><h2>지식 색인</h2><ul class="kg"><li><b>여유율</b> <span class="tag">Concept</span> — 옷 둘레 ÷ 몸 둘레 · <a href="05_outfit.html">05_outfit.html</a></li><li><b>공통 수위 기준선</b> <span class="tag">Application</span> — 모든 컷에 같은 기준, 문장은 관리자 보기 · <a href="05_outfit.html">05_outfit.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>온톨로지·서지 꾸러미</h2><details class="code"><summary>JSON 펼치기</summary><pre>{
+ &quot;series&quot;: &quot;프롬프트 설계 연구실 00&quot;,
+ &quot;page&quot;: &quot;05_outfit.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/05_outfit.html&quot;,
+ &quot;author&quot;: &quot;안상선&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;여유율&quot;,
+   &quot;def&quot;: &quot;옷 둘레 ÷ 몸 둘레&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;공통 수위 기준선&quot;,
+   &quot;def&quot;: &quot;모든 컷에 같은 기준, 문장은 관리자 보기&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;15 카메라 앵글 편 1부 — 프롬프트 여섯 조각&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15 카메라 앵글 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 2부 — 옆으로 돌기&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 3부 — 위아래로&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 4부 — 9가지 샷&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 5부 — 시선과 빛&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;생성형 AI 시리즈 03 · 7-8 포즈 시험&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;생성형 AI 시리즈 03 · 7-7 연구실 법정&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;14 몸 부품 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;09 헤어 캐스팅 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;헤어 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;06 표정 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;08 감정 세기 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;17 감정 지도 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;구조 먼저 그리기 01 옷장 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;구조 먼저 그리기 02 실천 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;16 실사에 가까운 애니 특강&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;초파리 연구실 표정 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;로컬 LLM용 연구소 식구 그림 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<footer><div class="wrap">
+<h3>참고한 연구실 편 (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15 카메라 앵글 편 1부 — 프롬프트 여섯 조각</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">15 카메라 앵글 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">15편 2부 — 옆으로 돌기</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">15편 3부 — 위아래로</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">15편 4부 — 9가지 샷</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">15편 5부 — 시선과 빛</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">생성형 AI 시리즈 03 · 7-8 포즈 시험</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">생성형 AI 시리즈 03 · 7-7 연구실 법정</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">14 몸 부품 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">09 헤어 캐스팅 편</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어 라이브러리</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">06 표정 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">08 감정 세기 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">17 감정 지도 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">구조 먼저 그리기 01 옷장 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">구조 먼저 그리기 02 실천 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 실사에 가까운 애니 특강</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">로컬 LLM용 연구소 식구 그림 라이브러리</a></li></ul>
+<h3>그림 표기</h3>
+<p><span class="lb">로컬 생성 · Qwen-Image-2.1</span> 표시가 있는 그림은 회원님 서버(RTX 5060 Ti 16GB)에서 Qwen-Image-2.1로 만든 결과 컷입니다(2026-12-19~20, 603장). Qwen Research License(연구·평가 목적)를 따르는 비상업 연구용입니다.
+<span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 표시가 있는 그림은 표지·장면 그림입니다. 분석 대상이 된 원본 그림은 싣지 않습니다. 실존 인물·광고·방송 캡처로 보이는 원본에서 나온 컷은 예시로 쓰지 않았습니다.</p>
+<h3>예시값</h3><p>한 갈래 확률(0.9), 입꼬리 길이(2mm·18mm), 여유율과 주름 줄 수, 색온도와 분위기의 짝, 두신 예시 숫자는 원리를 보이기 위한 예시값입니다. 카드의 각도(요·피치)는 눈대중으로 적은 값입니다. 생성 시간은 이 서버에서 잰 값입니다.</p>
+<p>등장인물은 모두 성인입니다(하루·시아·모아 20대, 작화선생 30대 후반 — 10대·20대 차림에서는 23살 모습의 성인, 박사 성인 남성). 그림의 수위는 이 프로젝트의 공통 수위 기준(성인물 미만, 방송 수준까지)을 따르며, 기준 문장은 <a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">관리자 보기 저장소</a>에서만 엽니다.</p>
+<p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-20 · v1.0</p><p><a href="index.html">목차</a> · <a href="01_script.html">1부</a> · <a href="02_pose.html">2부</a> · <a href="03_face.html">3부</a> · <a href="04_camera.html">4부</a> · <a href="05_outfit.html">5부</a> · <a href="06_style.html">6부</a> · <a href="07_casting.html">7부</a> · <a href="08_shoot.html">8부</a> · <a href="09_screening.html">9부</a> · <a href="practice/index.html">연습장</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">저장소</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/site.js"></script>
+</body></html>

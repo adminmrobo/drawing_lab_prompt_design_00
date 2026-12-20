@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프롬프트 설계 연구실 00 1부 — 대본 받기 — 그림 한 장을 일곱 갈래로</title><meta name="description" content="그림 한 장을 일곱 갈래로 나눠 글로 적는 분석 카드를 만듭니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="프롬프트 설계 연구실 00 1부 — 대본 받기 — 그림 한 장을 일곱 갈래로"><meta property="og:description" content="그림 한 장을 일곱 갈래로 나눠 글로 적는 분석 카드를 만듭니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_01.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/01_script.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="안상선">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+</head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">프롬프트 설계 연구실 <i>· 00 촬영장</i></a><div class="links"><a href="#intro">오늘의 촬영</a><a href="#s1">1단계</a><a href="#s2">2단계</a><a href="#s3">3단계</a><a href="#sum">정리</a><a href="#more">더 알고 싶다면</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_01.webp" alt="대본 받기 — 그림 한 장을 일곱 갈래로" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">1관 · 읽기 · 1부 · 모델 넷</span>
+<h1>대본 받기 — 그림 한 장을 일곱 갈래로</h1><p class="lead">&#x27;이 그림처럼&#x27;이 안 되는 까닭, 분석 카드, 한 갈래만 고치기</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="three"><h2>처음 오신 분께 — 세 줄 요약</h2><ul>
+<li><b>무엇을</b>: 그림 한 장을 일곱 갈래로 나눠 글로 적는 분석 카드를 만듭니다.</li><li><b>왜 알아야 하나</b>: 갈래를 섞어 한 문장으로 쓰면, 결과가 틀렸을 때 어느 부분이 틀렸는지 찾을 수 없습니다.</li><li><b>어디에 쓰나</b>: 모든 프롬프트 작업의 첫 단계 — 참고 그림을 받았을 때, 남이 만든 그림을 다시 만들 때.</li></ul>
+<p>그림 실력·코드·수식을 몰라도 됩니다. 실험을 눌러 보며 따라오세요.</p>
+<details class="abbr"><summary>낱말·약어 풀이 (펼치기)</summary><dl><dt>갈래</dt><dd>그림을 나눠 읽는 일곱 부분(포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍)</dd><dt>분석 카드</dt><dd>그림 한 장의 일곱 갈래 값을 글로 적은 표. 이 편에서는 540장</dd><dt>참고 그림</dt><dd>프롬프트와 함께 AI에게 건네는 그림. 이 편에서는 얼굴·화풍·옷·앵글·막대 인형 다섯 역할</dd><dt>막대 인형</dt><dd>관절점 17개를 선으로 이은 자세 그림. 자세만 건네는 참고 그림</dd><dt>배역</dt><dd>묶음(비슷한 그림 무리)마다 정한 주인공 모델</dd><dt>로컬 생성</dt><dd>회원님 서버의 Qwen-Image-2.1로 직접 만든 그림. 이 편의 결과 컷은 모두 로컬 생성</dd><dt>요·피치</dt><dd>카메라가 옆으로 돈 각도(요)와 위아래로 기운 각도(피치)</dd></dl></details></div>
+</div></section>
+<section id="intro"><div class="wrap"><h2>오늘의 촬영</h2><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>오늘부터 원본 그림 540장을 우리 식구로 다시 찍습니다. 대본부터 나눠 줄게요.</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>대본은 필요 없습니다! &#x27;이 그림처럼&#x27;이라고 한 줄이면 끝!</div></div><div class="line r"><img src="assets/chars/haru_e09.webp" alt="하루" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">하루</b>이 그림처럼… 어디가요? 옷이요, 자세요, 아니면 얼굴이요?</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>그 한 줄로는 무엇을 가져오고 무엇을 지킬지 알 수 없어요. 갈래로 나눠 봅시다.</div></div></div><figure class="art"><img src="assets/img/s1_like_this.webp" alt="빈 액자를 들고 자신만만한 주판봇과, 무슨 말인지 몰라 물음표를 띄운 하루·모아" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 빈 액자를 들고 자신만만한 주판봇과, 무슨 말인지 몰라 물음표를 띄운 하루·모아</figcaption></figure><div class="flow"><a class="" href="index.html">목차</a><a class="on" href="01_script.html">1부</a><a class="" href="02_pose.html">2부</a><a class="" href="03_face.html">3부</a><a class="" href="04_camera.html">4부</a><a class="" href="05_outfit.html">5부</a><a class="" href="06_style.html">6부</a><a class="" href="07_casting.html">7부</a><a class="" href="08_shoot.html">8부</a><a class="" href="09_screening.html">9부</a><a class="" href="practice/index.html">연습장</a></div></div></section>
+<section class="room" id="s1"><div class="wrap">
+<div class="roomno">1부 · 1단계</div><h2>&#x27;이 그림처럼&#x27;은 일곱 가지를 한꺼번에 묻는다</h2><p class="muted">그림 한 장에는 적어도 일곱 갈래의 결정이 들어 있다</p>
+<div class="tags"><span class="tag how">방법: 일곱 갈래로 나눠 적기</span><span class="tag day">일상: 장보기 목록</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 원본 그림을 붙이고 &#x27;이렇게&#x27;라고만 하면, AI는 얼굴·옷·배경까지 통째로 베끼거나 반대로 아무것도 안 따릅니다.</li><li><b>그냥 하면 막히는 곳</b> — 결과가 틀려도 어느 부분이 틀렸는지 말할 수 없어서, 같은 요청을 다시 넣는 일만 반복합니다.</li><li><b>이렇게 푼다</b> — 포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍 일곱 갈래로 나눠 적습니다. 이 일곱 줄이 분석 카드입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — &#x27;맛있는 거 사 와&#x27;보다 &#x27;우유 1개, 달걀 10개&#x27;가 정확하듯, 그림도 갈래별로 적어야 정확히 돌아옵니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>장보기 목록을 품목별로 적으면 빠진 것을 바로 압니다. 한 문장으로 쓰면 무엇을 빠뜨렸는지 모릅니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>이 편의 원본 540장은 모두 같은 일곱 줄 카드로 적었습니다. 1인 그림 530장, 2인 8장, 3인 2장입니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>그림 한 장을 보면 무엇부터 적어야 할까요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>제일 눈에 띄는 옷! 옷만 적으면 됩니다.</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>아래 카드를 열어 보세요. 옷은 일곱 줄 가운데 한 줄일 뿐이에요.</div></div><div class="line r"><img src="assets/chars/moa_e01.webp" alt="모아" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">모아</b>카드 한 장에 제 컷이 네 장이나 달려 있어요!</div></div></div>
+<div class="panel"><div class="ph"><b>실험 1-1</b><small>원본 번호를 골라 분석 카드와 결과 컷을 보세요</small></div><div id="pp-1-1" data-panel="card"></div><div class="ctrl"><label>원본 <select name="sid"><option value="317">원본 317 · 스쿨룩·밝음</option><option value="050">원본 050 · 스쿨룩·밝음</option><option value="007">원본 007 · 스쿨룩·밝음</option><option value="027">원본 027 · 스쿨룩·차분</option><option value="053">원본 053 · 스쿨룩·차분</option><option value="006">원본 006 · 스쿨룩·차분</option><option value="003">원본 003 · 거리·활동</option><option value="004">원본 004 · 거리·활동</option><option value="009">원본 009 · 거리·활동</option><option value="008">원본 008 · 포근·꽃·카페</option><option value="001" selected>원본 001 · 포근·꽃·카페</option><option value="005">원본 005 · 포근·꽃·카페</option><option value="150">원본 150 · 밤·시크</option><option value="111">원본 111 · 밤·시크</option><option value="031">원본 031 · 밤·시크</option><option value="071">원본 071 · 성인 정장·오피스</option><option value="002">원본 002 · 성인 정장·오피스</option><option value="069">원본 069 · 성인 정장·오피스</option><option value="459">원본 459 · 코스튬·메이드</option><option value="112">원본 112 · 코스튬·마법소녀·아이돌</option><option value="131">원본 131 · 코스튬·기사·마녀·한복 등</option></select></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>카드 한 장은 일곱 줄로 되어 있고, 결과 컷마다 이 일곱 줄이 그대로 프롬프트의 일곱 줄이 됩니다.</p><p>원본 그림은 싣지 않습니다. 카드에 글로 적은 값만으로도 장면을 다시 만들 수 있다는 것이 이 편의 출발점입니다.</p><p>작업 요령: 카드에 적기 어려운 갈래가 있으면, 그 갈래가 바로 결과가 흔들릴 곳입니다.</p></div>
+<figure class="art"><img src="assets/img/s1_cards.webp" alt="코르크판에 일곱 색 빈 카드를 갈래별로 붙이는 초파리와, 수첩을 든 X3" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 코르크판에 일곱 색 빈 카드를 갈래별로 붙이는 초파리와, 수첩을 든 X3</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 원본 그림을 주고 &#x27;이 그림을 분석해 줘&#x27;라고 하면 일곱 갈래가 잘 나올까요?</p><details class="code"><summary>답 보기</summary><p>대부분 옷과 배경은 자세히 적고, 카메라 각도(요·피치)와 표정 세기 같은 숫자는 빠뜨리거나 &#x27;정면&#x27;으로 뭉뚱그립니다. 카드의 빈 줄을 직접 확인해야 합니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 일곱 갈래는 이 편의 약속일 뿐 정답 목록이 아닙니다. 배경·소품·인원은 따로 적었고, 작품에 따라 갈래를 더할 수 있습니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 분석 카드를 갈래별로 나눠 적는 가장 큰 까닭은?</div><div class="opts"><button type="button">글자 수를 줄이려고</button><button type="button">틀린 곳을 갈래 하나로 찾아 고치려고</button><button type="button">AI가 영어를 좋아해서</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다. 틀린 갈래만 골라 고칠 수 있게 하려는 것입니다.</span><span class="qno" hidden>힌트: 결과가 틀렸을 때를 떠올려 보세요.</span></div>
+</div></section>
+<section class="room" id="s2"><div class="wrap">
+<div class="roomno">1부 · 2단계</div><h2>갈래가 늘수록 한 번에 다 맞을 확률은 줄어든다</h2><p class="muted">모두 맞을 확률 = (한 갈래가 맞을 확률)을 갈래 수만큼 곱한 값</p>
+<div class="tags"><span class="tag how">방법: 곱해서 줄어드는 확률</span><span class="tag day">일상: 신호등 연속 통과</span></div>
+<div class="duo"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 갈래마다 AI가 맞힐 확률이 있습니다. 한 장에 일곱 갈래가 다 맞아야 쓸 만한 컷이 됩니다.</li><li><b>그냥 하면 막히는 곳</b> — 갈래 하나가 90%로 잘 맞아도, 일곱 개가 동시에 맞을 확률은 훨씬 낮습니다.</li><li><b>이렇게 푼다</b> — 그래서 한 번에 다 맞히려 하지 말고, 틀린 갈래만 고쳐 다시 찍습니다. 그리고 각 갈래의 확률을 높이는 장치(참고 그림·숫자)를 씁니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 신호등이 하나면 초록불일 때가 많지만, 일곱 개를 연달아 초록불로 통과하기는 어렵습니다.</div></div><div class="box mathbox"><h4>수식이 어려운 조수가 대신 묻습니다</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="하루" width="96" height="96" loading="lazy"><div><b>조수 하루</b> 0.9를 일곱 번 곱하면 왜 그렇게 작아지나요?</div></div>
+<div class="easy"><b>말로 하면</b> — 모두 맞으려면 첫째도 맞고, 둘째도 맞고… 일곱째도 맞아야 해서, 확률을 계속 곱합니다. 1보다 작은 수를 곱할수록 작아집니다.</div>
+<div class="try"><b>숫자로 한 번 해 보기</b><div>0.9 × 0.9 = 0.81</div><div>0.81 × 0.9 = 0.729 (세 갈래)</div><div>0.9를 일곱 번 곱하면 ≈ 0.478 — 절반이 안 됩니다</div></div>
+<p><b>학교 수학으로 보면</b> — 확률의 곱셈정리(독립시행) — 동전을 여러 번 던져 모두 앞면이 나올 확률과 같은 계산입니다.</p><div class="fx">모두 맞을 확률 = p × p × … × p = pⁿ</div>
+<table><thead><tr><th>식 조각</th><th>뜻</th></tr></thead><tbody><tr><td class='m'>p</td><td>한 갈래가 맞을 확률 (0~1)</td></tr><tr><td class='m'>n</td><td>갈래 수 (이 편은 7)</td></tr><tr><td class='m'>pⁿ</td><td>p를 n번 곱한 값</td></tr></tbody></table>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="하루" width="96" height="96" loading="lazy"><div><b>조수 하루</b> 그러니까 한 장에 다 맞히려 애쓰지 말고, 틀린 줄만 고치면 되는 거네요!</div></div></div></div><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>여기서 한 번 멈춰도 괜찮아요. 식이 낯설면 건너뛰고 아래 실험부터 눌러 보세요.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>출근길 신호등 일곱 개를 한 번도 안 서고 지나가는 날은 드뭅니다. 하나하나는 자주 초록인데도 그렇습니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>15 카메라 앵글 편에서는 여섯 조각으로 같은 계산을 했습니다(0.8의 6제곱 ≈ 0.26). 이 편은 일곱 갈래라 더 낮아집니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>갈래 하나가 90% 맞는다면, 일곱 개가 다 맞을 확률은?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>90%죠! 다 잘 맞으니까!</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>막대를 직접 움직여 보세요. 갈래를 하나씩 늘릴 때마다 줄어들어요.</div></div><div class="line r"><img src="assets/chars/sia_e13.webp" alt="시아" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">시아</b>일곱 개면 47.8%. 두 번에 한 번도 안 됩니다.</div></div></div>
+<div class="panel"><div class="ph"><b>실험 1-2</b><small>한 갈래 확률과 갈래 수를 바꿔 보세요</small></div><div id="pp-1-2" data-panel="prob"></div><div class="ctrl"><label>한 갈래 확률 <input type="range" name="p" min="0.5" max="0.99" step="0.01" value="0.9"></label><label>갈래 수 <input type="range" name="n" min="1" max="10" step="1" value="7"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>p = 0.9, n = 7이면 0.9⁷ ≈ 0.478입니다. 열 번 찍으면 다섯 번 정도만 모두 맞습니다.</p><p>p를 0.95로 올리면 0.95⁷ ≈ 0.698로 크게 오릅니다. 갈래마다 확률을 조금씩 올리는 것이 효과가 큽니다.</p><p>작업 요령: 참고 그림·숫자·고정값은 모두 p를 올리는 장치입니다. 2~7부가 그 장치를 하나씩 다룹니다.</p></div>
+<figure class="art"><img src="assets/img/s1_dice.webp" alt="주사위 일곱 개를 굴리는 박사와, 다 같은 면이 나올 줄 알았다가 놀란 주판봇" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 주사위 일곱 개를 굴리는 박사와, 다 같은 면이 나올 줄 알았다가 놀란 주판봇</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI가 &#x27;이번 결과는 거의 완벽합니다&#x27;라고 말하면 믿어도 될까요?</p><details class="code"><summary>답 보기</summary><p>AI는 일곱 갈래를 하나하나 대조하지 않고 전체 인상으로 말하는 경우가 많습니다. 9부 채점표처럼 갈래별로 직접 확인해야 합니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 실제로는 갈래끼리 서로 영향을 줍니다(예: 로우 앵글이 비율을 바꾼다). 여기서는 단순하게 서로 따로 맞는다고 보고 계산했습니다. p 값은 예시값입니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 한 갈래 확률이 0.9이고 갈래가 7개일 때 모두 맞을 확률에 가장 가까운 것은?</div><div class="opts"><button type="button">90%</button><button type="button">약 48%</button><button type="button">약 10%</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다. 0.9⁷ ≈ 0.478입니다.</span><span class="qno" hidden>힌트: 0.9를 일곱 번 곱해 보세요.</span></div>
+</div></section>
+<section class="room" id="s3"><div class="wrap">
+<div class="roomno">1부 · 3단계</div><h2>틀린 갈래 하나만 고쳐 다시 찍는다</h2><p class="muted">나머지 여섯 줄은 그대로 두는 것이 핵심</p>
+<div class="tags"><span class="tag how">방법: 한 번에 한 줄</span><span class="tag day">일상: 맞춤법 고치기</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 결과가 마음에 안 들면 프롬프트를 통째로 다시 쓰고 싶어집니다.</li><li><b>그냥 하면 막히는 곳</b> — 통째로 바꾸면 맞았던 갈래까지 흔들려서, 다음 결과가 나아졌는지 나빠졌는지 비교할 수 없습니다.</li><li><b>이렇게 푼다</b> — 틀린 갈래의 줄 하나만 고치고, 시드(seed: 무작위 출발점 번호)도 그대로 둔 채 다시 찍습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 틀린 글자 하나를 고칠 때 문단 전체를 다시 쓰지 않는 것과 같습니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>맞춤법이 하나 틀렸다고 편지를 처음부터 다시 쓰면, 이번엔 다른 곳이 틀립니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>이 편의 작업 목록은 컷마다 시드를 정해 두었습니다(20261219 + 원본 번호). 같은 시드에서 한 줄만 바꾸면 그 줄의 효과만 보입니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>모아 컷의 머리가 원본처럼 땋은 머리로 나왔어요. 어떻게 고칠까요?</div></div><div class="line"><img src="assets/chars/jupanbot_e24.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>프롬프트를 처음부터 다시 쓰겠습니다!</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>잠깐, 머리 줄만 바꾸고 시드는 그대로. 나머지가 그대로인지 같이 보세요.</div></div><div class="line r"><img src="assets/chars/moa_e01.webp" alt="모아" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">모아</b>머리만 바뀌고 포즈랑 옷은 그대로예요!</div></div></div>
+<div class="panel"><div class="ph"><b>실험 1-3</b><small>갈래 수를 1로 줄이면 확률이 어떻게 되나 보세요 (한 줄만 고칠 때)</small></div><div id="pp-1-3" data-panel="prob"></div><div class="ctrl"><label>한 갈래 확률 <input type="range" name="p" min="0.5" max="0.99" step="0.01" value="0.9"></label><label>갈래 수 <input type="range" name="n" min="1" max="10" step="1" value="1"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>한 줄만 다시 찍을 때는 그 줄 하나의 확률(p)만 문제입니다. 0.9라면 열 번에 아홉 번은 고쳐집니다.</p><p>여러 줄을 동시에 바꾸면 그만큼 다시 곱해져 확률이 떨어지고, 무엇이 효과였는지도 모릅니다.</p><p>작업 요령: &#x27;한 번에 바꿀 것은 하나&#x27;는 사람이 그림을 비교하는 방법이기도 합니다.</p></div>
+<figure class="art"><img src="assets/img/s1_onefix.webp" alt="모두 멈춘 가운데 모아의 머리만 손보는 X2와, 고개를 끄덕이는 초파리" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 모두 멈춘 가운데 모아의 머리만 손보는 X2와, 고개를 끄덕이는 초파리</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI에게 &#x27;머리만 바꿔 줘&#x27;라고 했더니 옷도 조금 바뀌었습니다. 왜일까요?</p><details class="code"><summary>답 보기</summary><p>생성 모델은 그림 전체를 다시 그리기 때문에, 시드가 같아도 한 줄의 변화가 다른 곳에 조금 번집니다. 차이가 작으면 그대로 쓰고, 크면 그 갈래 줄을 더 또렷하게 적습니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 시드를 고정해도 도구·버전이 바뀌면 같은 결과가 나오지 않습니다. 같은 도구, 같은 설정 안에서만 비교합니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 결과의 머리 모양만 틀렸습니다. 가장 좋은 다음 행동은?</div><div class="opts"><button type="button">프롬프트를 처음부터 새로 쓴다</button><button type="button">머리 줄만 고치고 시드는 그대로 둔다</button><button type="button">참고 그림을 모두 뺀다</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다. 틀린 갈래 한 줄만 고칩니다.</span><span class="qno" hidden>힌트: 나머지 여섯 줄은 이미 맞았습니다.</span></div>
+</div></section>
+<section id="sum"><div class="wrap"><h2>1부 정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody><tr><td>일곱 갈래</td><td>포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍으로 나눠 적는다</td><td>분석 카드 한 장 = 프롬프트 일곱 줄</td></tr><tr><td>모두 맞을 확률</td><td>pⁿ — 0.9⁷ ≈ 0.48</td><td>갈래마다 p를 올리는 장치를 쓴다</td></tr><tr><td>한 줄만 고치기</td><td>틀린 갈래 하나만, 시드는 그대로</td><td>무엇이 효과였는지 비교할 수 있다</td></tr></tbody></table></div></div></section>
+<section id="more"><div class="wrap"><h2>더 알고 싶다면 — rack03 앞 편</h2><div class="box"><p>이 부의 요점은 위에 모두 정리했습니다. 원리를 더 깊이, 실험을 더 많이 해 보고 싶으면 아래 편으로 가세요.</p><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15 카메라 앵글 편 1부 — 프롬프트 여섯 조각</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">15 카메라 앵글 편</a></li></ul></div></div></section>
+<section id="next"><div class="wrap"><h2>다음으로</h2><div class="talk"><div class="line"><img src="assets/chars/doctor_e16.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>대본을 나눴으니 이제 몸부터 맞춥시다. 자세는 막대 인형으로 건넵니다.</div></div><div class="line r"><img src="assets/chars/haru_e19.webp" alt="하루" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">하루</b>막대 인형이요? 저 따라 하는 거 자신 있어요!</div></div></div><p class="nextlink"><a href="02_pose.html">다음: 2부 몸 — 포즈를 막대 인형으로 →</a></p></div></section>
+<section id="kg"><div class="wrap"><h2>지식 색인</h2><ul class="kg"><li><b>일곱 갈래</b> <span class="tag">Concept</span> — 포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍 · <a href="01_script.html">01_script.html</a></li><li><b>분석 카드</b> <span class="tag">Concept</span> — 그림 한 장의 일곱 갈래 값을 글로 적은 표 · <a href="01_script.html">01_script.html</a></li><li><b>한 줄만 고치기</b> <span class="tag">Method</span> — 틀린 갈래 하나만 고치고 시드는 그대로 · <a href="01_script.html">01_script.html</a></li><li><b>장보기 목록</b> <span class="tag">Analogy</span> — 갈래별로 적어야 빠진 것이 보인다 · <a href="01_script.html">01_script.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>온톨로지·서지 꾸러미</h2><details class="code"><summary>JSON 펼치기</summary><pre>{
+ &quot;series&quot;: &quot;프롬프트 설계 연구실 00&quot;,
+ &quot;page&quot;: &quot;01_script.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/01_script.html&quot;,
+ &quot;author&quot;: &quot;안상선&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;일곱 갈래&quot;,
+   &quot;def&quot;: &quot;포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;분석 카드&quot;,
+   &quot;def&quot;: &quot;그림 한 장의 일곱 갈래 값을 글로 적은 표&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;한 줄만 고치기&quot;,
+   &quot;def&quot;: &quot;틀린 갈래 하나만 고치고 시드는 그대로&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Analogy&quot;,
+   &quot;ko&quot;: &quot;장보기 목록&quot;,
+   &quot;def&quot;: &quot;갈래별로 적어야 빠진 것이 보인다&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;15 카메라 앵글 편 1부 — 프롬프트 여섯 조각&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15 카메라 앵글 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 2부 — 옆으로 돌기&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 3부 — 위아래로&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 4부 — 9가지 샷&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 5부 — 시선과 빛&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;생성형 AI 시리즈 03 · 7-8 포즈 시험&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;생성형 AI 시리즈 03 · 7-7 연구실 법정&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;14 몸 부품 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;09 헤어 캐스팅 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;헤어 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;06 표정 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;08 감정 세기 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;17 감정 지도 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;구조 먼저 그리기 01 옷장 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;구조 먼저 그리기 02 실천 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;16 실사에 가까운 애니 특강&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;초파리 연구실 표정 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;로컬 LLM용 연구소 식구 그림 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<footer><div class="wrap">
+<h3>참고한 연구실 편 (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15 카메라 앵글 편 1부 — 프롬프트 여섯 조각</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">15 카메라 앵글 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">15편 2부 — 옆으로 돌기</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">15편 3부 — 위아래로</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">15편 4부 — 9가지 샷</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">15편 5부 — 시선과 빛</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">생성형 AI 시리즈 03 · 7-8 포즈 시험</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">생성형 AI 시리즈 03 · 7-7 연구실 법정</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">14 몸 부품 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">09 헤어 캐스팅 편</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어 라이브러리</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">06 표정 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">08 감정 세기 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">17 감정 지도 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">구조 먼저 그리기 01 옷장 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">구조 먼저 그리기 02 실천 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 실사에 가까운 애니 특강</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">로컬 LLM용 연구소 식구 그림 라이브러리</a></li></ul>
+<h3>그림 표기</h3>
+<p><span class="lb">로컬 생성 · Qwen-Image-2.1</span> 표시가 있는 그림은 회원님 서버(RTX 5060 Ti 16GB)에서 Qwen-Image-2.1로 만든 결과 컷입니다(2026-12-19~20, 603장). Qwen Research License(연구·평가 목적)를 따르는 비상업 연구용입니다.
+<span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 표시가 있는 그림은 표지·장면 그림입니다. 분석 대상이 된 원본 그림은 싣지 않습니다. 실존 인물·광고·방송 캡처로 보이는 원본에서 나온 컷은 예시로 쓰지 않았습니다.</p>
+<h3>예시값</h3><p>한 갈래 확률(0.9), 입꼬리 길이(2mm·18mm), 여유율과 주름 줄 수, 색온도와 분위기의 짝, 두신 예시 숫자는 원리를 보이기 위한 예시값입니다. 카드의 각도(요·피치)는 눈대중으로 적은 값입니다. 생성 시간은 이 서버에서 잰 값입니다.</p>
+<p>등장인물은 모두 성인입니다(하루·시아·모아 20대, 작화선생 30대 후반 — 10대·20대 차림에서는 23살 모습의 성인, 박사 성인 남성). 그림의 수위는 이 프로젝트의 공통 수위 기준(성인물 미만, 방송 수준까지)을 따르며, 기준 문장은 <a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">관리자 보기 저장소</a>에서만 엽니다.</p>
+<p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-20 · v1.0</p><p><a href="index.html">목차</a> · <a href="01_script.html">1부</a> · <a href="02_pose.html">2부</a> · <a href="03_face.html">3부</a> · <a href="04_camera.html">4부</a> · <a href="05_outfit.html">5부</a> · <a href="06_style.html">6부</a> · <a href="07_casting.html">7부</a> · <a href="08_shoot.html">8부</a> · <a href="09_screening.html">9부</a> · <a href="practice/index.html">연습장</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">저장소</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/site.js"></script>
+</body></html>

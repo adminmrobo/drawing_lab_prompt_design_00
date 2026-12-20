@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프롬프트 설계 연구실 00 6부 — 화풍 — 셀에서 실사풍 애니까지</title><meta name="description" content="화풍을 그림자 단계·선 굵기와 색·배경 흐림·질감 낱말로 나눠 적습니다.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="프롬프트 설계 연구실 00 6부 — 화풍 — 셀에서 실사풍 애니까지"><meta property="og:description" content="화풍을 그림자 단계·선 굵기와 색·배경 흐림·질감 낱말로 나눠 적습니다.">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_06.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/06_style.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="안상선">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+</head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">프롬프트 설계 연구실 <i>· 00 촬영장</i></a><div class="links"><a href="#intro">오늘의 촬영</a><a href="#s1">1단계</a><a href="#s2">2단계</a><a href="#s3">3단계</a><a href="#sum">정리</a><a href="#more">더 알고 싶다면</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_06.webp" alt="화풍 — 셀에서 실사풍 애니까지" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">2관 · 조립 · 6부 · 모아·시아</span>
+<h1>화풍 — 셀에서 실사풍 애니까지</h1><p class="lead">그림자 단계, 선 색, 배경 흐림, 질감 낱말</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="three"><h2>처음 오신 분께 — 세 줄 요약</h2><ul>
+<li><b>무엇을</b>: 화풍을 그림자 단계·선 굵기와 색·배경 흐림·질감 낱말로 나눠 적습니다.</li><li><b>왜 알아야 하나</b>: &#x27;예쁜 애니풍&#x27;으로는 셀 애니부터 반실사까지 아무거나 나옵니다. 실사 쪽으로 가면 사진처럼 변해 버리기도 합니다.</li><li><b>어디에 쓰나</b>: 시리즈 그림의 화풍 통일, 같은 인물을 여러 화풍으로 보여 줄 때.</li></ul>
+<p>그림 실력·코드·수식을 몰라도 됩니다. 실험을 눌러 보며 따라오세요.</p>
+<details class="abbr"><summary>낱말·약어 풀이 (펼치기)</summary><dl><dt>갈래</dt><dd>그림을 나눠 읽는 일곱 부분(포즈·머리·카메라와 빛·옷·표정·노출 수위·화풍)</dd><dt>분석 카드</dt><dd>그림 한 장의 일곱 갈래 값을 글로 적은 표. 이 편에서는 540장</dd><dt>참고 그림</dt><dd>프롬프트와 함께 AI에게 건네는 그림. 이 편에서는 얼굴·화풍·옷·앵글·막대 인형 다섯 역할</dd><dt>막대 인형</dt><dd>관절점 17개를 선으로 이은 자세 그림. 자세만 건네는 참고 그림</dd><dt>배역</dt><dd>묶음(비슷한 그림 무리)마다 정한 주인공 모델</dd><dt>로컬 생성</dt><dd>회원님 서버의 Qwen-Image-2.1로 직접 만든 그림. 이 편의 결과 컷은 모두 로컬 생성</dd><dt>요·피치</dt><dd>카메라가 옆으로 돈 각도(요)와 위아래로 기운 각도(피치)</dd></dl></details></div>
+</div></section>
+<section id="intro"><div class="wrap"><h2>오늘의 촬영</h2><div class="talk"><div class="line"><img src="assets/chars/fruitfly_e19.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>같은 모아 씨를 이젤 셋에 다르게 칠해 봤어요.</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>제일 실사인 게 제일 잘 그린 거죠!</div></div><div class="line r"><img src="assets/chars/moa_e15.webp" alt="모아" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">모아</b>세 번째는 제가 아니라 사진 속 사람 같아요…</div></div><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>화풍도 갈래로 나눠 적어야 하는 까닭이에요.</div></div></div><figure class="art"><img src="assets/img/s6_pores.webp" alt="지나치게 사실적인 그림을 자랑하는 주판봇과, 놀라 물러선 하루·시아" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 지나치게 사실적인 그림을 자랑하는 주판봇과, 놀라 물러선 하루·시아</figcaption></figure><div class="flow"><a class="" href="index.html">목차</a><a class="" href="01_script.html">1부</a><a class="" href="02_pose.html">2부</a><a class="" href="03_face.html">3부</a><a class="" href="04_camera.html">4부</a><a class="" href="05_outfit.html">5부</a><a class="on" href="06_style.html">6부</a><a class="" href="07_casting.html">7부</a><a class="" href="08_shoot.html">8부</a><a class="" href="09_screening.html">9부</a><a class="" href="practice/index.html">연습장</a></div></div></section>
+<section class="room" id="s1"><div class="wrap">
+<div class="roomno">6부 · 1단계</div><h2>그림자 단계 수가 화풍을 가른다</h2><p class="muted">두 단계면 셀, 다섯 단계에 흐림이면 반실사</p>
+<div class="tags"><span class="tag how">방법: 그림자 단계 적기</span><span class="tag day">일상: 색연필 몇 자루</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 셀 애니와 반실사의 차이를 말로 설명하기 어렵습니다.</li><li><b>그냥 하면 막히는 곳</b> — &#x27;애니풍&#x27;이라고만 쓰면 그 사이 어딘가로 나옵니다.</li><li><b>이렇게 푼다</b> — 그림자를 몇 단계로, 경계를 또렷하게 할지 흐리게 할지 적습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 색연필 두 자루로 칠하면 만화 같고, 열 자루로 섞으면 그림 같아집니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>색칠 공부를 두 가지 색으로만 하면 경계가 또렷하게 남습니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>카드의 화풍은 셀 애니(cel shading)가 가장 많았고, 반실사·수채·부드러운 파스텔이 뒤를 이었습니다. 화풍에 따라 참고 그림도 셀용·실사풍용으로 나눠 붙였습니다(7부).</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>셀 애니는 그림자가 몇 단계일까요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>많을수록 좋습니다!</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>다이얼을 돌려 보세요. 두 단계에 경계 또렷이 셀이에요.</div></div><div class="line r"><img src="assets/chars/sia_e13.webp" alt="시아" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">시아</b>다섯 단계에 흐림을 켜니 반실사 쪽이네요.</div></div></div>
+<div class="panel"><div class="ph"><b>실험 6-1</b><small>그림자 단계와 경계 흐림을 바꿔 보세요</small></div><div id="pp-6-1" data-panel="shade"></div><div class="ctrl"><label>그림자 단계 <input type="range" name="n" min="2" max="5" step="1" value="2"></label><label><input type="checkbox" name="soft"> 경계 흐림</label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>두 단계·또렷한 경계 = 셀 애니, 세 단계 = 부드러운 애니, 다섯 단계·흐림 = 반실사·수채 쪽입니다.</p><p>프롬프트의 화풍 줄은 &#x27;clean anime cel shading&#x27;이나 &#x27;soft blended gradient shading&#x27;처럼 칠 방식을 적었습니다.</p><p>작업 요령: 화풍 낱말 하나보다 &#x27;그림자 단계 + 경계&#x27;를 적는 편이 결과가 고릅니다.</p></div>
+<figure class="art"><img src="assets/img/s6_steps.webp" alt="그림자 단계 다이얼을 돌리는 초파리 — 색 블록이 두 단계에서 다섯 단계로" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 그림자 단계 다이얼을 돌리는 초파리 — 색 블록이 두 단계에서 다섯 단계로</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>셀 애니를 요청했는데 그림자에 부드러운 흐림이 들어갔습니다.</p><details class="code"><summary>답 보기</summary><p>화풍 참고 그림이 다른 화풍이었을 수 있습니다. 참고 그림과 화풍 줄이 같은 화풍인지 먼저 맞춥니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 단계 수와 화풍 이름의 짝은 단순하게 나눈 예시입니다. 실제 그림체는 선·색·질감이 함께 정합니다.</div>
+<div class="quiz" data-ans="0"><div class="qq">확인 퀴즈 — 두 단계 그림자에 경계가 또렷하면 어떤 화풍에 가까운가요?</div><div class="opts"><button type="button">셀 애니</button><button type="button">반실사</button><button type="button">유화</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다.</span><span class="qno" hidden>힌트: 색연필 두 자루.</span></div>
+</div></section>
+<section class="room" id="s2"><div class="wrap">
+<div class="roomno">6부 · 2단계</div><h2>선의 굵기와 색이 인상을 바꾼다</h2><p class="muted">굵은 검정 선 / 가는 갈색 선</p>
+<div class="tags"><span class="tag how">방법: 선 적기</span><span class="tag day">일상: 볼펜과 붓펜</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 같은 칠이어도 선이 다르면 다른 그림체가 됩니다.</li><li><b>그냥 하면 막히는 곳</b> — 선을 적지 않으면 AI는 가장 흔한 검정 선으로 그립니다.</li><li><b>이렇게 푼다</b> — 선의 굵기(굵은·가는)와 색(검정·갈색·색 선)을 화풍 줄에 넣습니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 같은 글씨도 볼펜으로 쓰면 또렷하고, 붓펜으로 쓰면 부드럽습니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>만화책은 굵은 검정 선, 그림책은 가는 색 선이 많습니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>반실사 카드는 대부분 &#x27;thin colored lineart&#x27;(가는 색 선)였고, 결과 컷에서도 선이 얼굴 안쪽으로 녹아들었습니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>시아 씨 초상, 어느 선이 더 차분해 보이나요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>굵은 선! 잘 보이잖아요.</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>두 초상을 나란히 두고 화풍 줄의 선 낱말을 비교해 보세요.</div></div><div class="line r"><img src="assets/chars/sia_e01.webp" alt="시아" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">시아</b>가는 갈색 선이 제 쪽이에요.</div></div></div>
+<div class="panel"><div class="ph"><b>실험 6-2</b><small>화풍 낱말로 결과 컷을 골라 보세요</small></div><div id="pp-6-2" data-panel="stylegal"></div><div class="ctrl"><label>화풍 낱말 <select name="st"><option value="cel" selected>cel (셀)</option><option value="semi-real">semi-real (반실사)</option><option value="painterly">painterly (회화풍)</option><option value="pastel">pastel (파스텔)</option><option value="watercolor">watercolor (수채)</option></select></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>&#x27;cel&#x27;을 고르면 선이 또렷한 컷, &#x27;semi-real&#x27;을 고르면 선이 가늘고 칠이 부드러운 컷이 많습니다.</p><p>같은 모델도 화풍 줄에 따라 다른 사람처럼 보일 수 있어, 얼굴 고정값(3부)이 더 중요해집니다.</p><p>작업 요령: 시리즈 안에서는 선 낱말을 하나로 정해 모든 컷에 씁니다.</p></div>
+<figure class="art"><img src="assets/img/s6_lines.webp" alt="굵은 검정 펜과 가는 갈색 붓펜을 들고 시아의 두 초상을 비교하는 초파리" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 굵은 검정 펜과 가는 갈색 붓펜을 들고 시아의 두 초상을 비교하는 초파리</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>AI가 선 색을 지키지 않고 검정으로만 그립니다.</p><details class="code"><summary>답 보기</summary><p>선 색을 화풍 줄 앞쪽에 두고, 화풍 참고 그림도 같은 선 색인 그림을 고릅니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 선 낱말은 모델마다 따르는 정도가 다릅니다. 로컬 모델은 화풍 참고 그림을 더 많이 따랐습니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 반실사 쪽 그림에 흔한 선은?</div><div class="opts"><button type="button">굵은 검정 선</button><button type="button">가는 색 선</button><button type="button">선이 전혀 없음</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다.</span><span class="qno" hidden>힌트: 얼굴 안쪽으로 녹아드는 선.</span></div>
+</div></section>
+<section class="room" id="s3"><div class="wrap">
+<div class="roomno">6부 · 3단계</div><h2>실사에 가까워도 사진은 아니다</h2><p class="muted">배경 흐림·질감 낱말의 경계</p>
+<div class="tags"><span class="tag how">방법: 실사풍 애니의 선 긋기</span><span class="tag day">일상: 사진과 그림</span></div>
+<div style="margin:16px 0"><div class="box why"><h4>왜 이렇게 하나</h4><ol><li><b>무엇이 문제인가</b> — 실사풍 애니를 요청하면 가끔 사진처럼 변해 버립니다.</li><li><b>그냥 하면 막히는 곳</b> — 모공·피부결 같은 낱말을 넣으면 그림이 아니라 사진이 되고, 실존 인물처럼 보일 위험도 생깁니다.</li><li><b>이렇게 푼다</b> — 배경 흐림·부드러운 빛은 쓰되, &#x27;모공 없는 매끈한 피부&#x27;, &#x27;그림&#x27; 낱말로 그림의 경계를 지킵니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 사진기 흉내는 내되, 붓 자국은 남기는 것입니다.</div></div></div>
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>사진처럼 그린 그림도 어딘가에 붓 자국이 있어 그림으로 보입니다.</p></div><div class="box ml"><h4>이번 촬영에서는</h4><p>반실사 카드의 화풍 줄에는 &#x27;smooth glossy skin without pores, background softly blurred with depth of field&#x27;를 넣었습니다. 16편 실사 특강에서 이 경계를 자세히 다룹니다.</p></div></div>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>주판봇이 모공까지 그려 왔어요. 어떻게 생각해요?</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="주판봇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">주판봇</b>완벽한 실사입니다!</div></div><div class="line r"><img src="assets/chars/haru_e24.webp" alt="하루" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">하루</b>그건 그림이 아니라 사진이잖아요!</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="초파리" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">초파리</b>흐림은 남기고 모공은 빼요. 그림의 경계예요.</div></div></div>
+<div class="panel"><div class="ph"><b>실험 6-3</b><small>&#x27;semi-real&#x27;과 &#x27;painterly&#x27;를 골라 그림의 경계가 지켜졌는지 보세요</small></div><div id="pp-6-3" data-panel="stylegal"></div><div class="ctrl"><label>화풍 낱말 <select name="st"><option value="cel">cel (셀)</option><option value="semi-real" selected>semi-real (반실사)</option><option value="painterly">painterly (회화풍)</option><option value="pastel">pastel (파스텔)</option><option value="watercolor">watercolor (수채)</option></select></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>풀이</h4><p>반실사 결과 컷도 피부는 매끈하게, 배경은 흐리게 그려져 그림으로 읽힙니다.</p><p>실사 쪽 원본이라도 결과는 &#x27;실사에 가까운 애니&#x27;로 만들었습니다. 실제 사람처럼 보이면 다시 찍습니다.</p><p>작업 요령: 화풍 줄에 &#x27;illustration&#x27;을 꼭 넣고, &#x27;photo&#x27;·&#x27;pores&#x27; 같은 낱말은 쓰지 않습니다.</p></div>
+<figure class="art"><img src="assets/img/s6_blur.webp" alt="렌즈를 돌리는 주판봇과, 모아 뒤 꽃밭이 동그란 빛망울로 흐려지는 장면" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 렌즈를 돌리는 주판봇과, 모아 뒤 꽃밭이 동그란 빛망울로 흐려지는 장면</figcaption></figure>
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>결과가 실존 인물과 닮아 보이면?</p><details class="code"><summary>답 보기</summary><p>쓰지 않고 다시 찍습니다. 이 편은 실존 인물로 보이는 원본에서 나온 컷을 예시에서 뺐습니다.</p></details></div>
+<div class="limit"><b>주의할 점</b> — 그림과 사진의 경계는 보는 사람마다 다릅니다. 여기서는 &#x27;사진으로 착각할 만하면 안 된다&#x27;를 기준으로 했습니다.</div>
+<div class="quiz" data-ans="1"><div class="qq">확인 퀴즈 — 실사풍 애니에서 피해야 할 낱말은?</div><div class="opts"><button type="button">soft lighting</button><button type="button">visible skin pores</button><button type="button">illustration</button></div><div class="fb" aria-live="polite"></div><span class="qok" hidden>맞습니다.</span><span class="qno" hidden>힌트: 사진이 되어 버리는 낱말.</span></div>
+</div></section>
+<section id="sum"><div class="wrap"><h2>6부 정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody><tr><td>그림자 단계</td><td>두 단계 셀 ~ 다섯 단계 흐림</td><td>단계 + 경계를 적는다</td></tr><tr><td>선</td><td>굵기와 색</td><td>시리즈 안에서 하나로</td></tr><tr><td>그림의 경계</td><td>흐림은 쓰고 모공은 빼고</td><td>실존 인물처럼 보이면 다시</td></tr></tbody></table></div></div></section>
+<section id="more"><div class="wrap"><h2>더 알고 싶다면 — rack03 앞 편</h2><div class="box"><p>이 부의 요점은 위에 모두 정리했습니다. 원리를 더 깊이, 실험을 더 많이 해 보고 싶으면 아래 편으로 가세요.</p><ul><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 실사에 가까운 애니 특강</a></li></ul></div></div></section>
+<section id="next"><div class="wrap"><h2>다음으로</h2><div class="talk"><div class="line"><img src="assets/chars/doctor_e16.webp" alt="박사" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>일곱 갈래를 다 봤습니다. 이제 누가 어떤 장면을 맡을지 캐스팅입니다.</div></div><div class="line r"><img src="assets/chars/haru_e19.webp" alt="하루" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">하루</b>저 뽑기 할래요!</div></div></div><p class="nextlink"><a href="07_casting.html">다음: 7부 캐스팅 — 묶음과 배역, 참고 그림의 역할 →</a></p></div></section>
+<section id="kg"><div class="wrap"><h2>지식 색인</h2><ul class="kg"><li><b>그림자 단계</b> <span class="tag">Concept</span> — 화풍을 가르는 칠의 단계와 경계 · <a href="06_style.html">06_style.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>온톨로지·서지 꾸러미</h2><details class="code"><summary>JSON 펼치기</summary><pre>{
+ &quot;series&quot;: &quot;프롬프트 설계 연구실 00&quot;,
+ &quot;page&quot;: &quot;06_style.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/06_style.html&quot;,
+ &quot;author&quot;: &quot;안상선&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;그림자 단계&quot;,
+   &quot;def&quot;: &quot;화풍을 가르는 칠의 단계와 경계&quot;,
+   &quot;page&quot;: &quot;06_style.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;15 카메라 앵글 편 1부 — 프롬프트 여섯 조각&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15 카메라 앵글 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 2부 — 옆으로 돌기&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 3부 — 위아래로&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 4부 — 9가지 샷&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15편 5부 — 시선과 빛&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;생성형 AI 시리즈 03 · 7-8 포즈 시험&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;생성형 AI 시리즈 03 · 7-7 연구실 법정&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;14 몸 부품 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;09 헤어 캐스팅 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;헤어 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;06 표정 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;08 감정 세기 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;17 감정 지도 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;구조 먼저 그리기 01 옷장 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;구조 먼저 그리기 02 실천 편&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;16 실사에 가까운 애니 특강&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;초파리 연구실 표정 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;로컬 LLM용 연구소 식구 그림 라이브러리&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<footer><div class="wrap">
+<h3>참고한 연구실 편 (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15 카메라 앵글 편 1부 — 프롬프트 여섯 조각</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">15 카메라 앵글 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">15편 2부 — 옆으로 돌기</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">15편 3부 — 위아래로</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">15편 4부 — 9가지 샷</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">15편 5부 — 시선과 빛</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">생성형 AI 시리즈 03 · 7-8 포즈 시험</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">생성형 AI 시리즈 03 · 7-7 연구실 법정</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">14 몸 부품 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">09 헤어 캐스팅 편</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">헤어 라이브러리</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">06 표정 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">08 감정 세기 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">17 감정 지도 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">구조 먼저 그리기 01 옷장 편</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">구조 먼저 그리기 02 실천 편</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 실사에 가까운 애니 특강</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">초파리 연구실 표정 라이브러리</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">로컬 LLM용 연구소 식구 그림 라이브러리</a></li></ul>
+<h3>그림 표기</h3>
+<p><span class="lb">로컬 생성 · Qwen-Image-2.1</span> 표시가 있는 그림은 회원님 서버(RTX 5060 Ti 16GB)에서 Qwen-Image-2.1로 만든 결과 컷입니다(2026-12-19~20, 603장). Qwen Research License(연구·평가 목적)를 따르는 비상업 연구용입니다.
+<span class="lb gpt">GPT 그림 · 꼬마 픽셀아트</span> 표시가 있는 그림은 표지·장면 그림입니다. 분석 대상이 된 원본 그림은 싣지 않습니다. 실존 인물·광고·방송 캡처로 보이는 원본에서 나온 컷은 예시로 쓰지 않았습니다.</p>
+<h3>예시값</h3><p>한 갈래 확률(0.9), 입꼬리 길이(2mm·18mm), 여유율과 주름 줄 수, 색온도와 분위기의 짝, 두신 예시 숫자는 원리를 보이기 위한 예시값입니다. 카드의 각도(요·피치)는 눈대중으로 적은 값입니다. 생성 시간은 이 서버에서 잰 값입니다.</p>
+<p>등장인물은 모두 성인입니다(하루·시아·모아 20대, 작화선생 30대 후반 — 10대·20대 차림에서는 23살 모습의 성인, 박사 성인 남성). 그림의 수위는 이 프로젝트의 공통 수위 기준(성인물 미만, 방송 수준까지)을 따르며, 기준 문장은 <a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">관리자 보기 저장소</a>에서만 엽니다.</p>
+<p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-20 · v1.0</p><p><a href="index.html">목차</a> · <a href="01_script.html">1부</a> · <a href="02_pose.html">2부</a> · <a href="03_face.html">3부</a> · <a href="04_camera.html">4부</a> · <a href="05_outfit.html">5부</a> · <a href="06_style.html">6부</a> · <a href="07_casting.html">7부</a> · <a href="08_shoot.html">8부</a> · <a href="09_screening.html">9부</a> · <a href="practice/index.html">연습장</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">저장소</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/site.js"></script>
+</body></html>
