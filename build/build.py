@@ -282,7 +282,7 @@ def build_part(P):
 def build_index():
     I = INDEX
     s = head(I["title"], I["three"][0], "cover_index", "index.html")
-    s += nav([("#howto", "읽는 법"), ("#parts", "편 목록"), ("#map", "전체 흐름"), ("#log", "촬영 일지"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += nav([("#howto", "읽는 법"), ("#parts", "편 목록"), ("#map", "전체 흐름"), ("#log", "촬영 일지·구조 분해"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", "프롬프트 스튜디오 화보 촬영장")
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 특별편 · rack03 캐릭터 디자인 · 1관 J 프롬프트 설계</span>
 <h1>프롬프트 설계 연구실 00<br>그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기</h1>
@@ -308,7 +308,8 @@ def build_index():
 <div class="tbl"><table><thead><tr><th>부</th><th>제목</th><th>핵심</th><th>더 알고 싶다면</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
 <section id="log"><div class="wrap"><h2>촬영 일지 — 603컷, 약 24시간</h2>{talk([('x3', 'e13', '스크립터 X3입니다. 12월 19일 밤부터 20일 오후까지 603컷을 찍었습니다.'), ('fly', 'e16', '가운데 값 약 110초, 20분 넘게 걸린 컷도 몇 장 있었어요.'), ('bot', 'e17', '저는 중간에 잠들었습니다…')])}
 <div class="panel"><div class="ph"><b>촬영 기록</b><small>기준 시간을 바꿔 느린 컷을 세어 보세요</small></div><div data-panel="log"></div><div class="ctrl">{ctrl('LOG')}</div><div class="readout" aria-live="polite"></div></div>
-{art('s0_night')}<p>결과 603컷 전체는 <a href="results/v6/">결과 모아 보기</a>에서 묶음별로 볼 수 있습니다.</p></div></section>
+{art('s0_night')}<p>결과 603컷 전체는 <a href="results/v6/">결과 모아 보기</a>에서 묶음별로 볼 수 있습니다.</p>
+<div class="box"><h4>그림마다 열 가지 구조 분해 — 508장</h4><p>원본마다 포즈(관절점 막대 인형)·카메라 위치 도식·구도 격자·배경·헤어·의상과 분위기·신체 비율·피부색 비율·감정·화풍을 나눠 보이고, 실제로 돌린 구조화된 프롬프트와 결과 컷을 함께 실은 페이지입니다. 이 편의 핵심 자료입니다.</p><p><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-image-prompt/">구조 분해 페이지 목록 열기 →</a></p></div></div></section>
 """
     who = "".join(f'<div class="who">{face(k, "e01" if k in MODELS else "e16")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)
     s += f"""<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{who}</div>{art('s0_staff')}

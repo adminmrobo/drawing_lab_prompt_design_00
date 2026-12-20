@@ -38,7 +38,7 @@
       ["④ 옷", c.outfit], ["⑤ 표정", c.expr + " (" + c.pct + "%) · 시선: " + c.gaze], ["⑥ 노출 수위", c.expo], ["⑦ 화풍", c.style], ["+ 배경·소품·인원", c.bg + " / " + c.props + " / " + c.p + "명"]];
     var rs = visible().filter(function (r) { return r.s === sid; });
     el.innerHTML = '<div class="tbl"><table><tbody>' + rows.map(function (x) { return "<tr><th>" + x[0] + "</th><td>" + esc(x[1]) + "</td></tr>"; }).join("") + '</tbody></table></div><div class="gal">' + rs.map(function (r) { return img(r.k, who(r)); }).join("") + "</div>";
-    out(el, "원본 그림 대신 <b>글로 적은 값</b>만 실었습니다. 이 카드 한 장이 아래 컷 " + rs.length + "장의 대본입니다.");
+    out(el, "원본 그림 대신 <b>글로 적은 값</b>만 실었습니다. 이 카드 한 장이 아래 컷 " + rs.length + "장의 대본입니다. <a href=\"https://adminmrobo.github.io/fruitfly-lab-expressions-for-image-prompt/prompts/src_" + sid + ".html\">이 그림의 열 가지 구조 분해 페이지 →</a>");
   };
   // 2부: 막대 인형과 결과
   P.stick = function (el) {
