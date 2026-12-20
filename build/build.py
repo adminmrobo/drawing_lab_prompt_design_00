@@ -256,6 +256,99 @@ def footer(pre="", ana=0):
 """
 
 
+
+# ---- 부마다 촬영 컷 세트 (이미 만든 결과를 원본별로 묶어 보여 준다)
+_D = json.loads(open(os.path.join(ROOT, "assets", "site_data.js"), encoding="utf-8").read()[len("window.LAB="):-1])
+_ANA = json.loads(open(os.path.join(ROOT, "assets", "analysis_data.js"), encoding="utf-8").read()[len("window.ANA="):-1])
+_C = _D["cards"]
+_BY = {}
+for _r in _D["res"]:
+    if not _r["hide"]:
+        _BY.setdefault(_r["s"], []).append(_r)
+_OK = [x for x in sorted(_BY) if x in _ANA and x in _C]
+_REP = set(REPS)
+SHOTK = {"bust": "가슴 위", "waist": "허리 위", "thigh": "허벅지 위", "knee": "무릎 위", "full": "전신", "long": "롱"}
+
+
+def _pick(f, n=1, used=None, prefer_rep=True):
+    used = used if used is not None else set()
+    xs = [x for x in _OK if x not in used and f(_C[x])]
+    xs.sort(key=lambda x: (not (prefer_rep and x in _REP), x))
+    out = xs[:n]; used.update(out); return out
+
+
+def _yawc(y):
+    y = abs(int(y)); return "front" if y < 30 else "q34" if y < 70 else "side" if y <= 105 else "back"
+
+
+def SETS(no):
+    u = set(); S = []
+    def add(title, f, cap, n=1, rep=True):
+        for x in _pick(f, n, u, rep):
+            S.append((x, title, cap(_C[x])))
+    camcap = lambda c: f"옆 회전 {c['yaw']}° · 위아래 {c['pitch']}° · {SHOTK.get(c['shot'], c['shot'])}"
+    if no == 1:
+        for g in ["G1", "G2", "G3", "G4", "G5", "G6"]:
+            x = G["reps"][g][0]
+            if x in _OK:
+                u.add(x); S.append((x, G["names"][g], "카드 한 장 → 같은 장면 네 명 · " + camcap(_C[x])))
+    elif no == 2:
+        for t, kw in [("앉은 자세", "sit"), ("걷기", "walk"), ("한 발 서기", "one leg"), ("뒤돌아보기", "look"), ("기대기", "lean"), ("팔 들기", "raised")]:
+            add(t, lambda c, kw=kw: kw in c["pose"].lower() and c["p"] == "1", lambda c: c["pose"][:70])
+    elif no == 3:
+        for h in ["H11", "H02", "H00", "H21", "H10", "H08"]:
+            add(f"머리 {h}", lambda c, h=h: c["hair"].startswith(h), lambda c: c["hair"][:70])
+    elif no == 4:
+        add("뒷모습", lambda c: _yawc(c["yaw"]) == "back", camcap)
+        add("옆모습", lambda c: _yawc(c["yaw"]) == "side", camcap)
+        add("3/4", lambda c: _yawc(c["yaw"]) == "q34", camcap)
+        add("로우 앵글", lambda c: int(c["pitch"]) <= -15, camcap)
+        add("하이 앵글", lambda c: int(c["pitch"]) >= 15, camcap)
+        add("전신 롱", lambda c: c["shot"] in ("full", "long") and _yawc(c["yaw"]) == "front", camcap)
+    elif no == 5:
+        add("10대풍 차림 → 성인 스쿨룩", lambda c: c["age"] == "t", lambda c: c["outfit"][:70])
+        add("20대 캐주얼", lambda c: c["age"] == "y", lambda c: c["outfit"][:70])
+        add("30대 이상 오피스", lambda c: c["age"] == "a", lambda c: c["outfit"][:70])
+        add("헐렁한 옷(여유 많음)", lambda c: "oversized" in c["outfit"].lower(), lambda c: c["outfit"][:70])
+        add("몸에 붙는 옷(여유 적음)", lambda c: "fitted" in c["outfit"].lower() or "tight" in c["outfit"].lower(), lambda c: c["outfit"][:70])
+        add("코스튬", lambda c: "maid" in c["outfit"].lower() or "witch" in c["outfit"].lower(), lambda c: c["outfit"][:70])
+    elif no == 6:
+        for st in ["clean cel anime", "glossy cel anime", "soft cel anime", "semi-real anime", "glossy semi-real anime", "soft painterly anime"]:
+            add(st, lambda c, st=st: c["style"] == st, lambda c: "그림자·선·흐림: " + c["style"])
+    elif no == 7:
+        for g in G["names"]:
+            xs = [x for x in _OK if x not in u and G["groups"].get(x) == g and x not in _REP]
+            if xs:
+                u.add(xs[0]); S.append((xs[0], f"{G['names'][g]} — 배역 {NM[G['cast'][g]]}", "묶음 옷 참고 그림을 받은 배역 컷"))
+    elif no == 8:
+        t = sorted(((r["t"], r["s"]) for s_ in _OK for r in _BY[s_] if r["t"] > 0))
+        for lab, x in [("빨리 끝난 컷", t[0][1]), ("빨리 끝난 컷", t[1][1]), ("오래 걸린 컷", t[-1][1]), ("오래 걸린 컷", t[-2][1])]:
+            if x not in u:
+                u.add(x); S.append((x, lab, "걸린 시간은 결과 아래에"))
+        add("두 사람 장면", lambda c: c["p"] == "2", lambda c: "참고 그림이 두 사람 몫으로 늘어난 컷")
+        xs = [x for x in _OK if x not in u and any(r["n"] == 5 for r in _BY[x])]
+        if xs:
+            u.add(xs[0]); S.append((xs[0], "참고 그림 5장", "얼굴·화풍·묶음 옷·앵글·막대 인형을 모두 받은 컷"))
+    elif no == 9:
+        for x in ["071", "002", "069", "459", "112", "131"]:
+            if x in _OK and x not in u:
+                u.add(x); S.append((x, f"대표 비교 · {G['names'][G['groups'][x]]}", "같은 장면·같은 시드·네 사람, ★배역"))
+    return S
+
+
+def sets_section(no, pre=""):
+    S = SETS(no)
+    if not S:
+        return ""
+    out = []
+    for sid, title, cap in S:
+        rs = _BY[sid]; cast = G["cast"][G["groups"][sid]]
+        imgs = "".join(f'<figure class="res"><img loading="lazy" src="{pre}results/v6/img/{r["k"]}.webp" alt="{E("·".join(NM[w] for w in r["w"]))} 결과"><figcaption><span class="lb">로컬 생성 · Qwen-Image-2.1</span> {E("·".join(NM[w] for w in r["w"]))}{" ★" if cast in r["w"] else ""} · {r["t"]}초</figcaption></figure>' for r in rs)
+        stick = f'<figure class="res"><img loading="lazy" src="{pre}results/v6/pose/src_{sid}.webp" alt="막대 인형"><figcaption>막대 인형 src_{sid}</figcaption></figure>' if os.path.exists(os.path.join(ROOT, "results", "v6", "pose", f"src_{sid}.webp")) else ""
+        out.append(f'<div class="set"><h3>{E(title)} <small>src_{sid}</small></h3><p class="hint">{E(cap)}</p><div class="gal">{stick}{imgs}</div><p><a href="{pre}analysis.html#{sid}">이 원본의 열 가지 구조 분해 보기 →</a></p></div>')
+    return f'<section id="sets"><div class="wrap"><h2>이 부의 촬영 컷 — {len(S)}세트</h2><p class="muted">원본마다 막대 인형과 결과 컷을 묶었습니다. 원본 그림은 싣지 않습니다.</p>{"".join(out)}</div></section>\n'
+
+
 def ANA_JS(pre, ana):
     if not ana:
         return ""
@@ -276,6 +369,7 @@ def build_part(P):
 """
     for i, st in enumerate(P["steps"], 1):
         s += step(P, i, st)
+    s += sets_section(P["no"])
     rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["summary"])
     s += f'<section id="sum"><div class="wrap"><h2>{P["no"]}부 정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>\n'
     s += more(P["more"])
@@ -334,7 +428,7 @@ def build_practice():
     pre = "../"
     t = f"{SERIES} — 실전 연습장: 내가 감독"
     s = head(t, "일곱 갈래 카드를 직접 채워 프롬프트를 조립하고, 채점표로 확인하는 연습장", "cover_practice", "practice/index.html", pre)
-    s += nav([("#build", "카드 채우기"), ("#check", "채점표")], pre)
+    s += nav([("#x1", "X1 연습"), ("#x2", "X2 연습"), ("#x3", "X3 연습"), ("#build", "내 차례"), ("#check", "채점표")], pre)
     s += cover("cover_practice", "빈 감독 의자", pre)
     f = lambda n, lab, v: f'<label>{lab} <input type="text" name="{n}" value="{E(v)}" style="width:100%"></label>'
     form = (S("who", "모델", [("Haru", "하루"), ("Sia", "시아"), ("Moa", "모아"), ("the drawing teacher", "작화선생")], "Haru") +
@@ -346,18 +440,39 @@ def build_practice():
             S("expr", "표정", [("clear joy", "기쁨"), ("calm neutral", "무표정"), ("proud", "뿌듯함"), ("surprised", "놀람")]) + R("pct", "세기(%)", 0, 100, 5, 40) +
             S("style", "화풍", [("clean anime cel shading, two shadow tones, crisp dark lineart", "셀 애니"), ("semi-realistic anime illustration, soft blended shading, thin colored lineart, smooth skin without pores", "반실사 애니")]) +
             f("bg", "배경", ""))
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">마지막 장</span><h1>실전 연습장 — 내가 감독</h1>
-<p class="lead">이번엔 여러분이 총감독입니다. 마음에 드는 그림 한 장을 떠올리고, 일곱 갈래 카드를 채워 프롬프트를 조립해 보세요.</p></div></header>
-<section id="build"><div class="wrap"><h2>미션 1 · 카드 채우기 → 프롬프트 조립</h2>
-{talk([('haru', 'e19', '슬레이트 드릴게요! 포즈·옷·배경이 비어 있으면 조립기가 알려 줘요.', ), ('fly', 'e08', '한 갈래씩 채우고, 다 차면 복사해서 도구에 넣어 보세요.')], pre)}
-<div class="panel"><div class="ph"><b>프롬프트 조립기</b><small>상자를 채우면 아래 프롬프트가 바로 바뀝니다</small></div><div id="pp-builder" data-panel="builder"></div><div class="ctrl practice-form">{form}</div>
-<div class="readout" aria-live="polite"></div><button type="button" class="btn copy" data-target="#pp-builder">프롬프트 복사</button></div>
-<p class="hint">수위 기준선 4줄은 관리자 보기에서 붙여 넣습니다. 로컬(Qwen)로 돌릴 때는 참고 그림 번호 줄(Local rules)을 8부처럼 덧붙입니다.</p>{art('s10_try', pre)}</div></section>
-<section id="check"><div class="wrap"><h2>미션 2 · 결과를 일곱 갈래로 채점</h2>
-<div class="panel"><div class="ph"><b>채점표</b><small>결과 그림을 보며 맞은 갈래를 체크하세요</small></div><div data-panel="score"></div><div class="ctrl">{ctrl('SCORE')}</div><div class="readout" aria-live="polite"></div></div>
-<div class="box"><p>4~5개면 틀린 갈래만 고쳐 다시(<a href="../01_script.html#s3">1부 3단계</a>), 3개 이하면 참고 그림 역할부터(<a href="../07_casting.html#s3">7부 3단계</a>). 카메라가 틀리면 <a href="../04_camera.html">4부</a>, 옷이 어려 보이면 <a href="../05_outfit.html#s2">5부 2단계</a>로 돌아가세요.</p></div></div></section>
+    u = set()
+    p1 = (_pick(lambda c: c["p"] == "1" and "oversized" in c["outfit"].lower() and c["shot"] in ("full", "knee", "thigh"), 1, u, False) or _pick(lambda c: c["p"] == "1", 1, u, False))[0]
+    p2 = (_pick(lambda c: c["p"] == "1" and c["hair"].startswith(("H21", "H08", "H10")), 1, u, False) or _pick(lambda c: c["p"] == "1", 1, u, False))[0]
+    p3 = (_pick(lambda c: c["p"] == "1" and _yawc(c["yaw"]) == "back", 1, u, False) or _pick(lambda c: c["p"] == "1", 1, u, False))[0]
+    X = [("x1", p1, "의상 담당 X1의 연습 — 옷부터 읽기", [("x1", "e13", "저는 옷부터 봤어요. 이름표 대신 소재와 핏으로 적었습니다."), ("fly", "e09", "④ 옷 줄에 핏 낱말이 있나요? 여유율이 보이게요."), ("x1", "e16", "oversized, slipping off the shoulders — 남는 천까지 적었어요.")],
+          ["④ 옷 — 형태·소재·핏으로", "⑥ 수위 — 기준선을 그대로", "⑤ 표정 — 세기 숫자"]),
+         ("x2", p2, "분장 담당 X2의 연습 — 머리 고정값 지키기", [("x2", "e13", "원본 머리를 따라 하되, 번·연필·리본은 그대로 두는 연습이에요."), ("doctor", "e09", "② 머리 줄에서 고정값이 앞에, 원본 스타일이 뒤에 있나요?"), ("x2", "e16", "네 명 모두 자기 표지를 지켰어요. 탭을 눌러 보세요.")],
+          ["② 머리 — 고정값 + 원본 스타일", "⑦ 화풍 — 같은 화풍 참고 그림", "참고 그림 번호 — 얼굴이 1번"]),
+         ("x3", p3, "스크립터 X3의 연습 — 카메라를 숫자로", [("x3", "e13", "저는 뒷모습 컷을 골랐어요. 정면 병이 제일 잘 나는 각도라서요."), ("bot", "e16", "정면이면 다 된다니까요!"), ("x3", "e16", "옆 회전 숫자와 앵글 참고 그림을 붙였더니 정말 돌아섰어요.")],
+          ["③ 카메라 — 옆 회전·위아래·샷 숫자", "참고 그림 — 앵글 그림 추가", "① 포즈 — 막대 인형"])]
+    xs = ""
+    for k, sid, title, lines, keys in X:
+        chk = "".join(f"<li>{E(t)}</li>" for t in keys)
+        xs += f"""<section id="{k}"><div class="wrap"><h2>{E(title)} <small>src_{sid}</small></h2>{talk(lines, pre)}
+<div class="box"><b>{E(CH[k][0])}가 신경 쓴 갈래</b><ul>{chk}</ul></div>
+<div class="panel"><div class="ph"><b>{E(CH[k][0])}의 카드와 결과</b><small>열 가지 구조 분해 → 조립한 프롬프트 → 결과 컷</small></div><div data-ana-sid="{sid}"></div></div>
+<p><button type="button" class="btn" data-import="{sid}">이 원본 설정을 아래 조립기로 가져오기</button></p></div></section>
 """
-    s += kg("practice/index.html", pre) + footer(pre)
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">마지막 장</span><h1>실전 연습장 — 내가 감독</h1>
+<p class="lead">스태프 X1·X2·X3가 먼저 원본 한 장씩을 골라 카드를 채우고, 프롬프트를 조립해 실제로 찍어 봤습니다. 세 사람의 연습을 본 뒤, 같은 조립기로 여러분이 감독이 되어 보세요.</p></div></header>
+<section><div class="wrap">{talk([("doctor", "e07", "오늘은 스태프들이 모델 대신 감독석에 앉습니다. 한 사람씩 다른 갈래를 맡아요."), ("x1", "e16", "저는 옷!"), ("x2", "e16", "저는 머리!"), ("x3", "e16", "저는 카메라요.")], pre)}{art("s10_try", pre)}</div></section>
+{xs}
+<section id="build"><div class="wrap"><h2>이제 여러분 차례 · 카드 채우기 → 프롬프트 조립</h2>
+{talk([("haru", "e19", "슬레이트 드릴게요! 구조 분해실의 원본 설정을 그대로 불러올 수도 있어요."), ("fly", "e08", "불러온 다음 한 갈래만 바꿔 보세요. 1부의 '한 줄만 고치기'예요.")], pre)}
+<div class="panel"><div class="ph"><b>프롬프트 조립기</b><small>원본 설정을 불러오거나 상자를 직접 채우세요</small></div><div id="pp-builder" data-panel="builder"></div>
+<div class="ctrl practice-form"><label>원본 설정 가져오기 <select name="import"><option value="">— 직접 채우기 —</option>{"".join(f'<option value="{x}">src_{x} · {E(G["names"].get(G["groups"].get(x, ""), ""))}</option>' for x in _OK)}</select></label>{form}</div>
+<div class="readout" aria-live="polite"></div><button type="button" class="btn copy" data-target="#pp-builder">프롬프트 복사</button></div>
+<p class="hint">수위 기준선 4줄은 관리자 보기에서 붙여 넣습니다. 로컬(Qwen)로 돌릴 때는 참고 그림 번호 줄(Local rules)을 8부처럼 덧붙입니다. 불러온 원본의 결과와 실제 프롬프트는 <a href="../analysis.html">구조 분해실</a>에서 비교해 보세요.</p></div></section>
+<section id="check"><div class="wrap"><h2>결과를 일곱 갈래로 채점</h2>
+<div class="panel"><div class="ph"><b>채점표</b><small>결과 그림을 보며 맞은 갈래를 체크하세요</small></div><div data-panel="score"></div><div class="ctrl">{ctrl('SCORE')}</div><div class="readout" aria-live="polite"></div></div>
+<div class="box"><p>4~5개면 틀린 갈래만 고쳐 다시(<a href="../01_script.html#s3">1부 3단계</a>), 3개 이하면 참고 그림 역할부터(<a href="../07_casting.html#s3">7부 3단계</a>). 카메라가 틀리면 <a href="../04_camera.html">4부</a>, 옷이 어려 보이면 <a href="../05_outfit.html#s2">5부 2단계</a>로 돌아가세요.</p></div>{art("cover_practice", pre)}</div></section>
+"""
+    s += kg("practice/index.html", pre) + footer(pre, ana=2)
     os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
     open(os.path.join(ROOT, "practice", "index.html"), "w", encoding="utf-8").write(s)
 

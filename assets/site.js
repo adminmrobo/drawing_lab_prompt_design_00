@@ -192,6 +192,27 @@
     pnl.querySelectorAll("button.mv").forEach(function (b) { b.addEventListener("click", function () { var o = ss.options, i = ss.selectedIndex + (+b.dataset.d); if (i >= 0 && i < o.length) { ss.selectedIndex = i; run(ap); window.scrollTo(0, pnl.offsetTop - 60); } }); });
     var h0 = location.hash.slice(1); if (h0 && window.ANA[h0]) { gs.value = "all"; fill(h0); } else fill();
   }
+  // 연습장: 스태프 연습 렌더, 원본 설정 가져오기
+  $$("[data-ana-sid]").forEach(function (el) { if (window.renderAnalysis) window.renderAnalysis(el, el.dataset.anaSid); });
+  var bp = document.querySelector('[data-panel="builder"]');
+  function importCard(sid) {
+    var c = L.cards[sid]; if (!c || !bp) return;
+    var pn = bp.closest(".panel"), set = function (n, v) { var x = pn.querySelector('[name="' + n + '"]'); if (x) x.value = v; };
+    set("shot", { bust: "bust shot", waist: "waist-up shot", thigh: "shot from the head to the knees", knee: "shot from the head to the knees", full: "full-body shot", long: "full-body shot" }[c.shot] || "full-body shot");
+    var p = +c.pitch; set("pitch", p <= -15 ? "low angle, camera below looking up (about 20 degrees)" : p >= 15 ? "high angle, camera above looking down (about 20 degrees)" : "eye-level camera");
+    set("yaw", { front: "almost frontal", q34: "three-quarter view (about 45 degrees)", side: "side view (about 90 degrees)", back: "seen from behind, looking back over the shoulder" }[yawc(c.yaw)]);
+    set("light", c.light); set("pose", c.pose + "; hands: " + c.hand); set("outfit", c.outfit);
+    set("hair", c.hair.replace(/^H\d+\s*/, "")); set("bg", c.bg + (c.props && c.props !== "none" ? ". Props: " + c.props : ""));
+    set("expr", { E13: "calm neutral", E16: "proud", E04: "surprised" }[c.expr] || "clear joy"); set("pct", c.pct);
+    set("style", /semi|painterly|real/i.test(c.style) ? "semi-realistic anime illustration, soft blended shading, thin colored lineart, smooth skin without pores" : "clean anime cel shading, two shadow tones, crisp dark lineart");
+    var im = pn.querySelector('[name="import"]'); if (im) im.value = sid;
+    run(bp);
+  }
+  if (bp) {
+    var imp = bp.closest(".panel").querySelector('[name="import"]');
+    if (imp) imp.addEventListener("change", function () { if (imp.value) importCard(imp.value); });
+    $$("[data-import]").forEach(function (b) { b.addEventListener("click", function () { importCard(b.dataset.import); bp.closest(".panel").scrollIntoView({ behavior: "smooth" }); }); });
+  }
   // 퀴즈
   $$(".quiz").forEach(function (q) {
     $$(".opts button", q).forEach(function (b, i) {

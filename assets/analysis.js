@@ -53,6 +53,16 @@
     return '<div class="apl"><span class="ptag ' + t[1] + '">' + t[0] + "</span><code>" + esc(ln) + "</code></div>";
   }
 
+  // 잘린 샷인데 화면 밖이어야 할 다리 점이 잡혔는지
+  function poseWarn(A, c) {
+    if (!A.k.length) return "";
+    var k = A.k[0], legs = [13, 14, 15, 16].filter(function (i) { return k[i][2] > .3; }).length;
+    var crop = { bust: 1, waist: 1 }[c.shot], mid = { thigh: 1 }[c.shot];
+    if ((crop && legs >= 1) || (mid && legs >= 3))
+      return '<p class="warn">⚠ ' + (SHOT[c.shot] || c.shot) + " 샷인데 무릎·발목 점이 " + legs + "개 잡혔습니다. 화면 밖 다리를 추출이 잘못 짐작한 것일 수 있어, 막대 인형의 아래쪽은 믿지 않는 편이 안전합니다(2부 1단계 주의할 점).</p>";
+    if (A.k.length > +c.p) return '<p class="warn">⚠ 카드는 ' + c.p + "명인데 관절점 추출은 " + A.k.length + "명을 찾았습니다. 겹친 사람·그림 속 인물을 따로 센 것일 수 있습니다.</p>";
+    return "";
+  }
   window.renderAnalysis = function (el, sid, opt) {
     opt = opt || {};
     var L = window.LAB, A = (window.ANA || {})[sid], c = L && L.cards[sid];
@@ -61,7 +71,7 @@
     var rs = L.res.filter(function (r) { return r.s === sid; });
     var h = '<div class="akv"><span>원본 ' + A.w + "×" + A.h + "</span><span>인물 " + c.p + "명</span><span>나이 느낌: " + esc(AGE[c.age] || c.age) + "</span><span>묶음: " + esc(G.names[g] || "-") + "</span><span>배역: " + (NM[cast] || "-") + "</span></div>";
     h += '<div class="agrid">';
-    h += box(1, "포즈", "관절점", (A.k.length ? stick(A) : '<p class="hint">사람을 찾지 못해 막대 인형이 없습니다.</p>') + "<p><small>카드:</small> " + esc(c.pose) + "</p><p><small>손:</small> " + esc(c.hand) + "</p>", true);
+    h += box(1, "포즈", "관절점", (A.k.length ? stick(A) : '<p class="hint">사람을 찾지 못해 막대 인형이 없습니다.</p>') + poseWarn(A, c) + "<p><small>카드:</small> " + esc(c.pose) + "</p><p><small>손:</small> " + esc(c.hand) + "</p>", true);
     h += box(2, "카메라 위치", "카드 값", cam(c) + "<p><small>빛:</small> " + esc(c.light) + "</p>");
     var cc = A.c, ct = cc ? "얼굴이 가로 <b>" + cc.col + "</b>, 세로 <b>" + cc.row + "</b> 3분의 1 구역. 인물이 화면 높이의 <b>" + Math.round(cc.hcov) + "%</b>, 너비의 <b>" + Math.round(cc.wcov) + "%</b>를 차지하고, 얼굴은 위에서 " + Math.round(cc.head) + "% 지점입니다." : "관절점이 없어 계산하지 못했습니다.";
     h += box(3, "구도", "관절점에서 계산", comp(A) + "<p>" + ct + "</p>", true);
