@@ -393,7 +393,37 @@ def score_section():
 <div class="box"><h4>캐릭터별 평균</h4><div class="tbl"><table><tbody>{ch}</tbody></table></div></div></div>
 <div class="box"><h4>자주 틀린 곳</h4><ul>{nl}</ul>
 <p><b>머리</b>가 틀린 컷은 대부분 단발·트윈테일·땋은 머리 원본을 긴 머리 캐릭터가 따르지 않은 경우입니다. 고정값(머리 길이·번)을 지키라는 규칙과 부딪친 것이라, 일부는 의도된 틀림입니다. <b>표정</b>이 틀린 컷은 시선 'away'가 카메라를 보게 바뀌었거나, 윙크·눈물·센 웃음(80%)이 약해진 경우입니다.</p></div>
-<p class="hint">채점 방법: 결과 컷을 원본 카드의 일곱 갈래와 하나씩 대조해 맞음(1)·틀림(0)으로 매겼습니다. 머리는 '고정값을 지키면서 원본 스타일을 따랐나', 노출은 '공통 수위 기준 안인가'로 봤습니다. 사람의 눈으로 본 채점이라 보는 사람에 따라 다를 수 있습니다. 컷별 점수는 구조 분해실의 결과 컷 아래에 있습니다. 603컷 전체는 결과 컷에서 관절점을 뽑아 포즈·구도를 계산으로 채점하는 다음 단계에서 다룹니다.</p></div></section>
+<p class="hint">채점 방법: 결과 컷을 원본 카드의 일곱 갈래와 하나씩 대조해 맞음(1)·틀림(0)으로 매겼습니다. 머리는 '고정값을 지키면서 원본 스타일을 따랐나', 노출은 '공통 수위 기준 안인가'로 봤습니다. 사람의 눈으로 본 채점이라 보는 사람에 따라 다를 수 있습니다. 컷별 점수는 구조 분해실의 결과 컷 아래에 있습니다.</p></div></section>
+""" + calc_section()
+
+
+def calc_section():
+    pp = os.path.join(ROOT, "data", "v6", "pose_scores.csv")
+    if not os.path.exists(pp):
+        return ""
+    import csv as _csv, statistics as _st
+    P_ = list(_csv.DictReader(open(pp, encoding="utf-8")))
+    ps = [int(r["pose"]) for r in P_ if r["pose"] != ""]
+    bins = [(0, 40, "40점 아래"), (40, 70, "40~69점"), (70, 101, "70점 이상")]
+    br = "".join(f'<tr><td>{t}</td><td>{sum(a <= x < b for x in ps)}컷</td><td><div class="abar" style="width:180px;display:inline-block"><i style="width:{sum(a <= x < b for x in ps)/len(ps)*100:.0f}%"></i></div> {sum(a <= x < b for x in ps)/len(ps)*100:.0f}%</td></tr>' for a, b, t in bins)
+    f = lambda k: [float(r[k]) for r in P_ if r[k] != ""]
+    mir = sum(r["mirror"] == "1" for r in P_)
+    nm = sum(r["n_src"] != r["n_out"] for r in P_)
+    ch = "".join(f"<tr><td>{NM[w]}</td><td>{_st.median(int(r['pose']) for r in P_ if r['pose'] and r['key'].endswith('_' + w)):.0f}</td></tr>" for w in NM)
+    SR = {r["key"]: r for r in _csv.DictReader(open(os.path.join(ROOT, "data", "v6", "scores_rep.csv"), encoding="utf-8"))}
+    eo = [int(r["pose"]) for r in P_ if r["key"] in SR and r["pose"] and SR[r["key"]]["pose"] == "1"]
+    ex = [int(r["pose"]) for r in P_ if r["key"] in SR and r["pose"] and SR[r["key"]]["pose"] == "0"]
+    return f"""<section id="calc"><div class="wrap"><h2>{len(P_)}컷 전체 계산 채점 — 포즈와 구도</h2>
+{talk([("doctor", "e07", "이번엔 눈 대신 자로 재 봅시다. 원본과 결과 컷에서 관절점 17개를 뽑아 겹쳐 봤어요."), ("bot", "e01", "다 겹치면 100점이죠? 전부 100점일 겁니다!"), ("fly", "e16", "가운데 값이 {_st.median(ps):.0f}점이에요. 팔 위치가 조금만 달라도 깎이거든요."), ("x2", "e13", "그럼 눈으로 맞다고 한 컷은 몇 점이었나요?")])}
+<div class="pair"><div class="box"><h4>① 포즈 일치도는 이렇게 쟀어요</h4><p>두 그림의 사람을 어깨·엉덩이 가운데에 맞추고, 몸통 길이를 1로 맞춥니다. 그다음 팔·다리·코 관절점이 얼마나 떨어졌는지 평균을 냅니다(좌우를 뒤집은 결과와도 비교해 가까운 쪽을 씀).</p>
+<p><b>숫자로 한 번 해 보기</b> — 평균 거리가 몸통의 0.18배면 100 × (1 − 0.18 ÷ 0.6) = <b>70점</b>, 0.36배면 <b>40점</b>, 0.6배 이상이면 0점.</p></div>
+<div class="box"><h4>결과</h4><div class="tbl"><table><tbody>{br}</tbody></table></div>
+<p>계산한 컷 {len(ps)} / {len(P_)}(나머지는 어깨·엉덩이가 잘려 계산 불가) · 가운데 값 <b>{_st.median(ps):.0f}점</b> · 좌우를 뒤집어야 더 가까운 컷 {mir}컷</p></div></div>
+<div class="pair"><div class="box"><h4>② 화면 위치와 크기</h4><p>얼굴 위치 차(가운데 값) 가로 <b>{_st.median(f('face_dx')):.1f}%</b> · 세로 <b>{_st.median(f('face_dy')):.1f}%</b>, 인물 크기 차 <b>{_st.median(f('size_d')):.1f}%</b>. 구도는 대부분 원본을 따랐고, 크게 벗어난 컷(세로 15% 넘음)은 {sum(x > 15 for x in f('face_dy'))}컷입니다.</p>
+<p>③ 인원 수가 원본과 다른 컷은 {nm}컷입니다. 관절점 프로그램이 겹친 사람을 놓치는 경우도 섞여 있어요.</p></div>
+<div class="box"><h4>캐릭터별 포즈 일치도(가운데 값)</h4><div class="tbl"><table><tbody>{ch}</tbody></table></div></div></div>
+<div class="solve"><h4>AI 결과, 그대로 믿어도 될까? — 눈 채점과 계산 채점 비교</h4><p>대표 84컷에서 눈으로 '포즈 맞음'이라 한 컷의 계산 점수 가운데 값은 <b>{_st.median(eo):.0f}점</b>, '틀림'이라 한 {len(ex)}컷은 <b>{_st.median(ex):.0f}점</b>이었습니다. 오히려 '틀림' 쪽이 조금 높아, 계산 점수만으로는 맞음·틀림을 가를 수 없었어요. 관절점 거리는 '팔을 어느 쪽으로 들었나'처럼 눈이 보는 차이와, '팔 길이·체형 차이'처럼 눈이 신경 쓰지 않는 차이를 함께 잽니다. 그래서 계산 점수는 <b>포즈가 크게 무너진 컷을 골라내는 거름망</b>으로 쓰고, 맞음·틀림 판정은 눈으로 합니다.</p>
+<p class="hint">0.6(몸통 길이의 60%)은 이 페이지의 예시 기준입니다. 관절점은 원본 rtmlib(COCO 17점)로 뽑았고, 믿음도 0.3 아래인 점은 뺐습니다. 컷별 숫자는 구조 분해실 결과 컷 아래 '계산 채점' 줄에 있습니다.</p></div></div></section>
 """
 
 

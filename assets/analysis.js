@@ -63,11 +63,19 @@
     if (A.k.length > +c.p) return '<p class="warn">⚠ 카드는 ' + c.p + "명인데 관절점 추출은 " + A.k.length + "명을 찾았습니다. 겹친 사람·그림 속 인물을 따로 센 것일 수 있습니다.</p>";
     return "";
   }
+  function poseLine(k) {
+    var p = (window.LAB.pscore || {})[k]; if (!p) return "";
+    var t = "<b>계산 채점</b> ";
+    t += p[0] !== "" ? "포즈 일치도 " + p[0] + "점" + (p[1] === "1" ? "(좌우 뒤집어 비교)" : "") : "포즈 일치도 계산 불가";
+    if (p[3] !== "") t += " · 얼굴 위치 차 가로 " + p[2] + "% · 세로 " + p[3] + "% · 인물 크기 차 " + p[4] + "%";
+    t += " · 인원 원본 " + p[5] + " → 결과 " + p[6];
+    return '<p class="scoreln calc">' + t + ' <small>(참고값 — 9부 설명)</small></p>';
+  }
   function scoreLine(k) {
-    var sc = (window.LAB.scores || {})[k]; if (!sc) return "";
+    var sc = (window.LAB.scores || {})[k]; if (!sc) return poseLine(k);
     var N = ["포즈", "머리", "카메라", "옷", "표정", "노출", "화풍"], t = 0;
     var h = N.map(function (n, i) { t += sc[i]; return '<span class="sc ' + (sc[i] ? "ok" : "no") + '">' + n + (sc[i] ? " ✓" : " ✗") + "</span>"; }).join("");
-    return '<p class="scoreln"><b>일곱 갈래 채점 ' + t + '/7</b> ' + h + (sc[7] ? ' <small>— ' + esc(sc[7]) + "</small>" : "") + "</p>";
+    return '<p class="scoreln"><b>눈 채점 ' + t + '/7</b> ' + h + (sc[7] ? ' <small>— ' + esc(sc[7]) + "</small>" : "") + "</p>" + poseLine(k);
   }
   window.renderAnalysis = function (el, sid, opt) {
     opt = opt || {};

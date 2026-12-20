@@ -47,7 +47,12 @@ def main():
     if os.path.exists(sp):
         for r in csv.DictReader(open(sp, encoding="utf-8")):
             sc[r["key"]] = [int(r[x]) for x in ("pose", "hair", "camera", "outfit", "expr", "expo", "style")] + [r["note"]]
-    data = {"res": res, "cards": cd, "groups": G, "prompts": prompts, "scores": sc}
+    ps = {}
+    pp = os.path.join(ROOT, "data", "v6", "pose_scores.csv")
+    if os.path.exists(pp):
+        for r in csv.DictReader(open(pp, encoding="utf-8")):
+            ps[r["key"]] = [r["pose"], r["mirror"], r["face_dx"], r["face_dy"], r["size_d"], r["n_src"], r["n_out"]]
+    data = {"res": res, "cards": cd, "groups": G, "prompts": prompts, "scores": sc, "pscore": ps}
     s = "window.LAB=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";"
     open(os.path.join(ROOT, "assets", "site_data.js"), "w", encoding="utf-8").write(s)
     print(len(res), "results ·", len(cd), "cards ·", len(prompts), "prompts ·", round(len(s) / 1024), "KB")
