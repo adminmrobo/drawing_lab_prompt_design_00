@@ -63,6 +63,12 @@
     if (A.k.length > +c.p) return '<p class="warn">⚠ 카드는 ' + c.p + "명인데 관절점 추출은 " + A.k.length + "명을 찾았습니다. 겹친 사람·그림 속 인물을 따로 센 것일 수 있습니다.</p>";
     return "";
   }
+  function scoreLine(k) {
+    var sc = (window.LAB.scores || {})[k]; if (!sc) return "";
+    var N = ["포즈", "머리", "카메라", "옷", "표정", "노출", "화풍"], t = 0;
+    var h = N.map(function (n, i) { t += sc[i]; return '<span class="sc ' + (sc[i] ? "ok" : "no") + '">' + n + (sc[i] ? " ✓" : " ✗") + "</span>"; }).join("");
+    return '<p class="scoreln"><b>일곱 갈래 채점 ' + t + '/7</b> ' + h + (sc[7] ? ' <small>— ' + esc(sc[7]) + "</small>" : "") + "</p>";
+  }
   window.renderAnalysis = function (el, sid, opt) {
     opt = opt || {};
     var L = window.LAB, A = (window.ANA || {})[sid], c = L && L.cards[sid];
@@ -94,7 +100,7 @@
     rs.forEach(function (x, i) {
       var w = x.w.map(function (y) { return NM[y]; }).join("·");
       h += '<div class="apane" data-k="' + x.k + '"' + (i ? " hidden" : "") + '><div class="atwo"><figure class="res"><img loading="lazy" src="' + ROOT + "results/v6/img/" + x.k + '.webp" alt="' + esc(w) + ' 결과 컷"><figcaption><span class="lb">로컬 생성 · Qwen-Image-2.1</span> ' + esc(w) + " · " + x.t + "초</figcaption></figure><div>" +
-        (P[x.k] ? '<p class="hint">참고 그림: ' + x.refs.map(esc).join(" · ") + "</p>" + P[x.k].split("\n").map(line).join("") : '<p class="hint">프롬프트 줄은 <a href="' + ROOT + 'analysis.html#' + sid + '">구조 분해실</a>에서 볼 수 있습니다.</p>') + "</div></div></div>";
+        scoreLine(x.k) + (P[x.k] ? '<p class="hint">참고 그림: ' + x.refs.map(esc).join(" · ") + "</p>" + P[x.k].split("\n").map(line).join("") : '<p class="hint">프롬프트 줄은 <a href="' + ROOT + 'analysis.html#' + sid + '">구조 분해실</a>에서 볼 수 있습니다.</p>') + "</div></div></div>";
     });
     h += '<p class="hint">관리자용 페이지(기준선 포함 복사): <a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-image-prompt/prompts/src_' + sid + '.html">src_' + sid + "</a></p>";
     el.innerHTML = h;

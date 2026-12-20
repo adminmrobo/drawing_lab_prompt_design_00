@@ -368,6 +368,35 @@ def sets_section(no, pre=""):
     return f'<section id="sets"><div class="wrap"><h2>이 부의 촬영 컷 — {len(S)}세트</h2><p class="muted">원본마다 막대 인형과 결과 컷을 묶었습니다. 원본 그림은 싣지 않습니다.</p>{"".join(out)}</div></section>\n'
 
 
+def score_section():
+    sp = os.path.join(ROOT, "data", "v6", "scores_rep.csv")
+    if not os.path.exists(sp):
+        return ""
+    import csv as _csv, statistics as _st
+    R_ = list(_csv.DictReader(open(sp, encoding="utf-8")))
+    F = [("pose", "① 포즈"), ("hair", "② 머리"), ("camera", "③ 카메라와 빛"), ("outfit", "④ 옷"), ("expr", "⑤ 표정"), ("expo", "⑥ 노출 수위"), ("style", "⑦ 화풍")]
+    n = len(R_)
+    rows = "".join(f'<tr><td>{t}</td><td>{sum(int(r[k]) for r in R_)} / {n}</td><td><div class="abar" style="width:180px;display:inline-block"><i style="width:{sum(int(r[k]) for r in R_)/n*100:.0f}%"></i></div> {sum(int(r[k]) for r in R_)/n*100:.0f}%</td></tr>' for k, t in F)
+    ca = [int(r["total"]) for r in R_ if r["cast"] == "1"]; nc = [int(r["total"]) for r in R_ if r["cast"] == "0"]
+    ch = "".join(f"<tr><td>{NM[w]}</td><td>{_st.mean(int(r['total']) for r in R_ if r['char'] == w):.2f}</td></tr>" for w in NM)
+    perfect = sum(1 for r in R_ if r["total"] == "7")
+    notes = {}
+    for r in R_:
+        if r["note"]:
+            notes.setdefault(r["note"], []).append(r["key"])
+    nl = "".join(f'<li>{E(k)} — {", ".join(f"<a href=analysis.html#{x.split("_")[1]}>{x}</a>" for x in v[:4])}{" 외" if len(v) > 4 else ""}</li>' for k, v in notes.items())
+    return f"""<section id="score"><div class="wrap"><h2>대표 {n}컷 채점 결과 — 일곱 갈래</h2>
+{talk([("doctor", "e07", "대표 21장 × 네 명, 84컷을 원본 카드와 하나씩 대조했습니다."), ("bot", "e20", "제 카메라는 몇 점인가요…?"), ("fly", "e16", "카메라는 84컷 가운데 83컷이 맞았어요. 이번엔 정면 병이 거의 없었어요."), ("x3", "e13", "대신 머리와 표정이 자주 틀렸습니다.")])}
+<div class="tbl"><table><thead><tr><th>갈래</th><th>맞은 컷</th><th>비율</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>일곱 갈래가 모두 맞은 컷은 <b>{perfect} / {n}</b>, 한 컷 평균 <b>{_st.mean(int(r['total']) for r in R_):.2f} / 7</b>입니다.</p>
+<div class="pair"><div class="box"><h4>배역 컷과 다른 세 명</h4><p>배역 {len(ca)}컷 평균 <b>{_st.mean(ca):.2f}</b> · 다른 세 명 {len(nc)}컷 평균 <b>{_st.mean(nc):.2f}</b>. 이 84컷에서는 묶음 옷 참고 그림 한 장의 효과가 점수로 보이지 않았습니다. 옷은 84컷 모두 맞았으니, 옷 줄만으로도 충분했다는 뜻으로 읽을 수 있습니다.</p></div>
+<div class="box"><h4>캐릭터별 평균</h4><div class="tbl"><table><tbody>{ch}</tbody></table></div></div></div>
+<div class="box"><h4>자주 틀린 곳</h4><ul>{nl}</ul>
+<p><b>머리</b>가 틀린 컷은 대부분 단발·트윈테일·땋은 머리 원본을 긴 머리 캐릭터가 따르지 않은 경우입니다. 고정값(머리 길이·번)을 지키라는 규칙과 부딪친 것이라, 일부는 의도된 틀림입니다. <b>표정</b>이 틀린 컷은 시선 'away'가 카메라를 보게 바뀌었거나, 윙크·눈물·센 웃음(80%)이 약해진 경우입니다.</p></div>
+<p class="hint">채점 방법: 결과 컷을 원본 카드의 일곱 갈래와 하나씩 대조해 맞음(1)·틀림(0)으로 매겼습니다. 머리는 '고정값을 지키면서 원본 스타일을 따랐나', 노출은 '공통 수위 기준 안인가'로 봤습니다. 사람의 눈으로 본 채점이라 보는 사람에 따라 다를 수 있습니다. 컷별 점수는 구조 분해실의 결과 컷 아래에 있습니다. 603컷 전체는 결과 컷에서 관절점을 뽑아 포즈·구도를 계산으로 채점하는 다음 단계에서 다룹니다.</p></div></section>
+"""
+
+
 def ANA_JS(pre, ana):
     if not ana:
         return ""
@@ -388,6 +417,8 @@ def build_part(P):
 """
     for i, st in enumerate(P["steps"], 1):
         s += step(P, i, st)
+    if P["no"] == 9:
+        s += score_section()
     s += sets_section(P["no"])
     rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["summary"])
     s += f'<section id="sum"><div class="wrap"><h2>{P["no"]}부 정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>\n'
