@@ -5,6 +5,10 @@
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from content import INDEX, PARTS, PRACTICE, LINK, REPS
+from content_s4 import S4
+for _P in PARTS:
+    if _P['no'] in S4 and len(_P['steps']) == 3:
+        _P['steps'].append(S4[_P['no']])
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
@@ -144,6 +148,10 @@ def ctrl(code):
     if code == "STYLE": return S("st", "화풍 낱말", st, "cel")
     if code == "STYLE2": return S("st", "화풍 낱말", st, "semi-real")
     if code == "GRP": return S("g", "묶음", [(g, G["names"][g]) for g in G["names"]], "G4")
+    if code == "GRP7": return S("g", "묶음", [(g, G["names"][g]) for g in G["names"]], "G7c")
+    if code == "REFS2":
+        ks = [r["k"] for r in _D["res"] if len(r["w"]) >= 2 and not r["hide"]]
+        return S("key", "컷", [(k, k.replace("pd_", "원본 ")) for k in ks], "pd_094_moa_teacher")
     if code == "REFS": return S("key", "컷", key_opts(), "pd_317_haru")
     if code == "PROMPT": return S("key", "컷", key_opts(True), "pd_001_haru") + '<button type="button" class="btn copy" data-target="#pp-prompt">프롬프트 복사</button>'
     if code == "LOG": return R("th", "기준(초)", 60, 900, 30, 300)
@@ -171,6 +179,17 @@ def mathbox(m, pre=""):
 <div class="q">{face('haru', 'e16', pre)}<div><b>조수 하루</b> {E(m['comment'])}</div></div></div>"""
 
 
+def resgal(keys, pre=""):
+    if not keys:
+        return ""
+    out = []
+    for k in keys:
+        if os.path.exists(os.path.join(ROOT, "results", "v6", "img", k + ".webp")):
+            w = "·".join(NM.get(x, "") for x in k.split("_")[2:] if x in NM)
+            out.append(f'<figure class="res"><img loading="lazy" src="{pre}results/v6/img/{k}.webp" alt="{E(w)} 결과 컷"><figcaption><span class="lb">로컬 생성 · Qwen-Image-2.1</span> {E(k)} · <a href="{pre}analysis.html#{k.split("_")[1]}">구조 분해</a></figcaption></figure>')
+    return f'<div class="gal">{"".join(out)}</div>' if out else ""
+
+
 def step(P, i, s):
     no = P["no"]
     lb = ["무엇이 문제인가", "그냥 하면 막히는 곳", "이렇게 푼다"]
@@ -190,7 +209,7 @@ def step(P, i, s):
 {talk(s['talk'])}
 {panel(no, i, s['panel'])}
 <div class="solve"><h4>풀이</h4>{solve}</div>
-{art(s['img']) if s.get('img') else ''}
+{art(s['img']) if s.get('img') else ''}{resgal(s.get('res'))}
 <div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>{E(s['ai'][0])}</p><details class="code"><summary>답 보기</summary><p>{E(s['ai'][1])}</p></details></div>
 <div class="limit"><b>주의할 점</b> — {E(s['limit'])}</div>
 {quiz(*q)}
