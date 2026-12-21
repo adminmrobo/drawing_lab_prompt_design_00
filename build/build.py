@@ -40,7 +40,7 @@ def has(key):
     return os.path.exists(os.path.join(ROOT, "assets", "img", key + ".webp"))
 
 
-MAN = {m["key"]: m for m in json.load(open(os.path.join(ROOT, "cover_manifest.json"), encoding="utf-8"))}
+MAN = {m["key"]: m for m in json.load(open(os.path.join(ROOT, "cover_manifest.json"), encoding="utf-8"))["items"] if "key" in m}
 
 
 def art(key, pre=""):
