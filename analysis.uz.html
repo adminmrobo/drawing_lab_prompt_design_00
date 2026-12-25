@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "analysis.html", "en": "analysis.en.html", "zh": "analysis.zh.html", "ja": "analysis.ja.html", "uz": "analysis.uz.html", "ru": "analysis.ru.html", "vi": "analysis.vi.html"}, "cur": "uz", "auto": true, "key": "drawing_lab_prompt_design_00_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt Dizayni Laboratoriyasi 00 — Tuzilma tahlili xonasi: bitta rasmni o'n xil usulda o'qish</title><meta name="description" content="Asl 508 ta rasmning har birini alohida ko'rib chiqamiz: poza, kamera joylashuvi, kompozitsiya, fon, soch, kiyim va kayfiyat, tana nisbati, teri rangi nisbati, his-tuyg'u va chizma uslubi. Ishlatilgan prompt va lokal generatsiya natijalari birga ko'rsatiladi.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="Prompt Dizayni Laboratoriyasi 00 — Tuzilma tahlili xonasi: bitta rasmni o'n xil usulda o'qish"><meta property="og:description" content="Asl 508 ta rasmning har birini alohida ko'rib chiqamiz: poza, kamera joylashuvi, kompozitsiya, fon, soch, kiyim va kayfiyat, tana nisbati, teri rangi nisbati, his-tuyg'u va chizma uslubi. Ishlatilgan prompt va lokal generatsiya natijalari birga ko'rsatiladi.">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_01.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/analysis.uz.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+<link rel="alternate" hreflang="ko" href="analysis.html"><link rel="alternate" hreflang="en" href="analysis.en.html"><link rel="alternate" hreflang="zh-CN" href="analysis.zh.html"><link rel="alternate" hreflang="ja" href="analysis.ja.html"><link rel="alternate" hreflang="uz" href="analysis.uz.html"><link rel="alternate" hreflang="ru" href="analysis.ru.html"><link rel="alternate" hreflang="vi" href="analysis.vi.html"><link rel="alternate" hreflang="x-default" href="analysis.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">Prompt dizayni laboratoriyasi <i>· 00 suratga olish maydoni</i></a><div class="links"><a href="index.html">Mundarija</a><a href="01_script.html">1-qism ssenariy</a><a href="08_shoot.html">8-qism yig'ish</a></div></div></nav>
+<header class="hero"><div class="wrap"><span class="kicker">Asosiy material · 508 rasm</span><h1>Tuzilma tahlili xonasi — bitta rasmni o'n xil usulda</h1>
+<p class="lead">Har bir asl rasm uchun o'nta qiymatni alohida yozamiz (kartochka), bo'g'in nuqtalari va piksellardan hisoblangan qiymatlarni qo'shamiz, so'ng ularni yig'ib ishlatilgan prompt va natija kadrlarini yonma-yon qo'yamiz. Asl rasmlar joylanmaydi.</p>
+<p class="byline">Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="Doktor" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">Doktor</b>1-qismda yaratilgan tahlil kartochkalari amalda qanday ko'rinishda ekanini, 508 rasmning barchasini shu yerda ko'rishingiz mumkin.</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="Pashsha" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">Meva pashshasi</b>Sariq belgilar bo'g'in nuqtalari va piksellardan hisoblangan qiymatlar, ko'k belgilar esa odam o'qib yozgan kartochka qiymatlari.</div></div><div class="line"><img src="assets/chars/x3_e13.webp" alt="X3" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X3</b>Natija kadri ostida ketgan vaqt ham yozib qo'yilgan.</div></div></div>
+<div class="panel"><div class="ph"><b>Tuzilma tahlili</b><small>To'plam va asl rasmni tanlang · manzil oxiridagi #raqam bilan to'g'ridan-to'g'ri ochiladi</small></div>
+<div class="ctrl"><label>Toʻplam <select name="g"><option value="all" selected>Hammasi</option><option value="G1">Maktab uslubi · yorqin</option><option value="G2">Maktab uslubi · xotirjam</option><option value="G3">Kundalik · faollik</option><option value="G4">Iliq · gul · kafe</option><option value="G5">Tun · siniq</option><option value="G6">Katta odam kostyumi · ofis</option><option value="G7m">Kostyum · xizmatchi</option><option value="G7c">Kostyum · sehrgar qiz · idol</option><option value="G7k">Kostyum · ritsar · sehrgar ayol va boshqalar</option></select></label><label>Asl rasm <select name="sid"></select></label><button type="button" class="mv" data-d="-1">← Oldingi</button><button type="button" class="mv" data-d="1">Keyingi →</button></div>
+<div data-panel="ana"></div><div class="readout" aria-live="polite"></div></div>
+<div class="box"><p><b>O'qish usuli</b> — ① poza serverda topilgan 17 bo'g'in nuqtasi, ③ kompozitsiya va ⑦ nisbat shu bo'g'inlardan hisoblanadi, ⑧ teri rangi nisbati asl piksellardan hisoblangan raqam. Qolganlari kartochka qiymatlari (ingliz tilidagi asl matn). Prompt qatorlari qirra ranglari bilan belgilangan, ruxsat chegarasi yashirilgan. Bu qiymatlar qanday ishlatilishi <a href="01_script.html">1-qism</a> (yetti qirra), <a href="02_pose.html">2-qism</a> (poza va nisbat), <a href="04_camera.html">4-qism</a> (kamera), <a href="05_outfit.html">5-qism</a> (kiyim va ruxsat), <a href="08_shoot.html">8-qism</a> (prompt yig'ish)da tushuntiriladi.</p></div></div></section>
+<section id="kg"><div class="wrap"><h2>Bilimlar indeksi</h2><ul class="kg"><li><b>Yetti tomon</b> <span class="tag">Concept</span> — poza·bosh·kamera va yorug‘lik·kiyim·ifoda·ochiqlik darajasi·uslub · <a href="01_script.html">01_script.html</a></li><li><b>Tahlil kartasi</b> <span class="tag">Concept</span> — bitta rasmning yetti tomon qiymatlarini matnda yozilgan jadval · <a href="01_script.html">01_script.html</a></li><li><b>Bitta qatorni tuzatish</b> <span class="tag">Method</span> — noto‘g‘ri tomonni bittagina tuzatib, urug‘ni o‘zgartirmaslik · <a href="01_script.html">01_script.html</a></li><li><b>Tayoqcha qahramon</b> <span class="tag">Usul</span> — 17 ta bo‘g‘im nuqtasi bilan faqat pozani yetkazuvchi mos-yozuv rasmi · <a href="02_pose.html">02_pose.html</a></li><li><b>Bosh bo‘yi</b> <span class="tag">Tushuncha</span> — bo‘y ÷ bosh uzunligi · <a href="02_pose.html">02_pose.html</a></li><li><b>Doimiy qiymat</b> <span class="tag">Concept</span> — o‘zgartirib bo‘lmaydigan qahramon belgisi · <a href="03_face.html">03_face.html</a></li><li><b>Ifoda kuchi</b> <span class="tag">Method</span> — asos + kuch × o‘zgarish · <a href="03_face.html">03_face.html</a></li><li><b>Kamera uchta raqami</b> <span class="tag">Tushuncha</span> — yon aylanish·yuqoriga-pastga·kadr hajmi · <a href="04_camera.html">04_camera.html</a></li><li><b>Zaxira koeffitsiyenti</b> <span class="tag">Concept</span> — kiyim aylanasi ÷ tana aylanasi · <a href="05_outfit.html">05_outfit.html</a></li><li><b>Umumiy ochiqlik asos chizigʻi</b> <span class="tag">Application</span> — barcha kadrda bir xil mezon, matn administrator koʻrinishida · <a href="05_outfit.html">05_outfit.html</a></li><li><b>Soya bosqichi</b> <span class="tag">Concept</span> — uslubni belgilaydigan rang bosqichlari va chegara · <a href="06_style.html">06_style.html</a></li><li><b>Guruh va rol</b> <span class="tag">Method</span> — o‘xshash sahnalarni guruhlab, asosiy qahramonni belgilash · <a href="07_casting.html">07_casting.html</a></li><li><b>Mos rasm vazifasi</b> <span class="tag">Method</span> — yuz·uslub va kadr·kiyim·burchak·poza · <a href="07_casting.html">07_casting.html</a></li><li><b>Qatorlar tartibi</b> <span class="tag">Method</span> — muhim koʻrsatmalar oldinda · <a href="08_shoot.html">08_shoot.html</a></li><li><b>Suratga olish yozuvi</b> <span class="tag">Application</span> — har bir kadr uchun vaqt, urinish va malumot rasm soni · <a href="08_shoot.html">08_shoot.html</a></li><li><b>Namunaviy taqqoslash</b> <span class="tag">Method</span> — bir sahna, bir urugʻ, toʻrt kishi · <a href="09_screening.html">09_screening.html</a></li><li><b>Vositalarni taqqoslash</b> <span class="tag">OpenQuestion</span> — xuddi shu soʻrovni GPT da ishga tushirsak, qaysi yoʻnalish oʻzgaradi · <a href="09_screening.html">09_screening.html</a></li><li><b>Xarid ro‘yxati</b> <span class="tag">Analogy</span> — tomonlar bo‘yicha yozilsa, nima yetishmasligi ko‘rinadi · <a href="01_script.html">01_script.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>Ontologiya va bibliografiya to‘plami</h2><details class="code"><summary>JSON-ni yoyish</summary><pre>{
+ &quot;series&quot;: &quot;Prompt Dizayni Laboratoriyasi 00&quot;,
+ &quot;page&quot;: &quot;index.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/index.html&quot;,
+ &quot;author&quot;: &quot;Ahn Sangsun&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Yetti qirra&quot;,
+   &quot;def&quot;: &quot;Poza, soch, kamera va yorug'lik, kiyim, ifoda, ochiqlik darajasi, chizma uslubi&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Tahlil kartochkasi&quot;,
+   &quot;def&quot;: &quot;Bitta rasmning yetti qirra qiymatlari yozilgan jadval&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Faqat bitta qatorni tuzatish&quot;,
+   &quot;def&quot;: &quot;Noto'g'ri qirrani tuzatamiz, urug' o'zgarmaydi&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Tayoqcha qo'g'irchoq&quot;,
+   &quot;def&quot;: &quot;17 bo'g'in nuqtasi bilan faqat pozani beradigan yordamchi rasm&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Bosh nisbati&quot;,
+   &quot;def&quot;: &quot;Bo'y ÷ bosh uzunligi&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Qat'iy qiymat&quot;,
+   &quot;def&quot;: &quot;O'zgartirib bo'lmaydigan belgi&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Ifoda kuchi&quot;,
+   &quot;def&quot;: &quot;Asos + kuch × o'zgarish&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Kamera uchta raqami&quot;,
+   &quot;def&quot;: &quot;Yon burilish, yuqoriga-pastga va kadr kattaligi&quot;,
+   &quot;page&quot;: &quot;04_camera.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Ortiqcha joy koeffitsienti&quot;,
+   &quot;def&quot;: &quot;Kiyim aylanasi ÷ tana aylanasi&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;Umumiy ochiqlik chegarasi&quot;,
+   &quot;def&quot;: &quot;Barcha kadrlar uchun bir xil mezon, matn administrator ko'rinishida&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Soya bosqichlari&quot;,
+   &quot;def&quot;: &quot;Chizma uslubini belgilovchi bo'yoq bosqichlari va chegaralari&quot;,
+   &quot;page&quot;: &quot;06_style.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;To'plam va rollar&quot;,
+   &quot;def&quot;: &quot;O'xshash sahnalarni guruhlab, asosiy qahramonni belgilaymiz&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Yordamchi rasm roli&quot;,
+   &quot;def&quot;: &quot;Yuz va uslub, shuningdek kadr, kiyim, burchak va poza&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Qatorlar tartibi&quot;,
+   &quot;def&quot;: &quot;Muhim ko'rsatmalar boshida&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;Suratga olish jurnali&quot;,
+   &quot;def&quot;: &quot;Har bir kadr uchun vaqt, urinishlar va yordamchi rasmlar soni&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Vakillar solishtiruvi&quot;,
+   &quot;def&quot;: &quot;Bir xil sahna, bir xil urug', to'rt kishi&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;OpenQuestion&quot;,
+   &quot;ko&quot;: &quot;Vositalar solishtiruvi&quot;,
+   &quot;def&quot;: &quot;Xuddi shu so'rov GPT da ishlatilsa, qaysi qirralar o'zgaradi?&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Analogy&quot;,
+   &quot;ko&quot;: &quot;Xarid ro'yxati&quot;,
+   &quot;def&quot;: &quot;Qirralar bo'yicha yozsangiz, qaysi narsa yo'qligi ko'rinadi&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;15-kamera burchaklari qismi 1-qism — Prompt olti bo'lagi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15-kamera burchaklari qismi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15-qism 2-qism — Yon tomonga burilish&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15-qism 3-qism — Yuqoriga-pastga&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15-qism 4-qism — 9 xil kadr&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;15-qism 5-qism — Nigoh va yorug'lik&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Generativ AI seriyasi 03 · 7-8 poza imtihoni&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Generativ AI seriyasi 03 · 7-7 laboratoriya sudi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;14-qism Tana qismlari&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;09-qism Soch kasting&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Soch kutubxonasi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;06-qism Yuz ifodalari&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;08-qism His kuchi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;17-qism His xaritasi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Avval tuzilmani chizish 01 Javon qismi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Avval tuzilmani chizish 02 Amaliy qism&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;16 Haqiqatga yaqin anime maxsus dars&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Meva pashshasi laboratoriyasi ifodalar kutubxonasi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Lokal LLM uchun laboratoriya a'zolari rasm kutubxonasi&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<footer><div class="wrap">
+<h3>Havola qilingan laboratoriya bo‘limlari (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15-kamera burchagi, 1-qism — Prompt oltita bo‘lagi</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">15-kamera burchagi</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">15-qism 2-bo‘lim — yon tomonga burilish</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">15-qism 3-bo‘lim — yuqoriga-pastga</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">15-qism 4-bo‘lim — 9 xil kadr</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">15-qism 5-bo‘lim — nigoh va yorug‘lik</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">Generativ AI seriyasi 03 · 7-8 poza imtihoni</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">Generativ AI seriyasi 03 · 7-7 laboratoriya sudi</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">14 tana qismlari</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">09 soch tanlash</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">Soch kutubxonasi</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">06 ifoda</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">08 his-tuyg‘u kuchi</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">17 his-tuyg‘u xaritasi</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">Avval tuzilmani chizish 01 — kiyim javoni</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">Avval tuzilmani chizish 02 — amaliyot</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 haqiqiyga yaqin anime maxsus dars</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Meva pashshasi laboratoriyasi ifodalar kutubxonasi</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">Lokal LLM uchun laboratoriya xodimlari rasm kutubxonasi</a></li></ul>
+<h3>Rasm belgilari</h3>
+<p><span class="lb">Lokal generatsiya · Qwen-Image-2.1</span> belgisi bor rasmlar sizning serveringizda (RTX 5060 Ti 16GB) Qwen-Image-2.1 bilan yaratilgan natija kadrlari (2026-12-19~20, 603 ta). Qwen Research License (tadqiqot va baholash maqsadi) ostida, tijorat bo‘lmagan tadqiqot uchun.
+<span class="lb gpt">GPT rasm · mitti pikselli san’at</span> belgisi bor rasmlar muqova va sahna rasmlari. Tahlil qilingan asl rasmlar joylanmagan. Haqiqiy shaxslar, reklama yoki efir skrinshoti ko‘rinadigan asl rasmlardan olingan kadrlar namuna sifatida ishlatilmadi.</p>
+<h3>Misol qiymatlar</h3><p>Bitta tomonning ehtimoli (0.9), qo‘l uzunligi (2mm·18mm), bo‘shliq foizi va burmalar soni, rang harorati va kayfiyat juftligi, bosh sonidagi misol raqamlar — tamoyilni ko‘rsatish uchun misol qiymatlar. Kartadagi burchaklar (yaw·pitch) ko‘z bilan chamalangan qiymatlar. Yaratish vaqti shu serverda o‘lchangan.</p>
+<p>Barcha qahramonlar kattalar (Haru·Sia·Moa 20 yosh, rassom o‘qituvchi 30 yoshning oxiri — 10–20 yoshli kiyimda 23 yoshli kattalar ko‘rinishi, doktor katta yoshli erkak). Rasmlar darajasi loyihaning umumiy me’yoriga muvofiq (kattalar uchun mo‘ljallanmagan, ommaviy axborot darajasigacha), me’yor matni faqat <a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">administrator ko‘rish omborida</a> ochiladi.</p>
+<p>Qahramon nomlari, sozlamalari va rasmlari muallif Ahn Sangsunning ruxsatisiz ishlatilishi mumkin emas. Qahramon rasmlari: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a> · 2026-12-20 · v1.0</p><p><a href="index.html">Mundarija</a> · <a href="analysis.html">Tuzilma tahlil xonasi</a> · <a href="01_script.html">1-qism</a> · <a href="02_pose.html">2-qism</a> · <a href="03_face.html">3-qism</a> · <a href="04_camera.html">4-qism</a> · <a href="05_outfit.html">5-qism</a> · <a href="06_style.html">6-qism</a> · <a href="07_casting.html">7-qism</a> · <a href="08_shoot.html">8-qism</a> · <a href="09_screening.html">9-qism</a> · <a href="practice/index.html">Mashq xonasi</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">Ombor</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/analysis_data.js"></script><script src="assets/analysis.js"></script><script src="assets/analysis_prompts.js"></script><script src="assets/site.js"></script>
+</body></html>

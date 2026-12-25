@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "analysis.html", "en": "analysis.en.html", "zh": "analysis.zh.html", "ja": "analysis.ja.html", "uz": "analysis.uz.html", "ru": "analysis.ru.html", "vi": "analysis.vi.html"}, "cur": "en", "auto": true, "key": "drawing_lab_prompt_design_00_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prompt Design Lab 00 — Structure Breakdown Room: One Picture, Read Ten Ways</title><meta name="description" content="We go through the 508 original pictures one by one, split each into pose, camera position, composition, background, hair, outfit and mood, body proportions, skin-tone ratio, emotion, and art style, and show the prompts that were actually run alongside the locally generated results.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="Prompt Design Lab 00 — Structure Breakdown Room: One Picture, Read Ten Ways"><meta property="og:description" content="We go through the 508 original pictures one by one, split each into pose, camera position, composition, background, hair, outfit and mood, body proportions, skin-tone ratio, emotion, and art style, and show the prompts that were actually run alongside the locally generated results.">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_01.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/analysis.en.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+<link rel="alternate" hreflang="ko" href="analysis.html"><link rel="alternate" hreflang="en" href="analysis.en.html"><link rel="alternate" hreflang="zh-CN" href="analysis.zh.html"><link rel="alternate" hreflang="ja" href="analysis.ja.html"><link rel="alternate" hreflang="uz" href="analysis.uz.html"><link rel="alternate" hreflang="ru" href="analysis.ru.html"><link rel="alternate" hreflang="vi" href="analysis.vi.html"><link rel="alternate" hreflang="x-default" href="analysis.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">Prompt Design Lab <i>· Ep. 00 Set</i></a><div class="links"><a href="index.html">Contents</a><a href="01_script.html">Part 1 Getting the Script</a><a href="08_shoot.html">Part 8 Assembly</a></div></div></nav>
+<header class="hero"><div class="wrap"><span class="kicker">Core Material · 508 Pictures</span><h1>Structure Breakdown Room — One Picture, Read Ten Ways</h1>
+<p class="lead">For each original picture we write ten values separately (cards), add the values computed from joint points and pixels, and assemble them to place the prompts that were actually run side by side with the result shots. The original pictures are not included.</p>
+<p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="Doctor" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">Doctor</b>You can see here what the analysis cards from Part 1 actually look like, all 508 of them.</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="Fruit Fly" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">Fruit Fly</b>Yellow marks are values computed from joint points and pixels; blue marks are card values read and written by people.</div></div><div class="line"><img src="assets/chars/x3_e13.webp" alt="X3" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X3</b>Under each result shot I also noted the time it took.</div></div></div>
+<div class="panel"><div class="ph"><b>Structure Breakdown</b><small>Pick a set and an original · the number at the end of the address opens it directly</small></div>
+<div class="ctrl"><label>Group <select name="g"><option value="all" selected>All</option><option value="G1">School look · bright</option><option value="G2">School look · calm</option><option value="G3">Street · activity</option><option value="G4">Cozy · flowers · café</option><option value="G5">Night · chic</option><option value="G6">Adult formal · office</option><option value="G7m">Costume · maid</option><option value="G7c">Costume · magical girl · idol</option><option value="G7k">Costume · knight · witch · hanbok and others</option></select></label><label>Original <select name="sid"></select></label><button type="button" class="mv" data-d="-1">← Prev</button><button type="button" class="mv" data-d="1">Next →</button></div>
+<div data-panel="ana"></div><div class="readout" aria-live="polite"></div></div>
+<div class="box"><p><b>How to read</b> — ① pose comes from 17 joint points extracted on the server; ③ composition and ⑦ proportions are computed from those joint points; ⑧ skin-tone ratio is a number computed from the original pixels. The rest are card values (English originals). Prompt lines are marked by branch color, and the content-level baseline is hidden. For how these values are used, see <a href="01_script.html">Part 1</a> (seven branches), <a href="02_pose.html">Part 2</a> (pose and proportions), <a href="04_camera.html">Part 4</a> (camera), <a href="05_outfit.html">Part 5</a> (outfit and level), and <a href="08_shoot.html">Part 8</a> (prompt assembly).</p></div></div></section>
+<section id="kg"><div class="wrap"><h2>Knowledge index</h2><ul class="kg"><li><b>Seven Branches</b> <span class="tag">Concept</span> — pose, hair, camera and light, outfit, expression, exposure level, art style · <a href="01_script.html">01_script.html</a></li><li><b>Analysis Card</b> <span class="tag">Concept</span> — a table that writes out the seven-branch values of one image · <a href="01_script.html">01_script.html</a></li><li><b>Fix One Line</b> <span class="tag">Method</span> — fix only the wrong branch and keep the seed the same · <a href="01_script.html">01_script.html</a></li><li><b>Stick figure</b> <span class="tag">Method</span> — a reference drawing that passes only the pose using 17 joint points · <a href="02_pose.html">02_pose.html</a></li><li><b>Heads</b> <span class="tag">Concept</span> — height ÷ head length · <a href="02_pose.html">02_pose.html</a></li><li><b>Fixed values</b> <span class="tag">Concept</span> — the character markers you must not change · <a href="03_face.html">03_face.html</a></li><li><b>Expression intensity</b> <span class="tag">Method</span> — base + intensity × change · <a href="03_face.html">03_face.html</a></li><li><b>Three camera numbers</b> <span class="tag">Concept</span> — side rotation · up/down · shot size · <a href="04_camera.html">04_camera.html</a></li><li><b>Ease ratio</b> <span class="tag">Concept</span> — garment circumference ÷ body circumference · <a href="05_outfit.html">05_outfit.html</a></li><li><b>Shared exposure baseline</b> <span class="tag">Application</span> — same standard for every shot, sentence seen in admin view · <a href="05_outfit.html">05_outfit.html</a></li><li><b>Shadow steps</b> <span class="tag">Concept</span> — the steps and edges of coloring that define the art style · <a href="06_style.html">06_style.html</a></li><li><b>Group and role</b> <span class="tag">Method</span> — group similar scenes and pick a protagonist · <a href="07_casting.html">07_casting.html</a></li><li><b>Reference image roles</b> <span class="tag">Method</span> — face·style and shot·outfit·angle·pose · <a href="07_casting.html">07_casting.html</a></li><li><b>Line order</b> <span class="tag">Method</span> — important instructions first · <a href="08_shoot.html">08_shoot.html</a></li><li><b>Shoot log</b> <span class="tag">Application</span> — time, attempts, and reference count per cut · <a href="08_shoot.html">08_shoot.html</a></li><li><b>Representative comparison</b> <span class="tag">Method</span> — same scene, same seed, four people · <a href="09_screening.html">09_screening.html</a></li><li><b>Tool comparison</b> <span class="tag">OpenQuestion</span> — if the same prompt is run through GPT, which categories will differ? · <a href="09_screening.html">09_screening.html</a></li><li><b>Shopping List</b> <span class="tag">Analogy</span> — writing things down by branch reveals what's missing · <a href="01_script.html">01_script.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>Ontology & bibliography package</h2><details class="code"><summary>Expand JSON</summary><pre>{
+ &quot;series&quot;: &quot;Prompt Design Lab 00&quot;,
+ &quot;page&quot;: &quot;index.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/index.html&quot;,
+ &quot;author&quot;: &quot;Ahn Sangsun&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Seven Branches&quot;,
+   &quot;def&quot;: &quot;Pose, hair, camera and light, outfit, expression, exposure level, art style&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Analysis Card&quot;,
+   &quot;def&quot;: &quot;A table that writes out the seven-branch values of one picture&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Fix One Line&quot;,
+   &quot;def&quot;: &quot;Fix only the wrong branch and keep the seed the same&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Stick Figure&quot;,
+   &quot;def&quot;: &quot;A reference picture that passes only the pose as 17 joint points&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Head Count&quot;,
+   &quot;def&quot;: &quot;Height ÷ head length&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Fixed Value&quot;,
+   &quot;def&quot;: &quot;Character markers that must not change&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Expression Strength&quot;,
+   &quot;def&quot;: &quot;Base + strength × amount of change&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Three Camera Numbers&quot;,
+   &quot;def&quot;: &quot;Sideways rotation, up and down, shot size&quot;,
+   &quot;page&quot;: &quot;04_camera.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Ease Ratio&quot;,
+   &quot;def&quot;: &quot;Outfit circumference ÷ body circumference&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;Common Exposure Baseline&quot;,
+   &quot;def&quot;: &quot;Same standard for every shot; the wording is for administrator view&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Shadow Steps&quot;,
+   &quot;def&quot;: &quot;Paint steps and boundaries that separate art styles&quot;,
+   &quot;page&quot;: &quot;06_style.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Grouping and Casting&quot;,
+   &quot;def&quot;: &quot;Group similar scenes and choose the lead&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Reference Picture Roles&quot;,
+   &quot;def&quot;: &quot;Face and style versus shot, outfit, angle, and pose&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Line Order&quot;,
+   &quot;def&quot;: &quot;Put important instructions first&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;Shoot Log&quot;,
+   &quot;def&quot;: &quot;Time, attempts, and reference count per shot&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Representative Comparison&quot;,
+   &quot;def&quot;: &quot;Same scene, same seed, four people&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;OpenQuestion&quot;,
+   &quot;ko&quot;: &quot;Tool Comparison&quot;,
+   &quot;def&quot;: &quot;Which branches change when the same prompt runs on GPT?&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Analogy&quot;,
+   &quot;ko&quot;: &quot;Shopping List&quot;,
+   &quot;def&quot;: &quot;Writing down each branch shows what is missing&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;Drawing Lab 15 Camera Angles Part 1 — Six Prompt Parts&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 15 Camera Angles&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 15 Part 2 — Turning Sideways&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 15 Part 3 — Up and Down&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 15 Part 4 — Nine Shots&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 15 Part 5 — Gaze and Light&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Generative AI Series 03 · 7-8 Pose Exam&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Generative AI Series 03 · 7-7 Lab Court&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 14 Body Parts&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 09 Hair Casting&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Hair Library&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 06 Expressions&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 08 Emotion Intensity&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 17 Emotion Map&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Structure-First Drawing Lab 01 Wardrobe&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Structure-First Drawing Lab 02 Practice&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Drawing Lab 16 Near-Realistic Anime Special&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Fruit Fly Lab Expression Library&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Lab Family Drawing Library for Local LLM&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<footer><div class="wrap">
+<h3>Referenced lab pages (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">Drawing Lab 15 Part 1 — The Six Prompt Parts</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">Drawing Lab 15 — Camera Angles</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">Drawing Lab 15 Part 2 — Turning Sideways</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">Drawing Lab 15 Part 3 — Up and Down</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">Drawing Lab 15 Part 4 — Nine Shots</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">Drawing Lab 15 Part 5 — Gaze and Light</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">Generative AI Series 03 · 7-8 Pose Exam</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">Generative AI Series 03 · 7-7 Lab Court</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">14 Body Parts</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">09 Hair Casting</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">Hair Library</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">06 Expressions</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">08 Emotion Intensity</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">17 Emotion Map</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">Structure-First Drawing 01 Wardrobe</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">Structure-First Drawing 02 Practice</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 Near-Photoreal Anime Lecture</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Fruit Fly Lab Expression Library</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">Lab Family Image Library for Local LLM</a></li></ul>
+<h3>Image notes</h3>
+<p><span class="lb">Local generation · Qwen-Image-2.1</span> Images marked this way are result shots generated with Qwen-Image-2.1 on the author's server (RTX 5060 Ti 16GB) (2026-12-19~20, 603 images). Non-commercial research use under the Qwen Research License (for research and evaluation).
+<span class="lb gpt">GPT image · pixel-art kids</span> Images marked this way are cover and scene images. The original images that were analyzed are not included. Cuts derived from originals that look like real people or ad/broadcast captures were not used as examples.</p>
+<h3>Example values</h3><p>The per-branch probability (0.9), lip-corner lengths (2 mm · 18 mm), margin ratio and number of wrinkle lines, color-temperature and mood pairings, and head-count example numbers are example values to illustrate the principles. The card angles (yaw · pitch) are eyeballed values. Generation times were measured on this server.</p>
+<p>All characters are adults (Haru, Sia, Moa in their 20s; the Illustration Teacher in late 30s — in 10s- and 20s-style outfits, depicted as adults at age 23; the Doctor is an adult man). The explicitness of the images follows this project's common standard (below adult content, up to broadcast level); the standard text is opened only in the <a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">admin view repository</a>.</p>
+<p>Character names, settings, and images may not be used without permission from the copyright holder, Ahn Sangsun. Character images: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-12-20 · v1.0</p><p><a href="index.html">Contents</a> · <a href="analysis.html">Structure Lab</a> · <a href="01_script.html">Part 1</a> · <a href="02_pose.html">Part 2</a> · <a href="03_face.html">Part 3</a> · <a href="04_camera.html">Part 4</a> · <a href="05_outfit.html">Part 5</a> · <a href="06_style.html">Part 6</a> · <a href="07_casting.html">Part 7</a> · <a href="08_shoot.html">Part 8</a> · <a href="09_screening.html">Part 9</a> · <a href="practice/index.html">Practice Room</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">Repository</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/analysis_data.js"></script><script src="assets/analysis.js"></script><script src="assets/analysis_prompts.js"></script><script src="assets/site.js"></script>
+</body></html>

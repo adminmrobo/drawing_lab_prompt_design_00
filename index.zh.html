@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_prompt_design_00_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制</title><meta name="description" content="把一张图拆成七个分支（分析卡片），用这些值组装提示词，再以研究室成员重新绘制。确定分组与参考图的作用，并用同样的七个分支为结果评分。">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制"><meta property="og:description" content="把一张图拆成七个分支（分析卡片），用这些值组装提示词，再以研究室成员重新绘制。确定分组与参考图的作用，并用同样的七个分支为结果评分。">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_index.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/index.zh.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+<!-- lab-kg:head -->
+<meta name="citation_title" content="提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制">
+<meta name="dc.title" content="提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制">
+<meta name="dc.date" content="2026-12-25">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">提示词设计研究室 <i>· 00 拍摄现场</i></a><div class="links"><a href="analysis.html">结构拆解室</a><a href="#howto">阅读方法</a><a href="#parts">篇目列表</a><a href="#map">整体流程</a><a href="#log">拍摄日志·结构拆解</a><a href="#cast">登场人物</a><a href="#source">原理与出处</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_index.webp" alt="提示词工作室写真拍摄现场" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">研究室特别篇 · rack03 角色设计 · 1馆 J 提示词设计</span>
+<h1>提示词设计研究室 00<br>把一张图按七个分支读懂，再用研究室成员重新拍摄</h1>
+<p class="lead">研究室这两天变成<b>「提示词工作室」写真拍摄现场</b>。收到540张喜欢的图，先按<b>姿势·发型·镜头与光·服装·表情·暴露尺度·画风</b>分成七条线逐一记录，再用这些值组装提示词，由模特Haru·西娅·茉雅·作画老师重新拍摄。总导演是博士，摄影指导是算盘宝，拍摄指导是果蝇，助手是X1·X2·X3。实际在您的服务器上运行约24小时、做出的<b>603个镜头</b>就是本篇的素材。</p>
+<p class="byline">作者 安商善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="three"><h2>写给第一次来的你 — 三行摘要</h2><ul>
+<li><b>要做什么</b>：把一张图按七条线记录下来（分析卡），再用这些值组装提示词，用研究室成员重新绘制。确定角色分配和参考图的作用，并用同样的七条线评分。</li><li><b>为什么要知道</b>：只写“像这张图”，AI可能会照抄原人物，或改动本不该改的地方（脸和发型的固定值）。分成条线，才能决定要带过来什么、要守住什么。</li><li><b>用在哪里</b>：角色写真、同一场景用多个角色拍摄的换装图、团队共用的提示词规格书，以及用本地模型批量生成时的任务清单。</li></ul>
+<p>不需要绘画功底、代码或公式。点开实验，跟着看就行。</p>
+<details class="abbr"><summary>词汇·缩写解释（展开）</summary><dl><dt>条</dt><dd>把一张画拆开读的七个部分（姿势·头发·镜头与光·服装·表情·暴露程度·画风）</dd><dt>分析卡</dt><dd>把一张画的七条值写成文字的表。本篇用了540张</dd><dt>参考图</dt><dd>和提示词一起交给 AI 的图。本篇用于脸·画风·衣服·角度·火柴人五个角色</dd><dt>火柴人</dt><dd>用线连起17个关节点的姿势图。只给姿势的参考图</dd><dt>角色</dt><dd>每组（相似图的一群）定下的主角模型</dd><dt>本地生成</dt><dd>用你们服务器的 Qwen-Image-2.1 直接做出的图。本篇的结果图都是本地生成</dd><dt>偏航·俯仰</dt><dd>镜头左右转的角度（偏航）和上下倾斜的角度（俯仰）</dd></dl></details></div>
+</div></section>
+<section id="howto"><div class="wrap"><h2>阅读顺序与时间</h2><div class="box"><ul style="margin:0;padding-left:20px">
+<li><b>从头按顺序读</b>（推荐）：每部约20~30分钟，全部约4小时。第一馆（读第1~3部）→ 第二馆（组装第4~6部）→ 第三馆（拍摄第7~9部）→ 实战练习场。</li>
+<li><b>只读本篇也可以。</b>七条线各自的要点都已在本篇整理，各部末尾的“想了解更多”会引导你去看前面的篇章。</li>
+<li><b>急着要提示词的话</b>：第1部（七条线）→ 第7部（角色与参考图）→ 第8部（组装）→ 练习场。</li>
+<li>所有成品图都带有 <span class="lb">本地生成 · Qwen-Image-2.1</span> 标记。封面与场景图为 <span class="lb gpt">GPT 绘图 · 小像素风</span>。</li></ul></div>
+<figure class="art"><img src="assets/img/s0_map.webp" alt="博士指着分成九个颜色房间的拍摄现场地图，日夏举着小旗子" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 绘图 · 小像素风</span> 博士指着分成九个颜色房间的拍摄现场地图，日夏举着小旗子</figcaption></figure></div></section>
+<section id="parts"><div class="wrap"><h2>篇目列表</h2><div class="cards"><a class="card" href="analysis.html"><img src="assets/chars/fruitfly_e19.webp" alt="果蝇" width="96" height="96" loading="lazy"><span class="n">核心资料 · 508张</span><h3>结构拆解室 — 把一张图拆成十种读法</h3><p>姿势、相机位置、构图、背景、发型、服装、身体比例、肤色比例、情绪、画风，以及实际提示词和成品图</p></a><a class="card" href="01_script.html"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><span class="n">第一馆 · 阅读 · 第1部</span><h3>拿到剧本 — 把一张画拆成七条</h3><p>“照这张画来”为什么不行，分析卡，只改一条</p></a><a class="card" href="02_pose.html"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><span class="n">第一馆 · 阅读 · 第2部</span><h3>身体 — 用火柴人表现姿势</h3><p>17个关节点、头身比、重心，以火柴人作为参考图</p></a><a class="card" href="03_face.html"><img src="assets/chars/x2_e16.webp" alt="X2" width="96" height="96" loading="lazy"><span class="n">第一馆 · 阅读 · 第3部</span><h3>头发与脸 — 固定值与表情</h3><p>保持固定值不变，只改变需要改变的部分，表情部件与强度</p></a><a class="card" href="04_camera.html"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><span class="n">第二馆 · 组装 · 第4部</span><h3>镜头与光线 — 算盘宝的正面瓶</h3><p>左右转动、上下、景别、色温，以及仰视为何会变平</p></a><a class="card" href="05_outfit.html"><img src="assets/chars/x1_e16.webp" alt="X1" width="96" height="96" loading="lazy"><span class="n">第二馆 · 组装 · 第5部</span><h3>服装与尺度 — 用材质和版型代替标签</h3><p>放量与接缝，服装名称与年龄，统一的尺度标准</p></a><a class="card" href="06_style.html"><img src="assets/chars/fruitfly_e16.webp" alt="果蝇" width="96" height="96" loading="lazy"><span class="n">第二馆 · 组装 · 第6部</span><h3>画风 —— 从赛璐璐到写实风动画</h3><p>阴影级数、线条颜色、背景虚化、质感词</p></a><a class="card" href="07_casting.html"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><span class="n">第三馆 · 拍摄 · 第7部</span><h3>选角 — 分组与角色、参考图的作用</h3><p>7组、定角色的原因、参考图的五种作用、代表对比</p></a><a class="card" href="08_shoot.html"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><span class="n">第三馆 · 拍摄 · 第8部</span><h3>组装与拍摄 — 一张提示词与23小时</h3><p>行顺序、参考图编号、本地规则，以及读懂拍摄记录</p></a><a class="card" href="09_screening.html"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><span class="n">第三馆 · 拍摄 · 第9部</span><h3>放映会 —— 检验与不太成功的案例</h3><p>代表性对比，七项打分，不太成功的案例，下一篇</p></a><a class="card" href="practice/index.html"><img src="assets/chars/haru_e19.webp" alt="Haru" width="96" height="96" loading="lazy"><span class="n">最后一章</span><h3>实战练习场 — 我来当导演</h3><p>填写分析卡 → 提示词组装器 → 评分表</p></a></div></div></section>
+<section id="map"><div class="wrap"><h2>整体流程 — 从第1部到第9部的顺序</h2><div class="flow"><a class="on" href="index.html">目录</a><a class="" href="analysis.html">结构分解室</a><a class="" href="01_script.html">第1部</a><a class="" href="02_pose.html">第2部</a><a class="" href="03_face.html">第3部</a><a class="" href="04_camera.html">第4部</a><a class="" href="05_outfit.html">第5部</a><a class="" href="06_style.html">第6部</a><a class="" href="07_casting.html">第7部</a><a class="" href="08_shoot.html">第8部</a><a class="" href="09_screening.html">第9部</a><a class="" href="practice/index.html">练习场</a></div>
+<p>第一馆负责<b>读</b>图（七条线、身体与头发和脸），第二馆负责<b>组装</b>数值（镜头与光、服装与尺度、画风），第三馆负责实际<b>拍摄并检验</b>（选角与组装，拍摄与放映）。前面各部遇到的卡点，正是后面学习的理由。</p>
+<div class="tbl"><table><thead><tr><th>部</th><th>标题</th><th>要点</th><th>想深入了解</th></tr></thead><tbody><tr><td>第1部</td><td><a href="01_script.html">拿到剧本 — 把一张图分成七个方面</a></td><td>“照这张画来”为什么不行，分析卡，只改一条</td><td>15 镜头角度篇 第1部 — 提示词六块拼图 · 15 镜头角度篇</td></tr><tr><td>第2部</td><td><a href="02_pose.html">身体 — 用火柴人摆姿势</a></td><td>17个关节点、头身比、重心，以火柴人作为参考图</td><td>生成式 AI 系列 03 · 7-8 姿势考试 · 14 身体部件篇</td></tr><tr><td>第3部</td><td><a href="03_face.html">头发与脸 — 固定值与表情</a></td><td>保持固定值不变，只改变需要改变的部分，表情部件与强度</td><td>09 发型选角篇 · 发型图库 · 06 表情篇 · 08 情绪强度篇 · 17 情绪地图篇</td></tr><tr><td>第4部</td><td><a href="04_camera.html">镜头与光线 — 算盘宝的正面瓶</a></td><td>左右转动、上下、景别、色温，以及仰视为何会变平</td><td>15篇第2部 — 左右转身 · 15篇第3部 — 上下 · 15篇第4部 — 9种镜头 · 15篇第5部 — 视线与光线</td></tr><tr><td>第5部</td><td><a href="05_outfit.html">服装与暴露尺度 — 不靠标签，看材质与版型</a></td><td>放量与接缝，服装名称与年龄，统一的尺度标准</td><td>先画结构 01 衣柜篇 · 先画结构 02 实践篇 · 生成式 AI 系列 03 · 7-7 实验室法庭</td></tr><tr><td>第6部</td><td><a href="06_style.html">画风 — 从赛璐璐到真人感动画</a></td><td>阴影级数、线条颜色、背景虚化、质感词</td><td>16 接近真人的动画特训</td></tr><tr><td>第7部</td><td><a href="07_casting.html">选角 — 分组与角色，参考图的作用</a></td><td>7组、定角色的原因、参考图的五种作用、代表对比</td><td>09 发型选角篇 · 本地 LLM 用实验室成员图库 · 果蝇实验室表情图库</td></tr><tr><td>第8部</td><td><a href="08_shoot.html">组装与拍摄 — 一张提示词与23小时</a></td><td>行顺序、参考图编号、本地规则，以及读懂拍摄记录</td><td>本地 LLM 用实验室成员图库 · 果蝇实验室表情图库</td></tr><tr><td>第9部</td><td><a href="09_screening.html">放映会 — 验收与失败案例</a></td><td>代表性对比，七项打分，不太成功的案例，下一篇</td><td>15 镜头角度篇 · 16 接近真人的动画特训 · 生成式 AI 系列 03 · 7-7 实验室法庭</td></tr></tbody></table></div></div></section>
+<section id="log"><div class="wrap"><h2>拍摄日志 — 603张，约24小时</h2><div class="talk"><div class="line"><img src="assets/chars/x3_e13.webp" alt="X3" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X3</b>我是场记 X3。从12月19日夜里拍到20日下午，共拍了603张。</div></div><div class="line"><img src="assets/chars/fruitfly_e16.webp" alt="果蝇" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇</b>中位数约110秒，有几张超过了20分钟。</div></div><div class="line"><img src="assets/chars/jupanbot_e17.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>我中途睡着了……</div></div></div>
+<div class="panel"><div class="ph"><b>拍摄记录</b><small>改变基准时间，数一数慢的镜头</small></div><div data-panel="log"></div><div class="ctrl"><label>基准（秒） <input type="range" name="th" min="60" max="900" step="30" value="300"></label></div><div class="readout" aria-live="polite"></div></div>
+<figure class="art"><img src="assets/img/s0_night.webp" alt="深夜拍摄现场 — 进度条发光的电脑，拿着秒表的X3，打瞌睡的算盘宝，盖着毯子睡着的日夏" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 绘图 · 小像素风</span> 深夜拍摄现场 — 进度条发光的电脑，拿着秒表的X3，打瞌睡的算盘宝，盖着毯子睡着的日夏</figcaption></figure><p>603张成品的全部内容，请到 <a href="results/v6/">成品一览</a> 按组查看。</p>
+<div class="box"><h4>每张图的十项结构分解 — 508张</h4><p>针对每张原图，分别展示姿势（关节点火柴人）、相机位置示意、构图网格、背景、发型、服装与氛围、身体比例、肤色比例、情绪与画风，并附上实际运行的结构化提示词与成品图。这是本篇的核心资料。</p><p><a href="analysis.html">打开结构分解室 — 在本站直接查看508张 →</a> · <a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-image-prompt/">管理员页面列表</a></p></div></div></section>
+<section id="cast"><div class="wrap"><h2>登场人物</h2><div class="cast-grid"><div class="who"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><b>博士</b><span>总导演 · 讲解</span></div><div class="who"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><b>算盘宝</b><span>摄影导演 · 着急</span></div><div class="who"><img src="assets/chars/fruitfly_e16.webp" alt="果蝇" width="96" height="96" loading="lazy"><b>果蝇</b><span>摄影指导 · 光线与验收，凡事先质疑原理</span></div><div class="who"><img src="assets/chars/x1_e16.webp" alt="X1" width="96" height="96" loading="lazy"><b>X1</b><span>服装·道具工作人员</span></div><div class="who"><img src="assets/chars/x2_e16.webp" alt="X2" width="96" height="96" loading="lazy"><b>X2</b><span>发型·化妆工作人员</span></div><div class="who"><img src="assets/chars/x3_e16.webp" alt="X3" width="96" height="96" loading="lazy"><b>X3</b><span>场记 · 记录与时间</span></div><div class="who"><img src="assets/chars/haru_e01.webp" alt="Haru" width="96" height="96" loading="lazy"><b>日夏</b><span>模特 · 开朗，校园风·街头组</span></div><div class="who"><img src="assets/chars/sia_e01.webp" alt="Sia" width="96" height="96" loading="lazy"><b>西娅</b><span>模特 · 沉稳，校园风沉稳·夜晚·女仆装</span></div><div class="who"><img src="assets/chars/moa_e01.webp" alt="Moa" width="96" height="96" loading="lazy"><b>茉雅</b><span>模特 · 温柔，咖啡馆·花·魔法少女</span></div><div class="who"><img src="assets/chars/teacher_e01.webp" alt="作画老师" width="96" height="96" loading="lazy"><b>作画老师</b><span>模特 · 30岁后半，办公室·服装造型</span></div></div><figure class="art"><img src="assets/img/s0_staff.webp" alt="后台工作人员 — 推着衣架的X1，拿着梳子和画笔的X2，拿着空板和秒表的X3，检查灯光的果蝇" loading="lazy" decoding="async"><figcaption><span class="lb gpt">GPT 绘图 · 小像素风</span> 后台工作人员 — 推着衣架的X1，拿着梳子和画笔的X2，拿着空板和秒表的X3，检查灯光的果蝇</figcaption></figure>
+<p class="hint">所有模特均为成年人（小春、西娅、茉雅为20岁出头，作画老师为30岁后半）。作画老师从10几岁、20几岁的装扮中，以23岁的成年形象出现。</p></div></section>
+<section id="source"><div class="wrap"><h2>原理与出处</h2>
+<p>我们为540张原图（541张中除1张）写了分析卡，并整理了这些卡片与实验室前篇（rack03 角色设计）的原理。七个方面的原理摘自以下篇目，并用通俗的话重新讲解：<a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15 镜头角度篇 第1部 — 提示词六块拼图</a>、<a href="https://adminmrobo.github.io/drawing_lab_15/">15 镜头角度篇</a>、<a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">15篇第2部 — 左右转身</a>、<a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">15篇第3部 — 上下</a>、<a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">15篇第4部 — 9种镜头</a>、<a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">15篇第5部 — 视线与光线</a>、<a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">生成式 AI 系列 03 · 7-8 姿势考试</a>、<a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">生成式 AI 系列 03 · 7-7 实验室法庭</a>、<a href="https://adminmrobo.github.io/drawing_lab_14/">14 身体部件篇</a>、<a href="https://adminmrobo.github.io/drawing_lab_09/">09 发型选角篇</a>、<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">发型图库</a>、<a href="https://adminmrobo.github.io/drawing_lab_06/">06 表情篇</a>、<a href="https://adminmrobo.github.io/drawing_lab_08/">08 情绪强度篇</a>、<a href="https://adminmrobo.github.io/drawing_lab_17/">17 情绪地图篇</a>、<a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">先画结构 01 衣柜篇</a>、<a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">先画结构 02 实践篇</a>、<a href="https://adminmrobo.github.io/drawing_lab_16/">16 接近真人的动画特训</a>、<a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇实验室表情图库</a>、<a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">本地 LLM 用实验室成员图库</a>。</p>
+<p>不收录原图。603张成品图由你的服务器上的 Qwen-Image-2.1 生成（<span class="lb">本地生成</span>），封面与场景的53张由 GPT 图像生成（<span class="lb gpt">GPT 绘图</span>）。所有实验都在页面内直接计算绘制，不看图也能运行。</p></div></section>
+<section id="kg"><div class="wrap"><h2>知识索引</h2><ul class="kg"><li><b>七个方面</b> <span class="tag">Concept</span> — 姿势·头发·镜头与光·服装·表情·暴露程度·画风 · <a href="01_script.html">01_script.html</a></li><li><b>分析卡</b> <span class="tag">Concept</span> — 把一张图的七个方面数值写成文字的表格 · <a href="01_script.html">01_script.html</a></li><li><b>只改一行</b> <span class="tag">Method</span> — 只修改出错的那一个方面，种子保持不变 · <a href="01_script.html">01_script.html</a></li><li><b>火柴人</b> <span class="tag">Method</span> — 仅用17个关节点传递姿势的参考图 · <a href="02_pose.html">02_pose.html</a></li><li><b>头身数</b> <span class="tag">Concept</span> — 身高 ÷ 头部长度 · <a href="02_pose.html">02_pose.html</a></li><li><b>固定值</b> <span class="tag">概念</span> — 不能改变的角色标志 · <a href="03_face.html">03_face.html</a></li><li><b>表情强度</b> <span class="tag">方法</span> — 基础 + 强度 × 变化量 · <a href="03_face.html">03_face.html</a></li><li><b>镜头的三个数字</b> <span class="tag">概念</span> — 水平旋转·上下·景别 · <a href="04_camera.html">04_camera.html</a></li><li><b>放量</b> <span class="tag">Concept</span> — 衣服周长 ÷ 身体周长 · <a href="05_outfit.html">05_outfit.html</a></li><li><b>统一尺度基准线</b> <span class="tag">Application</span> — 所有画面相同的基准，句子用管理员视图查看 · <a href="05_outfit.html">05_outfit.html</a></li><li><b>阴影层级</b> <span class="tag">Concept</span> — 决定画风的上色层级与边界 · <a href="06_style.html">06_style.html</a></li><li><b>分组与角色</b> <span class="tag">Method</span> — 将相似场景归为一组并确定主角 · <a href="07_casting.html">07_casting.html</a></li><li><b>参考图作用</b> <span class="tag">Method</span> — 脸部·画风与镜头·服装·视角·姿势 · <a href="07_casting.html">07_casting.html</a></li><li><b>行顺序</b> <span class="tag">Method</span> —— 重要指令放前面 · <a href="08_shoot.html">08_shoot.html</a></li><li><b>拍摄记录</b> <span class="tag">Application</span> —— 每个镜头的时间、尝试次数、参考图张数 · <a href="08_shoot.html">08_shoot.html</a></li><li><b>代表对比</b> <span class="tag">Method</span> — 同一场景·同一种子·四个人 · <a href="09_screening.html">09_screening.html</a></li><li><b>工具对比</b> <span class="tag">OpenQuestion</span> — 同一提示词用GPT生成，哪个维度会不同？ · <a href="09_screening.html">09_screening.html</a></li><li><b>购物清单</b> <span class="tag">Analogy</span> — 按方面列出，漏掉的部分一眼就能看出 · <a href="01_script.html">01_script.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>本体·文献包</h2><details class="code"><summary>展开 JSON</summary><pre>{
+ &quot;series&quot;: &quot;提示词设计研究室 00&quot;,
+ &quot;page&quot;: &quot;index.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/index.html&quot;,
+ &quot;author&quot;: &quot;Ahn Sangsun&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;七个分支&quot;,
+   &quot;def&quot;: &quot;姿势·头发·镜头与光·服装·表情·暴露程度·画风&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;分析卡片&quot;,
+   &quot;def&quot;: &quot;把一张图的七个分支数值写成文字的表格&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;只改一行&quot;,
+   &quot;def&quot;: &quot;只修改出错的一个分支，种子保持不变&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;火柴人&quot;,
+   &quot;def&quot;: &quot;用17个关节点只传递姿势的参考图&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;头身比&quot;,
+   &quot;def&quot;: &quot;身高 ÷ 头长&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;固定值&quot;,
+   &quot;def&quot;: &quot;不能改动的角色标识&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;表情强度&quot;,
+   &quot;def&quot;: &quot;基础 + 强度 × 变化量&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;镜头三个数字&quot;,
+   &quot;def&quot;: &quot;左右旋转·上下·镜头大小&quot;,
+   &quot;page&quot;: &quot;04_camera.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;余量率&quot;,
+   &quot;def&quot;: &quot;衣服周长 ÷ 身体周长&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;统一暴露分级基准线&quot;,
+   &quot;def&quot;: &quot;所有镜头使用同一基准，文句为管理员视图&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;阴影层级&quot;,
+   &quot;def&quot;: &quot;区分画风的上色层级与边界&quot;,
+   &quot;page&quot;: &quot;06_style.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;分组与角色&quot;,
+   &quot;def&quot;: &quot;把相似场景归在一起并选定主角&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;参考图作用&quot;,
+   &quot;def&quot;: &quot;脸部·画风与镜头·服装·角度·姿势&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;行的顺序&quot;,
+   &quot;def&quot;: &quot;重要指示放在前面&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;拍摄记录&quot;,
+   &quot;def&quot;: &quot;每个镜头的时间·尝试次数·参考图数量&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;代表对比&quot;,
+   &quot;def&quot;: &quot;同一场景·同一种子·四个人&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;OpenQuestion&quot;,
+   &quot;ko&quot;: &quot;工具对比&quot;,
+   &quot;def&quot;: &quot;同一提示词用GPT运行，哪个分支会不同？&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Analogy&quot;,
+   &quot;ko&quot;: &quot;购物清单&quot;,
+   &quot;def&quot;: &quot;按分支写下，才能看出漏了什么&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;第15 镜头角度篇 第1部分 — 提示词六块&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第15 镜头角度篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第15篇 第2部分 — 左右转动&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第15篇 第3部分 — 上下&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第15篇 第4部分 — 9种镜头&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第15篇 第5部分 — 视线与光&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;生成式AI系列03 · 7-8 姿势考试&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;生成式AI系列03 · 7-7 研究室法庭&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第14篇 身体部件篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第09篇 发型选角篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;发型库&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第06篇 表情篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第08篇 情绪强度篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第17篇 情绪地图篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;先画结构 01 衣柜篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;先画结构 02 实践篇&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;第16篇 接近真人的动画特辑&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;果蝇研究室表情库&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;本地LLM用研究所成员画库&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 생물 대응, 주장, 열린 질문을 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "prompt"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "llm", "genai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글."}}, {"id": "lab:concept/reference-image", "type": "Concept", "label": {"ko": "참고 그림", "en": "Reference image", "zh": "参考图"}, "page": "index", "anchor": "#parts", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다."}}, {"id": "lab:concept/facial-expression", "type": "Concept", "label": {"ko": "표정", "en": "Facial expression", "zh": "表情"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/gpt", "type": "Term", "label": {"ko": "GPT", "en": "generative pre-trained transformer"}, "page": "index", "anchor": "#howto", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["dl", "genai", "art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "생성형 사전훈련 트랜스포머. 디코더로 다음 단어를 차례로 예측."}}, {"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "Practice room"}, "page": "index", "anchor": "#parts", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "ml", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다."}}, {"id": "lab:concept/pixel-art", "type": "Concept", "label": {"ko": "픽셀아트", "en": "Pixel art"}, "page": "index", "anchor": "#howto", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/llm", "type": "Term", "label": {"ko": "LLM", "en": "large language model"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art", "llm", "biz"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "수십억~수조 파라미터의 대규모 언어모델. 범용성·창발성."}}, {"id": "lab:concept/ease", "type": "Concept", "label": {"ko": "여유율", "en": "Garment ease", "zh": "放量"}, "page": "index", "anchor": "#parts", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "(옷 둘레 − 몸 둘레) ÷ 몸 둘레, 남는 천만큼 주름이 생긴다"}}, {"id": "lab:concept/token", "type": "Concept", "label": {"ko": "조각 (토큰)", "en": "token"}, "page": "index", "anchor": "#map", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "stats", "llm"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다."}}, {"id": "lab:concept/attitude", "type": "Concept", "label": {"ko": "자세", "en": "Attitude (orientation)", "zh": "姿势"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "물체가 어느 쪽을 보고 얼마나 기울었는지."}}, {"id": "lab:concept/contact-point", "type": "Concept", "label": {"ko": "접점", "en": "Contact points"}, "page": "index", "anchor": "#parts", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "천이 몸에 걸리거나 붙잡힌 곳. 주름은 여기서 시작한다"}}, {"id": "lab:concept/centroid", "type": "Concept", "label": {"ko": "중심", "en": "centroid"}, "page": "index", "anchor": "#parts", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["art", "biz", "ml"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "묶음에 든 데이터들의 평균 위치."}}, {"id": "lab:topic/prompting", "type": "Topic", "label": {"ko": "프롬프팅", "en": "Prompting"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/style-consistency", "type": "Topic", "label": {"ko": "캐릭터·스타일 일관성", "en": "Character and style consistency"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["genai"], "match": []}, {"id": "lab:topic/facial-expression", "type": "Topic", "label": {"ko": "표정", "en": "Facial expression", "zh": "表情"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/autoregressive-generation", "type": "Topic", "label": {"ko": "자기회귀 생성", "en": "Autoregressive generation", "zh": "自回归生成"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/calculus-optimization-math", "type": "Topic", "label": {"ko": "미적분과 최적화 수학", "en": "Calculus for optimization"}, "page": "index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/pixel-art", "type": "Topic", "label": {"ko": "픽셀아트", "en": "Pixel art"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/decoder-only", "type": "Topic", "label": {"ko": "디코더 전용 트랜스포머", "en": "Decoder-only transformers"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["llm"], "match": []}, {"id": "lab:topic/clothing-folds", "type": "Topic", "label": {"ko": "옷 주름", "en": "Clothing folds"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["art"], "match": []}, {"id": "lab:topic/tokenization", "type": "Topic", "label": {"ko": "토큰화", "en": "Tokenization"}, "page": "index", "anchor": "#kg", "level": 4, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/clustering", "type": "Topic", "label": {"ko": "군집화", "en": "Clustering"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/prompting", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:concept/reference-image", "p": "lab:broader", "o": "lab:topic/style-consistency", "anchor": "#parts", "confidence": "medium"}, {"s": "lab:concept/facial-expression", "p": "lab:broader", "o": "lab:topic/facial-expression", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/gpt", "p": "lab:broader", "o": "lab:topic/autoregressive-generation", "anchor": "#howto", "confidence": "medium"}, {"s": "lab:concept/practice-room", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#parts", "confidence": "medium"}, {"s": "lab:concept/pixel-art", "p": "lab:broader", "o": "lab:topic/pixel-art", "anchor": "#howto", "confidence": "medium"}, {"s": "lab:concept/llm", "p": "lab:broader", "o": "lab:topic/decoder-only", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/ease", "p": "lab:broader", "o": "lab:topic/clothing-folds", "anchor": "#parts", "confidence": "medium"}, {"s": "lab:concept/token", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#map", "confidence": "medium"}, {"s": "lab:concept/attitude", "p": "lab:broader", "o": "lab:topic/calculus-optimization-math", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:concept/contact-point", "p": "lab:broader", "o": "lab:topic/clothing-folds", "anchor": "#parts", "confidence": "medium"}, {"s": "lab:concept/centroid", "p": "lab:broader", "o": "lab:topic/clustering", "anchor": "#parts", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:relatedTo", "o": "lab:concept/llm", "anchor": "#prog", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/12","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기","schema:dateCreated":"2026-12-25","schema:version":"1.1","dct:isPartOf":"프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기","schema:about":[{"@id":"lab:concept/prompt"},{"@id":"lab:concept/reference-image"},{"@id":"lab:concept/facial-expression"},{"@id":"lab:method/gpt"},{"@id":"lab:concept/practice-room"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/prompting"}],"skos:broader":[{"@id":"lab:topic/prompting"}],"lab:relatedTo":[{"@id":"lab:concept/llm"}],"skos:related":[{"@id":"lab:concept/llm"}]},{"@id":"lab:concept/reference-image","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"참고 그림","@language":"ko"},{"@value":"Reference image","@language":"en"}],"skos:definition":[{"@value":"함께 넣는 그림도 숫자 묶음이 된다. 로컬 모델은 참고 그림의 옷을 잘 따라 그린다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#parts","lab:broader":[{"@id":"lab:topic/style-consistency"}],"skos:broader":[{"@id":"lab:topic/style-consistency"}]},{"@id":"lab:concept/facial-expression","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표정","@language":"ko"},{"@value":"Facial expression","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/facial-expression"}],"skos:broader":[{"@id":"lab:topic/facial-expression"}]},{"@id":"lab:method/gpt","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"GPT","@language":"ko"},{"@value":"generative pre-trained transformer","@language":"en"}],"skos:definition":[{"@value":"생성형 사전훈련 트랜스포머. 디코더로 다음 단어를 차례로 예측.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#howto","lab:broader":[{"@id":"lab:topic/autoregressive-generation"}],"skos:broader":[{"@id":"lab:topic/autoregressive-generation"}]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"Practice room","@language":"en"}],"skos:definition":[{"@value":"드론 속도계 공장, 복리 은행, AI 채점실이라는 세 사업장에서 극한을 직접 시뮬레이션해 보는 마지막 장이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#parts","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/pixel-art","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"픽셀아트","@language":"ko"},{"@value":"Pixel art","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#howto","lab:broader":[{"@id":"lab:topic/pixel-art"}],"skos:broader":[{"@id":"lab:topic/pixel-art"}]},{"@id":"lab:concept/llm","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"LLM","@language":"ko"},{"@value":"large language model","@language":"en"}],"skos:definition":[{"@value":"수십억~수조 파라미터의 대규모 언어모델. 범용성·창발성.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/decoder-only"}],"skos:broader":[{"@id":"lab:topic/decoder-only"}]},{"@id":"lab:concept/ease","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"여유율","@language":"ko"},{"@value":"Garment ease","@language":"en"}],"skos:definition":[{"@value":"(옷 둘레 − 몸 둘레) ÷ 몸 둘레, 남는 천만큼 주름이 생긴다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#parts","lab:broader":[{"@id":"lab:topic/clothing-folds"}],"skos:broader":[{"@id":"lab:topic/clothing-folds"}]},{"@id":"lab:concept/token","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조각 (토큰)","@language":"ko"},{"@value":"token","@language":"en"}],"skos:definition":[{"@value":"모델이 글을 읽는 단위. 낱말보다 잘게 나뉘기도 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#map","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}]},{"@id":"lab:concept/attitude","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"자세","@language":"ko"},{"@value":"Attitude (orientation)","@language":"en"}],"skos:definition":[{"@value":"물체가 어느 쪽을 보고 얼마나 기울었는지.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/calculus-optimization-math"}],"skos:broader":[{"@id":"lab:topic/calculus-optimization-math"}]},{"@id":"lab:concept/contact-point","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"접점","@language":"ko"},{"@value":"Contact points","@language":"en"}],"skos:definition":[{"@value":"천이 몸에 걸리거나 붙잡힌 곳. 주름은 여기서 시작한다","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#parts","lab:broader":[{"@id":"lab:topic/clothing-folds"}],"skos:broader":[{"@id":"lab:topic/clothing-folds"}]},{"@id":"lab:concept/centroid","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"중심","@language":"ko"},{"@value":"centroid","@language":"en"}],"skos:definition":[{"@value":"묶음에 든 데이터들의 평균 위치.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#parts","lab:broader":[{"@id":"lab:topic/clustering"}],"skos:broader":[{"@id":"lab:topic/clustering"}]},{"@id":"lab:topic/prompting","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프팅","@language":"ko"},{"@value":"Prompting","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/style-consistency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"캐릭터·스타일 일관성","@language":"ko"},{"@value":"Character and style consistency","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/facial-expression","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"표정","@language":"ko"},{"@value":"Facial expression","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/autoregressive-generation","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"자기회귀 생성","@language":"ko"},{"@value":"Autoregressive generation","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/calculus-optimization-math","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"미적분과 최적화 수학","@language":"ko"},{"@value":"Calculus for optimization","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/pixel-art","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"픽셀아트","@language":"ko"},{"@value":"Pixel art","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/decoder-only","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"디코더 전용 트랜스포머","@language":"ko"},{"@value":"Decoder-only transformers","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/clothing-folds","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"옷 주름","@language":"ko"},{"@value":"Clothing folds","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/tokenization","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"토큰화","@language":"ko"},{"@value":"Tokenization","@language":"en"}],"lab:level":4,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/clustering","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"군집화","@language":"ko"},{"@value":"Clustering","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制", "number": "12", "series": "提示词设计研究室 00 — 把一张图按七个维度拆开读，再用我们的角色重新绘制", "date": "2026-12-25", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/prompt", "lab:concept/reference-image", "lab:concept/facial-expression", "lab:method/gpt", "lab:concept/practice-room"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/drawing_lab_prompt_design_00/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "안상선 (2026). 프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기. 프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기, v1.1.", "title_ko": "프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기", "series_ko": "프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기", "suggestedCitation_ko": "안상선 (2026). 프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기. 프롬프트 설계 연구실 00 — 그림 한 장을 일곱 갈래로 읽고, 우리 식구로 다시 찍기, v1.1.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap">
+<h3>参考的研究室篇 (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">15 镜头角度篇 第1部 — 提示词六个部件</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">15 镜头角度篇</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">15篇 第2部 — 左右转</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">15篇 第3部 — 上下</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">15篇 第4部 — 九种镜头</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">15篇 第5部 — 视线与光</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">生成式AI系列03 · 7-8 姿势考试</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">生成式AI系列03 · 7-7 研究室法庭</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">14 身体部件篇</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">09 发型选角篇</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">发型库</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">06 表情篇</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">08 情绪强度篇</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">17 情绪地图篇</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">先画结构 01 衣柜篇</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">先画结构 02 实践篇</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">16 接近真人的动画特讲</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">果蝇研究室表情库</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">本地LLM用研究所成员绘图库</a></li></ul>
+<h3>图片标注</h3>
+<p><span class="lb">本地生成 · Qwen-Image-2.1</span> 标注的图片，是在本人服务器（RTX 5060 Ti 16GB）上用 Qwen-Image-2.1 生成的成品镜头（2026-12-19~20，603张）。遵循 Qwen Research License（研究·评估用途），仅供非商业研究使用。
+<span class="lb gpt">GPT 绘图 · 小像素画</span> 标注的图片是封面与场景图。作为分析对象的原图不予收录。看似真人、广告或节目截图的原图所生成的镜头，未作为示例使用。</p>
+<h3>示例值</h3><p>单个方面的概率（0.9）、嘴角长度（2mm·18mm）、余量率与皱纹条数、色温与氛围的搭配、头身比示例数字，都是为说明原理而设的示例值。卡片中的角度（偏航·俯仰）是凭目测写下的数值。生成时间是在本服务器上实测的数值。</p>
+<p>所有出场人物均为成年人（Haru·西娅·茉雅 20 多岁，作画老师 30 岁后半——10 多岁、20 多岁的装扮中为 23 岁样貌的成年人，博士为成年男性）。图片的尺度遵循本项目的统一尺度标准（未满成人内容，至广播级别为止），标准原文仅在<a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">管理员查看仓库</a>中开放。</p>
+<p>角色名称、设定与图片未经版权所有人 Ahn Sangsun 许可不得使用。角色图片：<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>。</p>
+<p>作者 安商善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-12-20 · v1.0</p><p><a href="index.html">目录</a> · <a href="analysis.html">结构拆解室</a> · <a href="01_script.html">第1部</a> · <a href="02_pose.html">第2部</a> · <a href="03_face.html">第3部</a> · <a href="04_camera.html">第4部</a> · <a href="05_outfit.html">第5部</a> · <a href="06_style.html">第6部</a> · <a href="07_casting.html">第7部</a> · <a href="08_shoot.html">第8部</a> · <a href="09_screening.html">第9部</a> · <a href="practice/index.html">练习室</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">仓库</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/site.js"></script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "analysis.html", "en": "analysis.en.html", "zh": "analysis.zh.html", "ja": "analysis.ja.html", "uz": "analysis.uz.html", "ru": "analysis.ru.html", "vi": "analysis.vi.html"}, "cur": "ru", "auto": true, "key": "drawing_lab_prompt_design_00_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лаборатория дизайна промптов 00 — Комната разбора структуры: одна картинка в десяти разрезах</title><meta name="description" content="Разбираем каждый из 508 исходников: позу, положение камеры, композицию, фон, причёску, одежду и атмосферу, пропорции тела, долю цвета кожи, эмоцию и манеру рисовки. Показываем и промпт, который реально запускали, и результат локальной генерации.">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article"><meta property="og:title" content="Лаборатория дизайна промптов 00 — Комната разбора структуры: одна картинка в десяти разрезах"><meta property="og:description" content="Разбираем каждый из 508 исходников: позу, положение камеры, композицию, фон, причёску, одежду и атмосферу, пропорции тела, долю цвета кожи, эмоцию и манеру рисовки. Показываем и промпт, который реально запускали, и результат локальной генерации.">
+<meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/assets/og/cover_01.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_prompt_design_00/analysis.ru.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css"><link rel="stylesheet" href="assets/extra.css">
+<link rel="alternate" hreflang="ko" href="analysis.html"><link rel="alternate" hreflang="en" href="analysis.en.html"><link rel="alternate" hreflang="zh-CN" href="analysis.zh.html"><link rel="alternate" hreflang="ja" href="analysis.ja.html"><link rel="alternate" hreflang="uz" href="analysis.uz.html"><link rel="alternate" hreflang="ru" href="analysis.ru.html"><link rel="alternate" hreflang="vi" href="analysis.vi.html"><link rel="alternate" hreflang="x-default" href="analysis.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body data-root=""><div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">Лаборатория проектирования промптов <i>· 00 съёмочная площадка</i></a><div class="links"><a href="index.html">Оглавление</a><a href="01_script.html">Часть 1: получить сценарий</a><a href="08_shoot.html">Часть 8: сборка</a></div></div></nav>
+<header class="hero"><div class="wrap"><span class="kicker">Ключевой материал · 508 картинок</span><h1>Комната разбора структуры — одна картинка в десяти разрезах</h1>
+<p class="lead">Для каждой исходной картинки записываем десять значений (карточка), добавляем значения, вычисленные по точкам суставов и пикселям, и собираем из них промпт. Рядом — промпт, который реально запускали, и итоговый кадр. Сами исходные картинки не публикуются.</p>
+<p class="byline">Текст · Ан Сансун (генеральный директор M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a> · 2026-12-20 · v1.0</p></div></header>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="Доктор" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">Доктор</b>Здесь видно, как выглядят карточки анализа из части 1, все 508 штук.</div></div><div class="line"><img src="assets/chars/fruitfly_e08.webp" alt="Дрозофила" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">Дрозофила</b>Жёлтые метки — значения, посчитанные по точкам суставов и пикселям. Синие — значения карточки, записанные человеком.</div></div><div class="line"><img src="assets/chars/x3_e13.webp" alt="X3" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-x)">X3</b>Под итоговым кадром указано и время генерации.</div></div></div>
+<div class="panel"><div class="ph"><b>Разбор структуры</b><small>Выберите набор и картинку · номер в конце адреса открывает её сразу</small></div>
+<div class="ctrl"><label>Группа <select name="g"><option value="all" selected>Всё</option><option value="G1">Школьный · яркий</option><option value="G2">Школьный · сдержанный</option><option value="G3">Повседневный · активный</option><option value="G4">Уютный · цветочный · кафе</option><option value="G5">Ночной · стильный</option><option value="G6">Взрослый деловой · офис</option><option value="G7m">Костюм · горничная</option><option value="G7c">Костюм · волшебница · айдол</option><option value="G7k">Костюм · рыцарь · колдунья · ханбок и др.</option></select></label><label>Исходная <select name="sid"></select></label><button type="button" class="mv" data-d="-1">← Назад</button><button type="button" class="mv" data-d="1">Вперёд →</button></div>
+<div data-panel="ana"></div><div class="readout" aria-live="polite"></div></div>
+<div class="box"><p><b>Как читать</b> — ① поза берётся из 17 точек суставов, построенных на сервере; ③ композиция и ⑦ пропорции вычислены по этим точкам; ⑧ доля цвета кожи — число, посчитанное по пикселям исходника. Остальное — значения карточки (английский оригинал). Строки промпта окрашены по цвету ветки, линия допустимости скрыта. Как эти значения используются, объясняется в <a href="01_script.html">части 1</a> (семь веток), <a href="02_pose.html">части 2</a> (поза и пропорции), <a href="04_camera.html">части 4</a> (камера), <a href="05_outfit.html">части 5</a> (одежда и допустимость), <a href="08_shoot.html">части 8</a> (сборка промпта).</p></div></div></section>
+<section id="kg"><div class="wrap"><h2>Указатель знаний</h2><ul class="kg"><li><b>Семь граней</b> <span class="tag">Concept</span> — поза, голова, камера и свет, одежда, выражение, степень откровенности, стиль рисовки · <a href="01_script.html">01_script.html</a></li><li><b>Карточка разбора</b> <span class="tag">Concept</span> — таблица, где значения семи граней записаны словами для одной картинки · <a href="01_script.html">01_script.html</a></li><li><b>Поправить одну строку</b> <span class="tag">Method</span> — меняем только ошибочную грань, зерно оставляем прежним · <a href="01_script.html">01_script.html</a></li><li><b>Палочная фигурка</b> <span class="tag">Метод</span> — референс позы из 17 точек суставов · <a href="02_pose.html">02_pose.html</a></li><li><b>Голов (рост)</b> <span class="tag">Понятие</span> — рост ÷ длина головы · <a href="02_pose.html">02_pose.html</a></li><li><b>Постоянное</b> <span class="tag">Concept</span> — отличительные признаки персонажа, которые нельзя менять · <a href="03_face.html">03_face.html</a></li><li><b>Сила выражения</b> <span class="tag">Method</span> — база + сила × изменение · <a href="03_face.html">03_face.html</a></li><li><b>Три числа камеры</b> <span class="tag">Концепт</span> — поворот вбок · наклон · размер кадра · <a href="04_camera.html">04_camera.html</a></li><li><b>Коэффициент свободы</b> <span class="tag">Concept</span> — обхват одежды ÷ обхват тела · <a href="05_outfit.html">05_outfit.html</a></li><li><b>Общая базовая строка уровня откровенности</b> <span class="tag">Application</span> — одно правило для всех кадров, текст — в режиме администратора · <a href="05_outfit.html">05_outfit.html</a></li><li><b>Ступени тени</b> <span class="tag">Концепт</span> — ступени цветового наложения и границы, определяющие стиль · <a href="06_style.html">06_style.html</a></li><li><b>Группа и роль</b> <span class="tag">Method</span> — объединяем похожие сцены и выбираем главного героя · <a href="07_casting.html">07_casting.html</a></li><li><b>Роль референса</b> <span class="tag">Method</span> — лицо·стиль и кадр·одежда·ракурс·поза · <a href="07_casting.html">07_casting.html</a></li><li><b>Порядок строк</b> <span class="tag">Method</span> — важные указания впереди · <a href="08_shoot.html">08_shoot.html</a></li><li><b>Журнал съёмки</b> <span class="tag">Application</span> — время, попытки и число референсов по каждому кадру · <a href="08_shoot.html">08_shoot.html</a></li><li><b>Сравнение репрезентативных кадров</b> <span class="tag">Method</span> — одна сцена, один seed, четыре человека · <a href="09_screening.html">09_screening.html</a></li><li><b>Сравнение инструментов</b> <span class="tag">OpenQuestion</span> — какие пункты изменятся, если тот же промпт прогнать через GPT · <a href="09_screening.html">09_screening.html</a></li><li><b>Список покупок</b> <span class="tag">Analogy</span> — по граням сразу видно, чего не хватает · <a href="01_script.html">01_script.html</a></li></ul></div></section><section id="export"><div class="wrap"><h2>Пакет онтологии и библиографии</h2><details class="code"><summary>Развернуть JSON</summary><pre>{
+ &quot;series&quot;: &quot;Лаборатория дизайна промптов 00&quot;,
+ &quot;page&quot;: &quot;index.html&quot;,
+ &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_prompt_design_00/index.html&quot;,
+ &quot;author&quot;: &quot;Ahn Sangsun&quot;,
+ &quot;date&quot;: &quot;2026-12-20&quot;,
+ &quot;version&quot;: &quot;v1.0&quot;,
+ &quot;nodes&quot;: [
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Семь ветвей&quot;,
+   &quot;def&quot;: &quot;поза, причёска, камера и свет, одежда, выражение, степень откровенности, стиль рисовки&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Карточка анализа&quot;,
+   &quot;def&quot;: &quot;таблица, где записаны значения семи ветвей одного рисунка&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Исправить одну строку&quot;,
+   &quot;def&quot;: &quot;поправить только одну неверную ветвь, зерно оставить прежним&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Палочная фигурка&quot;,
+   &quot;def&quot;: &quot;эталонный рисунок из 17 опорных точек, передающий только позу&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Количество голов&quot;,
+   &quot;def&quot;: &quot;рост ÷ длина головы&quot;,
+   &quot;page&quot;: &quot;02_pose.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Фиксированные значения&quot;,
+   &quot;def&quot;: &quot;признаки персонажа, которые нельзя менять&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Сила выражения&quot;,
+   &quot;def&quot;: &quot;основа + сила × величина изменения&quot;,
+   &quot;page&quot;: &quot;03_face.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Три числа камеры&quot;,
+   &quot;def&quot;: &quot;поворот вбок, наклон вверх-вниз, размер кадра&quot;,
+   &quot;page&quot;: &quot;04_camera.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Коэффициент свободы&quot;,
+   &quot;def&quot;: &quot;обхват одежды ÷ обхват тела&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;Общая шкала откровенности&quot;,
+   &quot;def&quot;: &quot;один критерий для всех кадров, формулировки только для администратора&quot;,
+   &quot;page&quot;: &quot;05_outfit.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Concept&quot;,
+   &quot;ko&quot;: &quot;Ступени тени&quot;,
+   &quot;def&quot;: &quot;ступени и границы наложения цвета, определяющие стиль&quot;,
+   &quot;page&quot;: &quot;06_style.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Группировка и роли&quot;,
+   &quot;def&quot;: &quot;объединить похожие сцены и назначить главного героя&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Роли опорных рисунков&quot;,
+   &quot;def&quot;: &quot;лицо и стиль рисовки отдельно, план кадра, одежда, ракурс и поза отдельно&quot;,
+   &quot;page&quot;: &quot;07_casting.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Порядок строк&quot;,
+   &quot;def&quot;: &quot;важные указания ставить вперёд&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Application&quot;,
+   &quot;ko&quot;: &quot;Журнал съёмки&quot;,
+   &quot;def&quot;: &quot;время, число попыток и опорных рисунков по каждому кадру&quot;,
+   &quot;page&quot;: &quot;08_shoot.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Method&quot;,
+   &quot;ko&quot;: &quot;Сравнение героев&quot;,
+   &quot;def&quot;: &quot;одна сцена, одно зерно, четыре персонажа&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;OpenQuestion&quot;,
+   &quot;ko&quot;: &quot;Сравнение инструментов&quot;,
+   &quot;def&quot;: &quot;какие ветви изменятся, если тот же промпт запустить в GPT&quot;,
+   &quot;page&quot;: &quot;09_screening.html&quot;
+  },
+  {
+   &quot;type&quot;: &quot;Analogy&quot;,
+   &quot;ko&quot;: &quot;Список покупок&quot;,
+   &quot;def&quot;: &quot;записывая по ветвям, сразу видно, что забыли&quot;,
+   &quot;page&quot;: &quot;01_script.html&quot;
+  }
+ ],
+ &quot;sources&quot;: [
+  {
+   &quot;title&quot;: &quot;Серия 15 о ракурсах камеры, часть 1 — шесть частей промпта&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия 15 о ракурсах камеры&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия 15, часть 2 — поворот вбок&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/02_yaw.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия 15, часть 3 — вверх и вниз&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/03_pitch.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия 15, часть 4 — девять видов кадра&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/04_shot.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия 15, часть 5 — взгляд и свет&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия генеративного ИИ 03 · Экзамен поз 7-8&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Серия генеративного ИИ 03 · Суд лаборатории 7-7&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;14 о частях тела&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_14/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;09 о кастинге причёсок&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_09/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Библиотека причёсок&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html&quot;
+  },
+  {
+   &quot;title&quot;: &quot;06 о выражениях лица&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_06/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;08 о силе эмоций&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_08/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;17 о карте эмоций&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_17/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Сначала структура 01 — шкаф&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_01/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Сначала структура 02 — практика&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/structure_first_drawing_lab_02/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;16 Аниме, близкое к реализму&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/drawing_lab_16/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Библиотека выражений лаборатории дрозофил&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions/&quot;
+  },
+  {
+   &quot;title&quot;: &quot;Библиотека рисунков сотрудников лаборатории для локальной LLM&quot;,
+   &quot;url&quot;: &quot;https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/&quot;
+  }
+ ]
+}</pre></details></div></section>
+<footer><div class="wrap">
+<h3>Использованная лаборатория (rack03)</h3><ul><li><a href="https://adminmrobo.github.io/drawing_lab_15/01_six_parts.html">Лаборатория 15, ракурсы камеры, часть 1 — шесть частей промпта</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/">Лаборатория 15, ракурсы камеры</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/02_yaw.html">Лаборатория 15, часть 2 — поворот вбок</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/03_pitch.html">Лаборатория 15, часть 3 — вверх и вниз</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/04_shot.html">Лаборатория 15, часть 4 — девять кадров</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_15/05_gaze_light.html">Лаборатория 15, часть 5 — взгляд и свет</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-8_pose_exam.html">Генеративный ИИ, серия 03 · 7-8 экзамен на позы</a></li><li><a href="https://adminmrobo.github.io/ai_series_03/7-7_lab_court.html">Генеративный ИИ, серия 03 · 7-7 суд в лаборатории</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_14/">Лаборатория 14, части тела</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_09/">Лаборатория 09, кастинг причёсок</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/hair.html">Библиотека причёсок</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_06/">Лаборатория 06, выражения лица</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_08/">Лаборатория 08, сила эмоций</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_17/">Лаборатория 17, карта эмоций</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_01/">Сначала структура 01, гардероб</a></li><li><a href="https://adminmrobo.github.io/structure_first_drawing_lab_02/">Сначала структура 02, практика</a></li><li><a href="https://adminmrobo.github.io/drawing_lab_16/">Лаборатория 16, почти фотореалистичное аниме</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions/">Библиотека выражений лаборатории дрозофил</a></li><li><a href="https://adminmrobo.github.io/fruitfly-lab-expressions-for-lacal-LLM/">Библиотека картинок персонажей лаборатории для локальной LLM</a></li></ul>
+<h3>Обозначения изображений</h3>
+<p><span class="lb">Локальная генерация · Qwen-Image-2.1</span> Изображения с этой пометкой сделаны на сервере автора (RTX 5060 Ti 16GB) в Qwen-Image-2.1 (2026-12-19~20, 603 шт.). Материал предназначен для некоммерческих исследований и распространяется по Qwen Research License (для исследований и оценки).
+<span class="lb gpt">Рисунок GPT · маленький пиксель-арт</span> Изображения с этой пометкой — обложечные и сценовые рисунки. Исходные картинки, по которым проводился разбор, не публикуются. Кадры, взятые из исходников, похожих на реальных людей, рекламу или снимки эфира, в качестве примеров не использовались.</p>
+<h3>Примерные значения</h3><p>Вероятность одной грани (0.9), длина уголков рта (2 мм, 18 мм), коэффициент запаса и число складок, пары цветовой температуры и атмосферы, числа для пропорций в головах — примерные значения, чтобы показать принцип. Углы карточки (рыскание, тангаж) записаны на глаз. Время генерации измерено на этом сервере.</p>
+<p>Все персонажи — взрослые (Хару, Сия, Моа — за 20; художник-наставник — конец 30-х; в образах 10–20 лет персонаж выглядит как взрослый в 23 года; Доктор — взрослый мужчина). Степень откровенности изображений соответствует общему стандарту проекта (ниже взрослого контента, до уровня телевизионного вещания); текст стандарта открывается только в <a href="https://github.com/adminmrobo/fruitfly-lab-expressions-for-image-prompt">репозитории для администраторов</a>.</p>
+<p>Имена, сеттинг и изображения персонажей нельзя использовать без разрешения автора-правообладателя Ahn Sangsun. Рисунки персонажей: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
+<p>Текст · Ан Сансун (генеральный директор M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Об авторе</a> · 2026-12-20 · v1.0</p><p><a href="index.html">Оглавление</a> · <a href="analysis.html">Разбор структуры</a> · <a href="01_script.html">Часть 1</a> · <a href="02_pose.html">Часть 2</a> · <a href="03_face.html">Часть 3</a> · <a href="04_camera.html">Часть 4</a> · <a href="05_outfit.html">Часть 5</a> · <a href="06_style.html">Часть 6</a> · <a href="07_casting.html">Часть 7</a> · <a href="08_shoot.html">Часть 8</a> · <a href="09_screening.html">Часть 9</a> · <a href="practice/index.html">Практикум</a> · <a href="https://github.com/adminmrobo/drawing_lab_prompt_design_00">Репозиторий</a></p>
+</div></footer>
+<script src="assets/site_data.js"></script><script src="assets/analysis_data.js"></script><script src="assets/analysis.js"></script><script src="assets/analysis_prompts.js"></script><script src="assets/site.js"></script>
+</body></html>
